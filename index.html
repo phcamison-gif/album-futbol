@@ -14,7 +14,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion {
+    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion, .progreso-card-titulo {
       font-family: 'Barlow Condensed', sans-serif;
       letter-spacing: 0.03em;
     }
@@ -29,7 +29,7 @@
     .top-bar {
       background: #111827;
       border-bottom: 1px solid #1e293b;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -73,10 +73,10 @@
       background: #1e293b;
       border: 1px solid #eab308;
       color: #facc15;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -96,18 +96,31 @@
     button:active:not(:disabled) { transform: scale(0.96); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .btn-sobre-gratis {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-sobre-gratis.recargando {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      box-shadow: none;
+    }
+
+    .btn-intercambio {
+      background: #1e293b;
+      color: #a78bfa;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      font-weight: 800;
+    }
+
     .btn-tienda {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #0b0f19;
       font-weight: 800;
-    }
-
-    .btn-mas-monedas {
-      background: #1e293b;
-      color: #facc15;
-      border: 1px solid #334155;
-      padding: 6px 10px;
-      font-size: 0.78rem;
     }
 
     .btn-secundario { background: #2563eb; color: white; }
@@ -115,14 +128,39 @@
     .btn-peligro { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
 
     /* =========================================
-       CONTENEDOR, BUSCADOR Y FILTROS DEL ÁLBUM
+       CONTENEDOR Y NAVEGACIÓN PRINCIPAL
        ========================================= */
     .contenedor {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 22px 20px 36px;
+      padding: 20px 20px 40px;
     }
 
+    .nav-vistas {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+    }
+
+    .btn-vista {
+      background: #111827;
+      color: #94a3b8;
+      border: 1px solid #1e293b;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .btn-vista.activa {
+      background: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* BUSCADOR Y FILTROS DEL ÁLBUM */
     .barra-filtros {
       background: #111827;
       border: 1px solid #1e293b;
@@ -193,12 +231,13 @@
       border-radius: 8px;
       border: 1px solid #1e293b;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .tab-estado {
       background: transparent;
       color: #94a3b8;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 700;
@@ -293,6 +332,21 @@
       pointer-events: none;
     }
 
+    /* Badge de copias repetidas en el álbum */
+    .badge-repetida-slot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #a78bfa;
+      border: 1px solid #a78bfa;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
     .slot-carta.bloqueada {
       background: #131a2a;
       border: 2px dashed #28354d;
@@ -317,6 +371,137 @@
       font-weight: 600;
     }
 
+    /* =========================================
+       VISTA DE PROGRESO POR EQUIPOS Y COLECCIONES
+       ========================================= */
+    .progreso-resumen-global {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .progreso-seccion-titulo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progreso-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .progreso-card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .progreso-card.completada {
+      border-color: #10b981;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.08) 0%, #111827 100%);
+    }
+
+    .progreso-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progreso-identidad {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .progreso-escudo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .progreso-card-titulo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progreso-recompensa-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .tag-hito-pendiente {
+      background: rgba(234, 179, 8, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .tag-hito-logrado {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .barra-track {
+      width: 100%;
+      height: 10px;
+      background: #0b0f19;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    .barra-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .progreso-card.completada .barra-fill {
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+
+    .progreso-card-pie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .btn-ver-grupo {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+    }
+
     /* MODALES GENERALES */
     .modal {
       position: fixed;
@@ -338,38 +523,40 @@
       backdrop-filter: blur(8px);
     }
 
-    /* TIENDA DE SOBRES */
-    .tienda-caja {
+    /* TIENDA DE SOBRES Y CENTRO DE INTERCAMBIO */
+    .caja-modal-amplia {
       position: relative;
       z-index: 2;
       background: #111827;
       border: 1px solid #334155;
-      max-width: 680px;
+      max-width: 820px;
       width: 100%;
       padding: 24px;
       border-radius: 12px;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.85);
+      margin: auto;
     }
 
-    .tienda-header {
+    .modal-header-std {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid #1e293b;
       padding-bottom: 12px;
+      gap: 12px;
     }
 
     .sobres-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
     .sobre-card {
       background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
       border: 2px solid #334155;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -382,27 +569,112 @@
       border-color: #38bdf8;
     }
 
+    .sobre-card.sobre-gratis-card {
+      border-color: #10b981;
+      background: linear-gradient(160deg, #0f2922 0%, #0f172a 100%);
+    }
+
     .sobre-card.sobre-oro {
       border-color: #eab308;
       background: linear-gradient(160deg, #292112 0%, #0f172a 100%);
     }
 
     .sobre-icono {
-      font-size: 3.2rem;
-      margin-bottom: 10px;
+      font-size: 3rem;
+      margin-bottom: 8px;
     }
 
     .sobre-titulo {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 900;
       text-transform: uppercase;
     }
 
     .sobre-desc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #94a3b8;
       margin: 8px 0 16px;
       line-height: 1.4;
+    }
+
+    /* CENTRO DE INTERCAMBIO (TRADE-UP) */
+    .intercambio-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0b0f19;
+      border: 1px solid #1e293b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .recetas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .receta-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .receta-card.elite {
+      border-color: #a78bfa;
+      background: linear-gradient(160deg, #231942 0%, #1e293b 100%);
+    }
+
+    .receta-coste-badge {
+      display: inline-block;
+      background: rgba(167, 139, 250, 0.18);
+      color: #c4b5fd;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .lista-repetidas-box {
+      max-height: 220px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .item-repetida-fila {
+      background: #0b0f19;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .btn-vender-rep {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #334155;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     /* =========================================
@@ -459,6 +731,12 @@
       background: linear-gradient(145deg, #f59e0b 0%, #92400e 60%, #1c1917 100%);
       border-color: #fde047;
       box-shadow: 0 25px 60px rgba(234, 179, 8, 0.55);
+    }
+
+    .sobre-cerrado-anim.es-gratis {
+      background: linear-gradient(145deg, #10b981 0%, #065f46 60%, #0f172a 100%);
+      border-color: #6ee7b7;
+      box-shadow: 0 25px 60px rgba(16, 185, 129, 0.55);
     }
 
     @keyframes flotarSobre {
@@ -662,13 +940,32 @@
       animation: walkoutFadeSlide 0.35s ease 1.35s forwards;
     }
 
+    /* Banner de hitos desbloqueados */
+    .banner-hitos-sobre {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+
+    .pill-hito-ganado {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(234, 179, 8, 0.25));
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
     /* Cartas reveladas en cuadrícula */
     .cartas-reveladas-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 18px;
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
     .carta-sobre-item {
@@ -758,7 +1055,7 @@
 
     .estado-sobre-tag {
       margin-top: 9px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 4px;
@@ -775,7 +1072,7 @@
 
     .tag-nueva { background: #16a34a; color: white; }
     .tag-especial { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0f19; }
-    .tag-repetida { background: #334155; color: #facc15; }
+    .tag-repetida { background: #2e1065; color: #c4b5fd; border: 1px solid #7c3aed; }
 
     .botones-post-sobre {
       display: flex;
@@ -824,6 +1121,7 @@
       border-radius: 50%;
       font-size: 1rem;
       padding: 0;
+      flex-shrink: 0;
     }
 
     .escena-3d {
@@ -1027,7 +1325,7 @@
       opacity: 1;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .grid-album {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -1064,66 +1362,88 @@
         <span>💰</span>
         <span id="marcador-monedas">500</span>
       </div>
-      <button id="btn-sumar-monedas" class="btn-mas-monedas" title="Añadir monedas para probar">+500 💰</button>
-      <button id="btn-abrir-tienda" class="btn-tienda">🛒 Tienda de Sobres</button>
+      <button id="btn-sobre-gratis-top" class="btn-sobre-gratis">🎁 Sobre Gratis</button>
+      <button id="btn-abrir-intercambio" class="btn-intercambio">🔁 Intercambio (0)</button>
+      <button id="btn-abrir-tienda" class="btn-tienda">🛒 Tienda</button>
       <button id="btn-demo-reiniciar" class="btn-peligro" title="Reiniciar partida">🗑️</button>
     </div>
   </header>
 
   <main class="contenedor">
-    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
-    <section class="barra-filtros" aria-label="Filtros del álbum">
-      <div class="filtros-fila-superior">
-        <div class="buscador-wrapper">
-          <span class="buscador-icono">🔍</span>
-          <input type="text" id="buscador-album" class="input-buscador" placeholder="Buscar por jugador, equipo o código...">
-          <button id="btn-limpiar-busqueda" class="btn-limpiar-busqueda" title="Borrar búsqueda">✕</button>
+    <!-- NAVEGACIÓN ENTRE ÁLBUM Y PROGRESO -->
+    <nav class="nav-vistas" aria-label="Vistas principales">
+      <button id="tab-vista-album" class="btn-vista activa">📖 Álbum</button>
+      <button id="tab-vista-progreso" class="btn-vista">📊 Progreso por Equipos y Colecciones</button>
+    </nav>
+
+    <!-- VISTA 1: ÁLBUM -->
+    <div id="vista-album-contenedor">
+      <section class="barra-filtros" aria-label="Filtros del álbum">
+        <div class="filtros-fila-superior">
+          <div class="buscador-wrapper">
+            <span class="buscador-icono">🔍</span>
+            <input type="text" id="buscador-album" class="input-buscador" placeholder="Buscar por jugador, equipo o código...">
+            <button id="btn-limpiar-busqueda" class="btn-limpiar-busqueda" title="Borrar búsqueda">✕</button>
+          </div>
+
+          <div class="tabs-estado" role="tablist">
+            <button class="tab-estado activa" data-estado="todas">Todas</button>
+            <button class="tab-estado" data-estado="conseguidas">Conseguidas</button>
+            <button class="tab-estado" data-estado="faltantes">Faltantes</button>
+            <button class="tab-estado" data-estado="repetidas">Repetidas</button>
+          </div>
         </div>
 
-        <div class="tabs-estado" role="tablist">
-          <button class="tab-estado activa" data-estado="todas">Todas</button>
-          <button class="tab-estado" data-estado="conseguidas">Conseguidas</button>
-          <button class="tab-estado" data-estado="faltantes">Faltantes</button>
+        <div class="filtros-selects">
+          <select id="filtro-coleccion" class="select-filtro" title="Filtrar por colección">
+            <option value="todas">Todas las colecciones</option>
+          </select>
+
+          <select id="filtro-equipo" class="select-filtro" title="Filtrar por equipo">
+            <option value="todos">Todos los equipos</option>
+          </select>
+
+          <select id="filtro-posicion" class="select-filtro" title="Filtrar por posición">
+            <option value="todas">Todas las posiciones</option>
+          </select>
+
+          <select id="filtro-rareza" class="select-filtro" title="Filtrar por rareza">
+            <option value="todas">Todas las rarezas</option>
+          </select>
         </div>
-      </div>
 
-      <div class="filtros-selects">
-        <select id="filtro-coleccion" class="select-filtro" title="Filtrar por colección">
-          <option value="todas">Todas las colecciones</option>
-        </select>
+        <div class="filtros-info-bar">
+          <span id="texto-resultados-filtro">Cargando cartas...</span>
+          <button id="btn-reset-filtros" class="btn-reset-filtros" style="display: none;">Limpiar filtros</button>
+        </div>
+      </section>
 
-        <select id="filtro-equipo" class="select-filtro" title="Filtrar por equipo">
-          <option value="todos">Todos los equipos</option>
-        </select>
+      <div id="grid-album" class="grid-album"></div>
+    </div>
 
-        <select id="filtro-posicion" class="select-filtro" title="Filtrar por posición">
-          <option value="todas">Todas las posiciones</option>
-        </select>
-
-        <select id="filtro-rareza" class="select-filtro" title="Filtrar por rareza">
-          <option value="todas">Todas las rarezas</option>
-        </select>
-      </div>
-
-      <div class="filtros-info-bar">
-        <span id="texto-resultados-filtro">Cargando cartas...</span>
-        <button id="btn-reset-filtros" class="btn-reset-filtros" style="display: none;">Limpiar filtros</button>
-      </div>
-    </section>
-
-    <div id="grid-album" class="grid-album"></div>
+    <!-- VISTA 2: PROGRESO POR EQUIPOS Y COLECCIONES -->
+    <div id="vista-progreso-contenedor" style="display: none;"></div>
   </main>
 
   <!-- MODAL TIENDA DE SOBRES -->
   <div id="tienda-modal" class="modal oculto">
     <div class="modal-fondo" id="cerrar-tienda-fondo"></div>
-    <div class="tienda-caja">
-      <div class="tienda-header">
+    <div class="caja-modal-amplia">
+      <div class="modal-header-std">
         <h2>🛒 Tienda de Sobres</h2>
         <button id="btn-cerrar-tienda" class="btn-cerrar">✕</button>
       </div>
 
       <div class="sobres-grid">
+        <div class="sobre-card sobre-gratis-card">
+          <div>
+            <div class="sobre-icono">🎁</div>
+            <h3 class="sobre-titulo" style="color:#34d399;">Sobre Gratis</h3>
+            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>Se recarga gratis cada <strong>4 horas</strong>.</p>
+          </div>
+          <button id="btn-comprar-gratis" class="btn-sobre-gratis">Reclamar Gratis</button>
+        </div>
+
         <div class="sobre-card">
           <div>
             <div class="sobre-icono">📦</div>
@@ -1142,6 +1462,60 @@
           <button id="btn-comprar-oro" class="btn-tienda">Comprar por 250 💰</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL CENTRO DE INTERCAMBIO (TRADE-UP) -->
+  <div id="intercambio-modal" class="modal oculto">
+    <div class="modal-fondo" id="cerrar-intercambio-fondo"></div>
+    <div class="caja-modal-amplia">
+      <div class="modal-header-std">
+        <div>
+          <h2>🔁 Banco de Repetidas e Intercambio</h2>
+          <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 2px;">Canjea tus cartas repetidas por cartas nuevas garantizadas, sobres o monedas.</p>
+        </div>
+        <button id="btn-cerrar-intercambio" class="btn-cerrar">✕</button>
+      </div>
+
+      <div class="intercambio-status-bar">
+        <div>
+          <span style="font-size: 0.82rem; color: #94a3b8;">Cartas repetidas disponibles:</span>
+          <strong id="total-repetidas-modal" style="color: #a78bfa; font-size: 1.05rem; margin-left: 6px;">0</strong>
+        </div>
+        <span style="font-size: 0.75rem; color: #64748b;">Los canjes usan primero tus repetidas Base</span>
+      </div>
+
+      <div class="recetas-grid">
+        <div class="receta-card">
+          <div>
+            <span class="receta-coste-badge">Coste: 3 repetidas</span>
+            <h3 style="font-size: 1.3rem; font-weight: 900;">🆕 Carta Nueva Garantizada</h3>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Obtén al instante <strong>1 carta que aún no tienes</strong> en tu álbum.</p>
+          </div>
+          <button id="btn-canje-nueva" class="btn-secundario">Canjear (3 rep.)</button>
+        </div>
+
+        <div class="receta-card">
+          <div>
+            <span class="receta-coste-badge">Coste: 5 repetidas</span>
+            <h3 style="font-size: 1.3rem; font-weight: 900; color: #facc15;">✨ Sobre Oro Completo</h3>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Canjea 5 repetidas para abrir un <strong>Sobre Oro de 5 cartas</strong>.</p>
+          </div>
+          <button id="btn-canje-sobre-oro" class="btn-tienda">Canjear (5 rep.)</button>
+        </div>
+
+        <div class="receta-card elite">
+          <div>
+            <span class="receta-coste-badge">Coste: 8 repetidas</span>
+            <h3 style="font-size: 1.3rem; font-weight: 900; color: #c4b5fd;">⭐ Rara / Especial Nueva</h3>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Garantiza <strong>1 carta Rara o Especial nueva</strong> que te falte.</p>
+          </div>
+          <button id="btn-canje-elite" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">Canjear (8 rep.)</button>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; color: #cbd5e1;">Tus cartas repetidas actuales</h3>
+      <div id="lista-repetidas-modal" class="lista-repetidas-box"></div>
     </div>
   </div>
 
@@ -1164,8 +1538,9 @@
 
       <!-- FASE 3: TODAS LAS CARTAS DEL SOBRE -->
       <div id="fase-cartas-abiertas" style="display: none; text-align: center; width: 100%;">
-        <h2 style="font-size: 1.9rem; margin-bottom: 4px;">¡Cartas obtenidas!</h2>
-        <p id="resumen-sobre-monedas" style="color: #facc15; font-size: 0.9rem; font-weight: 700;"></p>
+        <h2 id="titulo-resultado-apertura" style="font-size: 1.9rem; margin-bottom: 4px;">¡Cartas obtenidas!</h2>
+        <p id="resumen-sobre-monedas" style="color: #cbd5e1; font-size: 0.9rem; font-weight: 600;"></p>
+        <div id="banner-hitos-sobre" class="banner-hitos-sobre"></div>
         <div id="cartas-reveladas-grid" class="cartas-reveladas-grid"></div>
         <div class="botones-post-sobre">
           <button id="btn-voltear-todas" class="btn-neutro" style="padding: 12px 20px; font-size: 0.95rem;">🔄 Voltear todas</button>
@@ -1229,7 +1604,7 @@
 
               <div class="reverso-pie">
                 <span id="reverso-id"></span>
-                <span>COLECCIÓN OFICIAL</span>
+                <span id="reverso-copias-pie">COLECCIÓN OFICIAL</span>
               </div>
             </div>
           </div>
@@ -1240,9 +1615,19 @@
 
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
-    const STORAGE_ESTADO_KEY = "album_futbol_estado_v3";
+    const STORAGE_ESTADO_KEY = "album_futbol_estado_v4";
+    const COOLDOWN_SOBRE_GRATIS_MS = 4 * 60 * 60 * 1000; // 4 horas
+
+    const RECOMPENSA_HITO_EQUIPO = 200;
+    const RECOMPENSA_HITO_COLECCION = 300;
 
     const CONFIG_SOBRES = {
+      gratis: {
+        nombre: "SOBRE GRATIS",
+        coste: 0,
+        cantidad: 3,
+        pesos: { Base: 82, Rara: 14, Especial: 4 }
+      },
       basico: {
         nombre: "SOBRE BÁSICO",
         coste: 100,
@@ -1260,6 +1645,7 @@
     let COLECCION_CARTAS = [];
     let listaCartasFiltradas = [];
     let indiceVisorActual = -1;
+    let vistaActual = "album";
 
     function cargarEstadoSeguro() {
       try {
@@ -1267,13 +1653,22 @@
         if (guardado && typeof guardado === "object") {
           return {
             monedas: typeof guardado.monedas === "number" ? guardado.monedas : 500,
-            coleccion: Array.isArray(guardado.coleccion) ? guardado.coleccion : []
+            coleccion: Array.isArray(guardado.coleccion) ? guardado.coleccion : [],
+            repetidas: guardado.repetidas && typeof guardado.repetidas === "object" ? guardado.repetidas : {},
+            hitosReclamados: Array.isArray(guardado.hitosReclamados) ? guardado.hitosReclamados : [],
+            ultimoSobreGratis: typeof guardado.ultimoSobreGratis === "number" ? guardado.ultimoSobreGratis : 0
           };
         }
       } catch (e) {
         console.warn("No se pudo leer localStorage:", e);
       }
-      return { monedas: 500, coleccion: [] };
+      return {
+        monedas: 500,
+        coleccion: [],
+        repetidas: {},
+        hitosReclamados: [],
+        ultimoSobreGratis: 0
+      };
     }
 
     let estadoJuego = cargarEstadoSeguro();
@@ -1311,17 +1706,61 @@
       actualizarMarcadores();
     }
 
+    function obtenerTotalRepetidas() {
+      return Object.values(estadoJuego.repetidas).reduce((acc, n) => acc + (Number(n) || 0), 0);
+    }
+
+    function tiempoRestanteSobreGratis() {
+      const transcurrido = Date.now() - estadoJuego.ultimoSobreGratis;
+      return Math.max(0, COOLDOWN_SOBRE_GRATIS_MS - transcurrido);
+    }
+
+    function formatearCuentaAtras(ms) {
+      const totalSeg = Math.ceil(ms / 1000);
+      const h = Math.floor(totalSeg / 3600);
+      const m = Math.floor((totalSeg % 3600) / 60);
+      const s = totalSeg % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function actualizarEstadoSobreGratisUI() {
+      const restante = tiempoRestanteSobreGratis();
+      const btnTop = document.getElementById("btn-sobre-gratis-top");
+      const btnTienda = document.getElementById("btn-comprar-gratis");
+
+      if (restante === 0) {
+        btnTop.textContent = "🎁 Sobre Gratis";
+        btnTop.classList.remove("recargando");
+        btnTienda.textContent = "🎁 Reclamar Gratis";
+        btnTienda.disabled = COLECCION_CARTAS.length === 0;
+      } else {
+        const reloj = formatearCuentaAtras(restante);
+        btnTop.textContent = `⏳ ${reloj}`;
+        btnTop.classList.add("recargando");
+        btnTienda.textContent = `⏳ Disponible en ${reloj}`;
+        btnTienda.disabled = true;
+      }
+    }
+
     function actualizarMarcadores() {
       marcadorMonedas.textContent = estadoJuego.monedas;
       document.getElementById("btn-comprar-basico").disabled = estadoJuego.monedas < CONFIG_SOBRES.basico.coste;
       document.getElementById("btn-comprar-oro").disabled = estadoJuego.monedas < CONFIG_SOBRES.oro.coste;
 
-      const cfgActual = CONFIG_SOBRES[ultimoTipoSobre];
+      const totalRep = obtenerTotalRepetidas();
+      document.getElementById("btn-abrir-intercambio").textContent = `🔁 Intercambio (${totalRep})`;
+
+      const tipoSiguiente = ultimoTipoSobre === "gratis" ? "basico" : ultimoTipoSobre;
+      const cfgActual = CONFIG_SOBRES[tipoSiguiente];
       if (cfgActual) {
-        btnAbrirOtro.textContent = `🔄 Abrir otro (${cfgActual.coste} 💰)`;
+        btnAbrirOtro.textContent = `🔄 Abrir ${cfgActual.nombre === "SOBRE ORO" ? "Sobre Oro" : "Sobre Básico"} (${cfgActual.coste} 💰)`;
         btnAbrirOtro.disabled = estadoJuego.monedas < cfgActual.coste;
       }
+
+      actualizarEstadoSobreGratisUI();
     }
+
+    setInterval(actualizarEstadoSobreGratisUI, 1000);
 
     function normalizarTexto(str) {
       return (str || "")
@@ -1332,7 +1771,7 @@
         .trim();
     }
 
-    /* PARSER CSV RFC-4180 ROBUSTO (maneja \r\n, comas y comillas) */
+    /* PARSER CSV RFC-4180 ROBUSTO */
     function parsearCSV(textoCSV) {
       const filas = [];
       let filaActual = [];
@@ -1442,8 +1881,7 @@
         const textoCSV = await respuesta.text();
         COLECCION_CARTAS = parsearCSV(textoCSV);
         poblarOpcionesFiltros();
-        renderizarAlbum();
-        actualizarMarcadores();
+        renderizarTodo();
       } catch (error) {
         gridAlbum.innerHTML = `
           <div class="estado-vacio-album">
@@ -1455,14 +1893,75 @@
       }
     }
 
+    function renderizarTodo() {
+      renderizarAlbum();
+      renderizarVistaProgreso();
+      actualizarMarcadores();
+    }
+
+    /* =========================================
+       COMPROBACIÓN DE HITOS (EQUIPOS Y COLECCIONES)
+       ========================================= */
+    function comprobarNuevosHitos() {
+      const nuevosHitos = [];
+      if (COLECCION_CARTAS.length === 0) return nuevosHitos;
+
+      // 1. Comprobar equipos
+      const gruposEquipos = {};
+      COLECCION_CARTAS.forEach(c => {
+        if (!c.equipo) return;
+        if (!gruposEquipos[c.equipo]) gruposEquipos[c.equipo] = [];
+        gruposEquipos[c.equipo].push(c);
+      });
+
+      Object.entries(gruposEquipos).forEach(([equipo, cartas]) => {
+        const clave = `equipo:${equipo}`;
+        if (!estadoJuego.hitosReclamados.includes(clave)) {
+          const completas = cartas.every(c => estadoJuego.coleccion.includes(c.id));
+          if (completas) {
+            estadoJuego.hitosReclamados.push(clave);
+            estadoJuego.monedas += RECOMPENSA_HITO_EQUIPO;
+            nuevosHitos.push({ titulo: `Equipo completo: ${equipo}`, monedas: RECOMPENSA_HITO_EQUIPO });
+          }
+        }
+      });
+
+      // 2. Comprobar colecciones (prefijo)
+      const gruposColecciones = {};
+      COLECCION_CARTAS.forEach(c => {
+        if (!c.prefijo) return;
+        if (!gruposColecciones[c.prefijo]) gruposColecciones[c.prefijo] = [];
+        gruposColecciones[c.prefijo].push(c);
+      });
+
+      Object.entries(gruposColecciones).forEach(([prefijo, cartas]) => {
+        const clave = `coleccion:${prefijo}`;
+        if (!estadoJuego.hitosReclamados.includes(clave)) {
+          const completas = cartas.every(c => estadoJuego.coleccion.includes(c.id));
+          if (completas) {
+            estadoJuego.hitosReclamados.push(clave);
+            estadoJuego.monedas += RECOMPENSA_HITO_COLECCION;
+            nuevosHitos.push({ titulo: `Colección ${prefijo} 100%`, monedas: RECOMPENSA_HITO_COLECCION });
+          }
+        }
+      });
+
+      return nuevosHitos;
+    }
+
+    /* =========================================
+       RENDERIZADO DEL ÁLBUM Y FILTROS
+       ========================================= */
     function obtenerCartasFiltradas() {
       const q = normalizarTexto(filtrosActivos.busqueda);
 
       return COLECCION_CARTAS.filter(carta => {
         const laTengo = estadoJuego.coleccion.includes(carta.id);
+        const cantRep = estadoJuego.repetidas[carta.id] || 0;
 
         if (filtrosActivos.estado === "conseguidas" && !laTengo) return false;
         if (filtrosActivos.estado === "faltantes" && laTengo) return false;
+        if (filtrosActivos.estado === "repetidas" && cantRep <= 0) return false;
         if (filtrosActivos.coleccion !== "todas" && carta.prefijo !== filtrosActivos.coleccion) return false;
         if (filtrosActivos.equipo !== "todos" && carta.equipo !== filtrosActivos.equipo) return false;
         if (filtrosActivos.posicion !== "todas" && carta.posicion !== filtrosActivos.posicion) return false;
@@ -1493,20 +1992,21 @@
     function renderizarAlbum() {
       gridAlbum.innerHTML = "";
       let totalConseguidas = 0;
+      let cartasConRepetidas = 0;
 
       COLECCION_CARTAS.forEach(c => {
         if (estadoJuego.coleccion.includes(c.id)) totalConseguidas++;
+        if ((estadoJuego.repetidas[c.id] || 0) > 0) cartasConRepetidas++;
       });
 
       contadorProgreso.textContent = `${totalConseguidas} / ${COLECCION_CARTAS.length} cartas`;
 
-      // Actualizar contadores en pestañas de estado
-      const tabs = document.querySelectorAll(".tab-estado");
-      tabs.forEach(tab => {
+      document.querySelectorAll(".tab-estado").forEach(tab => {
         const est = tab.dataset.estado;
         if (est === "todas") tab.textContent = `Todas (${COLECCION_CARTAS.length})`;
         if (est === "conseguidas") tab.textContent = `Conseguidas (${totalConseguidas})`;
         if (est === "faltantes") tab.textContent = `Faltantes (${COLECCION_CARTAS.length - totalConseguidas})`;
+        if (est === "repetidas") tab.textContent = `Repetidas (${cartasConRepetidas})`;
       });
 
       listaCartasFiltradas = obtenerCartasFiltradas();
@@ -1534,6 +2034,7 @@
 
       listaCartasFiltradas.forEach((carta, indexFiltrado) => {
         const laTengo = estadoJuego.coleccion.includes(carta.id);
+        const cantRep = estadoJuego.repetidas[carta.id] || 0;
 
         const slot = document.createElement("div");
         slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"}`;
@@ -1541,6 +2042,7 @@
         if (laTengo) {
           const placeholder = `https://placehold.co/630x880/1e293b/94a3b8?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
           slot.innerHTML = `
+            ${cantRep > 0 ? `<span class="badge-repetida-slot" title="Tienes ${cantRep} copia(s) repetida(s)">x${cantRep + 1}</span>` : ""}
             <img src="${carta.imagen}" alt="${carta.nombre}" loading="lazy" draggable="false"
                  onerror="this.onerror=null; this.src='${placeholder}'">
           `;
@@ -1576,6 +2078,275 @@
       });
 
       renderizarAlbum();
+    }
+
+    /* =========================================
+       VISTA DE PROGRESO POR EQUIPOS Y COLECCIONES
+       ========================================= */
+    function cambiarVistaPrincipal(vista) {
+      vistaActual = vista;
+      document.getElementById("tab-vista-album").classList.toggle("activa", vista === "album");
+      document.getElementById("tab-vista-progreso").classList.toggle("activa", vista === "progreso");
+      document.getElementById("vista-album-contenedor").style.display = vista === "album" ? "block" : "none";
+      document.getElementById("vista-progreso-contenedor").style.display = vista === "progreso" ? "block" : "none";
+      if (vista === "progreso") renderizarVistaProgreso();
+    }
+
+    function renderizarVistaProgreso() {
+      const contenedor = document.getElementById("vista-progreso-contenedor");
+      if (COLECCION_CARTAS.length === 0) {
+        contenedor.innerHTML = "<p style='color:#94a3b8'>Cargando datos de progreso...</p>";
+        return;
+      }
+
+      const total = COLECCION_CARTAS.length;
+      const conseguidas = COLECCION_CARTAS.filter(c => estadoJuego.coleccion.includes(c.id)).length;
+      const porcGlobal = total > 0 ? Math.round((conseguidas / total) * 100) : 0;
+
+      // Agrupar por colección
+      const mapColecciones = {};
+      COLECCION_CARTAS.forEach(c => {
+        if (!mapColecciones[c.prefijo]) mapColecciones[c.prefijo] = { nombre: c.prefijo, total: 0, obtenidas: 0 };
+        mapColecciones[c.prefijo].total++;
+        if (estadoJuego.coleccion.includes(c.id)) mapColecciones[c.prefijo].obtenidas++;
+      });
+
+      // Agrupar por equipo
+      const mapEquipos = {};
+      COLECCION_CARTAS.forEach(c => {
+        const eq = c.equipo || "Sin equipo";
+        if (!mapEquipos[eq]) mapEquipos[eq] = { nombre: eq, escudo: c.escudo || "", total: 0, obtenidas: 0 };
+        mapEquipos[eq].total++;
+        if (!mapEquipos[eq].escudo && c.escudo) mapEquipos[eq].escudo = c.escudo;
+        if (estadoJuego.coleccion.includes(c.id)) mapEquipos[eq].obtenidas++;
+      });
+
+      const listaColecciones = Object.values(mapColecciones).sort((a, b) => a.nombre.localeCompare(b.nombre));
+      const listaEquipos = Object.values(mapEquipos).sort((a, b) => {
+        const pA = a.obtenidas / a.total;
+        const pB = b.obtenidas / b.total;
+        return pB - pA || a.nombre.localeCompare(b.nombre, "es");
+      });
+
+      const htmlColecciones = listaColecciones.map(col => {
+        const porc = Math.round((col.obtenidas / col.total) * 100);
+        const completa = col.obtenidas === col.total;
+        return `
+          <div class="progreso-card ${completa ? "completada" : ""}">
+            <div class="progreso-card-top">
+              <div class="progreso-identidad">
+                <span style="font-size:1.4rem;">🗂️</span>
+                <div class="progreso-card-titulo">Colección ${col.nombre}</div>
+              </div>
+              <span class="progreso-recompensa-tag ${completa ? "tag-hito-logrado" : "tag-hito-pendiente"}">
+                ${completa ? "✅ +300 💰 Cobrado" : "🏆 +300 💰"}
+              </span>
+            </div>
+            <div class="barra-track"><div class="barra-fill" style="width:${porc}%"></div></div>
+            <div class="progreso-card-pie">
+              <span><strong>${col.obtenidas} / ${col.total}</strong> cartas (${porc}%)</span>
+              <button class="btn-ver-grupo" data-tipo="coleccion" data-valor="${col.nombre}">Ver cartas ➔</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const htmlEquipos = listaEquipos.map(eq => {
+        const porc = Math.round((eq.obtenidas / eq.total) * 100);
+        const completa = eq.obtenidas === eq.total;
+        return `
+          <div class="progreso-card ${completa ? "completada" : ""}">
+            <div class="progreso-card-top">
+              <div class="progreso-identidad">
+                ${eq.escudo ? `<img src="${eq.escudo}" alt="${eq.nombre}" class="progreso-escudo" onerror="this.style.display='none'">` : `<span style="font-size:1.3rem;">🛡️</span>`}
+                <div class="progreso-card-titulo" title="${eq.nombre}">${eq.nombre}</div>
+              </div>
+              <span class="progreso-recompensa-tag ${completa ? "tag-hito-logrado" : "tag-hito-pendiente"}">
+                ${completa ? "✅ +200 💰 Cobrado" : "🏆 +200 💰"}
+              </span>
+            </div>
+            <div class="barra-track"><div class="barra-fill" style="width:${porc}%"></div></div>
+            <div class="progreso-card-pie">
+              <span><strong>${eq.obtenidas} / ${eq.total}</strong> cartas (${porc}%)</span>
+              <button class="btn-ver-grupo" data-tipo="equipo" data-valor="${eq.nombre}">Ver cartas ➔</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      contenedor.innerHTML = `
+        <div class="progreso-resumen-global">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:1.6rem; font-weight:900;">PROGRESO GLOBAL DEL ÁLBUM</h2>
+            <span style="font-size:1.1rem; font-weight:800; color:#38bdf8;">${conseguidas} / ${total} (${porcGlobal}%)</span>
+          </div>
+          <div class="barra-track" style="height:14px;">
+            <div class="barra-fill" style="width:${porcGlobal}%"></div>
+          </div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-top:10px;">
+            Completa equipos enteros (+${RECOMPENSA_HITO_EQUIPO} 💰) o colecciones completas (+${RECOMPENSA_HITO_COLECCION} 💰) para ganar monedas extra automáticamente.
+          </p>
+        </div>
+
+        <h3 class="progreso-seccion-titulo"><span>🗂️ Colecciones</span></h3>
+        <div class="progreso-grid">${htmlColecciones}</div>
+
+        <h3 class="progreso-seccion-titulo"><span>🛡️ Equipos (${listaEquipos.length})</span></h3>
+        <div class="progreso-grid">${htmlEquipos}</div>
+      `;
+
+      contenedor.querySelectorAll(".btn-ver-grupo").forEach(btn => {
+        btn.addEventListener("click", () => {
+          resetearFiltros();
+          if (btn.dataset.tipo === "coleccion") {
+            filtrosActivos.coleccion = btn.dataset.valor;
+            document.getElementById("filtro-coleccion").value = btn.dataset.valor;
+          } else {
+            filtrosActivos.equipo = btn.dataset.valor;
+            document.getElementById("filtro-equipo").value = btn.dataset.valor;
+          }
+          cambiarVistaPrincipal("album");
+          renderizarAlbum();
+        });
+      });
+    }
+
+    /* =========================================
+       BANCO DE REPETIDAS E INTERCAMBIO (TRADE-UP)
+       ========================================= */
+    function consumirRepetidas(cantidadNecesaria) {
+      // Ordenar cartas con repetidas priorizando Base -> Rara -> Especial
+      const ordenRareza = { base: 1, rara: 2, especial: 3 };
+      const idsDisponibles = Object.keys(estadoJuego.repetidas)
+        .filter(id => (estadoJuego.repetidas[id] || 0) > 0)
+        .sort((idA, idB) => {
+          const cA = COLECCION_CARTAS.find(c => c.id === idA);
+          const cB = COLECCION_CARTAS.find(c => c.id === idB);
+          const rA = ordenRareza[normalizarTexto(cA?.rareza)] || 1;
+          const rB = ordenRareza[normalizarTexto(cB?.rareza)] || 1;
+          return rA - rB;
+        });
+
+      let porDescontar = cantidadNecesaria;
+      for (const id of idsDisponibles) {
+        if (porDescontar <= 0) break;
+        const disponibles = estadoJuego.repetidas[id] || 0;
+        const aQuitar = Math.min(disponibles, porDescontar);
+        estadoJuego.repetidas[id] -= aQuitar;
+        if (estadoJuego.repetidas[id] <= 0) {
+          delete estadoJuego.repetidas[id];
+        }
+        porDescontar -= aQuitar;
+      }
+    }
+
+    function abrirModalIntercambio() {
+      actualizarModalIntercambio();
+      document.getElementById("intercambio-modal").classList.remove("oculto");
+    }
+
+    function actualizarModalIntercambio() {
+      const totalRep = obtenerTotalRepetidas();
+      document.getElementById("total-repetidas-modal").textContent = `${totalRep} carta(s)`;
+
+      const faltantes = COLECCION_CARTAS.filter(c => !estadoJuego.coleccion.includes(c.id));
+      const faltantesElite = faltantes.filter(c => {
+        const r = normalizarTexto(c.rareza);
+        return r === "rara" || r === "especial";
+      });
+
+      const btnNueva = document.getElementById("btn-canje-nueva");
+      const btnSobreOro = document.getElementById("btn-canje-sobre-oro");
+      const btnElite = document.getElementById("btn-canje-elite");
+
+      if (faltantes.length === 0) {
+        btnNueva.textContent = "¡Álbum 100% completo!";
+        btnNueva.disabled = true;
+      } else {
+        btnNueva.textContent = "Canjear (3 rep.)";
+        btnNueva.disabled = totalRep < 3;
+      }
+
+      btnSobreOro.textContent = "Canjear (5 rep.)";
+      btnSobreOro.disabled = totalRep < 5 || COLECCION_CARTAS.length === 0;
+
+      if (faltantesElite.length === 0) {
+        btnElite.textContent = "¡Todas conseguidas!";
+        btnElite.disabled = true;
+      } else {
+        btnElite.textContent = "Canjear (8 rep.)";
+        btnElite.disabled = totalRep < 8;
+      }
+
+      // Renderizar lista de repetidas individuales
+      const listaEl = document.getElementById("lista-repetidas-modal");
+      const entradas = Object.entries(estadoJuego.repetidas).filter(([, cant]) => cant > 0);
+
+      if (entradas.length === 0) {
+        listaEl.innerHTML = `<p style="color:#64748b; font-size:0.84rem; grid-column:1/-1;">Aún no tienes cartas repetidas. Abre sobres para acumular copias extra.</p>`;
+        return;
+      }
+
+      listaEl.innerHTML = entradas.map(([id, cant]) => {
+        const carta = COLECCION_CARTAS.find(c => c.id === id);
+        if (!carta) return "";
+        const valorVenta = normalizarTexto(carta.rareza) === "especial" ? 150 : (normalizarTexto(carta.rareza) === "rara" ? 60 : 25);
+        return `
+          <div class="item-repetida-fila">
+            <div style="min-width:0;">
+              <div style="font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <span style="color:#a78bfa;">x${cant}</span> ${carta.nombre}
+              </div>
+              <div style="font-size:0.7rem; color:#64748b;">${carta.codigo} · ${carta.rareza}</div>
+            </div>
+            <button class="btn-vender-rep" data-vender-id="${carta.id}" data-valor="${valorVenta}" title="Vender 1 copia repetida">
+              Vender +${valorVenta} 💰
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      listaEl.querySelectorAll(".btn-vender-rep").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.venderId;
+          const valor = Number(btn.dataset.valor);
+          if ((estadoJuego.repetidas[id] || 0) > 0) {
+            estadoJuego.repetidas[id]--;
+            if (estadoJuego.repetidas[id] <= 0) delete estadoJuego.repetidas[id];
+            estadoJuego.monedas += valor;
+            guardarEstado();
+            renderizarAlbum();
+            actualizarModalIntercambio();
+          }
+        });
+      });
+    }
+
+    function ejecutarCanjeCartaNueva(costeRepetidas, soloElite) {
+      if (obtenerTotalRepetidas() < costeRepetidas) return;
+
+      let candidatas = COLECCION_CARTAS.filter(c => !estadoJuego.coleccion.includes(c.id));
+      if (soloElite) {
+        candidatas = candidatas.filter(c => {
+          const r = normalizarTexto(c.rareza);
+          return r === "rara" || r === "especial";
+        });
+      }
+      if (candidatas.length === 0) return;
+
+      // Selección ponderada por rareza
+      const pesos = soloElite ? { Rara: 72, Especial: 28 } : { Base: 75, Rara: 20, Especial: 5 };
+      const bolsa = [];
+      candidatas.forEach(c => {
+        const peso = pesos[c.rareza] || 50;
+        for (let i = 0; i < peso; i++) bolsa.push(c);
+      });
+
+      const cartaGanada = bolsa[Math.floor(Math.random() * bolsa.length)];
+      consumirRepetidas(costeRepetidas);
+
+      document.getElementById("intercambio-modal").classList.add("oculto");
+      lanzarAperturaDirecta([cartaGanada], soloElite ? "oro" : "basico", "¡Canje completado!");
     }
 
     /* =========================================
@@ -1619,12 +2390,19 @@
 
     function iniciarCompraSobre(tipoSobre) {
       const cfg = CONFIG_SOBRES[tipoSobre];
-      if (!cfg || estadoJuego.monedas < cfg.coste || COLECCION_CARTAS.length === 0) return;
+      if (!cfg || COLECCION_CARTAS.length === 0) return;
+
+      if (tipoSobre === "gratis") {
+        if (tiempoRestanteSobreGratis() > 0) return;
+        estadoJuego.ultimoSobreGratis = Date.now();
+      } else {
+        if (estadoJuego.monedas < cfg.coste) return;
+        estadoJuego.monedas -= cfg.coste;
+      }
 
       limpiarTemporizadoresRevelado();
       abriendoSobreEnCurso = false;
       ultimoTipoSobre = tipoSobre;
-      estadoJuego.monedas -= cfg.coste;
       guardarEstado();
 
       const tiradas = generarTiradasSinRepetidas(tipoSobre);
@@ -1634,7 +2412,8 @@
         tipoSobre,
         tiradas,
         walkoutsPendientes,
-        walkoutIndex: 0
+        walkoutIndex: 0,
+        tituloPersonalizado: "¡Cartas obtenidas!"
       };
 
       document.getElementById("tienda-modal").classList.add("oculto");
@@ -1644,12 +2423,39 @@
 
       faseCerrado.classList.remove("abriendo");
       faseCerrado.style.display = "flex";
-      faseCerrado.className = `sobre-cerrado-anim ${tipoSobre === "oro" ? "es-oro" : ""}`;
+      const claseExtra = tipoSobre === "oro" ? "es-oro" : (tipoSobre === "gratis" ? "es-gratis" : "");
+      faseCerrado.className = `sobre-cerrado-anim ${claseExtra}`;
       document.getElementById("titulo-sobre-abriendo").textContent = cfg.nombre;
 
       faseWalkout.style.display = "none";
       faseAbierta.style.display = "none";
       document.getElementById("apertura-modal").classList.remove("oculto");
+    }
+
+    function lanzarAperturaDirecta(tiradas, tipoVisual, tituloPersonalizado) {
+      limpiarTemporizadoresRevelado();
+      abriendoSobreEnCurso = false;
+      const walkoutsPendientes = tiradas.filter(c => normalizarTexto(c.rareza) === "especial");
+
+      sobrePendiente = {
+        tipoSobre: tipoVisual,
+        tiradas,
+        walkoutsPendientes,
+        walkoutIndex: 0,
+        tituloPersonalizado
+      };
+
+      document.getElementById("fase-sobre-cerrado").style.display = "none";
+      document.getElementById("fase-walkout").style.display = "none";
+      document.getElementById("fase-cartas-abiertas").style.display = "none";
+      document.getElementById("apertura-modal").classList.remove("oculto");
+
+      if (walkoutsPendientes.length > 0) {
+        mostrarSiguienteWalkout();
+      } else {
+        dispararFlash(tipoVisual === "oro");
+        mostrarGridCartasSobre();
+      }
     }
 
     function dispararFlash(esOro = false) {
@@ -1681,7 +2487,7 @@
       const placeholder = `https://placehold.co/630x880/1e293b/facc15?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
       const textoBotonSiguiente = (idx + 1 < total)
         ? `Siguiente Walkout (${idx + 2}/${total}) ➔`
-        : "Ver todas las cartas del sobre ➔";
+        : "Ver resultado ➔";
 
       contenedor.innerHTML = `
         <div class="walkout-banner">
@@ -1755,10 +2561,16 @@
       document.getElementById("fase-walkout").style.display = "none";
       const faseAbierta = document.getElementById("fase-cartas-abiertas");
       const gridReveladas = document.getElementById("cartas-reveladas-grid");
+      const bannerHitos = document.getElementById("banner-hitos-sobre");
       gridReveladas.innerHTML = "";
+      bannerHitos.innerHTML = "";
       limpiarTemporizadoresRevelado();
 
-      let monedasDevueltas = 0;
+      document.getElementById("titulo-resultado-apertura").textContent =
+        sobrePendiente.tituloPersonalizado || "¡Cartas obtenidas!";
+
+      let nuevasCount = 0;
+      let repetidasCount = 0;
       let retrasoAcumulado = 0;
 
       sobrePendiente.tiradas.forEach((carta, index) => {
@@ -1769,6 +2581,7 @@
 
         if (!yaLaTenia) {
           estadoJuego.coleccion.push(carta.id);
+          nuevasCount++;
           if (esEspecial) {
             etiquetaTexto = "⭐ ¡ESPECIAL NUEVA!";
             claseTag = "tag-especial";
@@ -1777,9 +2590,10 @@
             claseTag = "tag-nueva";
           }
         } else {
-          const reembolso = esEspecial ? 150 : (normalizarTexto(carta.rareza) === "rara" ? 60 : 25);
-          monedasDevueltas += reembolso;
-          etiquetaTexto = `REPETIDA (+${reembolso} 💰)`;
+          estadoJuego.repetidas[carta.id] = (estadoJuego.repetidas[carta.id] || 0) + 1;
+          repetidasCount++;
+          const totalCopias = estadoJuego.repetidas[carta.id] + 1;
+          etiquetaTexto = `🔁 REPETIDA (x${totalCopias})`;
           claseTag = "tag-repetida";
         }
 
@@ -1814,7 +2628,6 @@
           actualizarEstadoBotonVoltearTodas();
         });
 
-        // Las cartas que no tuvieron walkout se voltean automáticamente de forma escalonada
         if (!esEspecial) {
           const tiempoVolteo = 550 + retrasoAcumulado * 420;
           retrasoAcumulado++;
@@ -1827,15 +2640,25 @@
         }
       });
 
-      if (monedasDevueltas > 0) {
-        estadoJuego.monedas += monedasDevueltas;
-        document.getElementById("resumen-sobre-monedas").textContent = `Has recuperado +${monedasDevueltas} 💰 por cartas repetidas en tu álbum`;
+      // Comprobar si se completó algún equipo o colección con estas nuevas cartas
+      const nuevosHitos = comprobarNuevosHitos();
+      if (nuevosHitos.length > 0) {
+        bannerHitos.innerHTML = nuevosHitos.map(h =>
+          `<div class="pill-hito-ganado">🏆 ${h.titulo} (+${h.monedas} 💰)</div>`
+        ).join("");
+      }
+
+      const resumenEl = document.getElementById("resumen-sobre-monedas");
+      if (repetidasCount > 0 && nuevasCount > 0) {
+        resumenEl.textContent = `${nuevasCount} nueva(s) añadidas al álbum · ${repetidasCount} guardada(s) en tu Banco de Repetidas`;
+      } else if (repetidasCount > 0) {
+        resumenEl.textContent = `Todas guardadas en tu Banco de Repetidas (Total: ${obtenerTotalRepetidas()} repetidas)`;
       } else {
-        document.getElementById("resumen-sobre-monedas").textContent = "¡Todas las cartas son nuevas para tu álbum!";
+        resumenEl.textContent = "¡Todas las cartas son nuevas para tu álbum!";
       }
 
       guardarEstado();
-      renderizarAlbum();
+      renderizarTodo();
       faseAbierta.style.display = "block";
       actualizarEstadoBotonVoltearTodas();
       sobrePendiente = null;
@@ -1867,7 +2690,8 @@
     btnVoltearTodas.addEventListener("click", voltearTodasLasCartasSobre);
 
     btnAbrirOtro.addEventListener("click", () => {
-      iniciarCompraSobre(ultimoTipoSobre);
+      const tipoSiguiente = ultimoTipoSobre === "gratis" ? "basico" : ultimoTipoSobre;
+      iniciarCompraSobre(tipoSiguiente);
     });
 
     document.getElementById("btn-recoger-cartas").addEventListener("click", () => {
@@ -1895,6 +2719,7 @@
         : listaCartasFiltradas.findIndex(c => c.id === carta.id);
 
       const laTengo = estadoJuego.coleccion.includes(carta.id);
+      const cantRep = estadoJuego.repetidas[carta.id] || 0;
       const img = document.getElementById("visor-img");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
 
@@ -1921,6 +2746,9 @@
       document.getElementById("reverso-posicion").textContent = carta.posicion;
       document.getElementById("reverso-temporada").textContent = carta.temporada || "2026/27";
       document.getElementById("reverso-id").textContent = carta.id;
+      document.getElementById("reverso-copias-pie").textContent = laTengo
+        ? (cantRep > 0 ? `COPIAS: ${cantRep + 1} (${cantRep} REP.)` : "EN TU ÁLBUM")
+        : "NO CONSEGUIDA";
 
       const escudoBox = document.getElementById("reverso-escudo-box");
       const escudoImg = document.getElementById("reverso-escudo");
@@ -1986,7 +2814,10 @@
       aplicarTransformacion3D(0, 0);
     });
 
-    /* EVENTOS DE FILTROS Y BUSCADOR */
+    /* EVENTOS DE NAVEGACIÓN, FILTROS Y BUSCADOR */
+    document.getElementById("tab-vista-album").addEventListener("click", () => cambiarVistaPrincipal("album"));
+    document.getElementById("tab-vista-progreso").addEventListener("click", () => cambiarVistaPrincipal("progreso"));
+
     const inputBuscador = document.getElementById("buscador-album");
     const btnLimpiarBusqueda = document.getElementById("btn-limpiar-busqueda");
 
@@ -2035,7 +2866,16 @@
 
     document.getElementById("btn-reset-filtros").addEventListener("click", resetearFiltros);
 
-    /* EVENTOS DE TIENDA, CONTROLES Y ATAJOS DE TECLADO */
+    /* EVENTOS DE TIENDA, INTERCAMBIO Y CONTROLES */
+    document.getElementById("btn-sobre-gratis-top").addEventListener("click", () => {
+      if (tiempoRestanteSobreGratis() === 0 && COLECCION_CARTAS.length > 0) {
+        iniciarCompraSobre("gratis");
+      } else {
+        actualizarMarcadores();
+        document.getElementById("tienda-modal").classList.remove("oculto");
+      }
+    });
+
     document.getElementById("btn-abrir-tienda").addEventListener("click", () => {
       actualizarMarcadores();
       document.getElementById("tienda-modal").classList.remove("oculto");
@@ -2047,19 +2887,62 @@
       document.getElementById("tienda-modal").classList.add("oculto");
     });
 
+    document.getElementById("btn-comprar-gratis").addEventListener("click", () => iniciarCompraSobre("gratis"));
     document.getElementById("btn-comprar-basico").addEventListener("click", () => iniciarCompraSobre("basico"));
     document.getElementById("btn-comprar-oro").addEventListener("click", () => iniciarCompraSobre("oro"));
 
-    document.getElementById("btn-sumar-monedas").addEventListener("click", () => {
-      estadoJuego.monedas += 500;
+    document.getElementById("btn-abrir-intercambio").addEventListener("click", abrirModalIntercambio);
+    document.getElementById("btn-cerrar-intercambio").addEventListener("click", () => {
+      document.getElementById("intercambio-modal").classList.add("oculto");
+    });
+    document.getElementById("cerrar-intercambio-fondo").addEventListener("click", () => {
+      document.getElementById("intercambio-modal").classList.add("oculto");
+    });
+
+    document.getElementById("btn-canje-nueva").addEventListener("click", () => ejecutarCanjeCartaNueva(3, false));
+    document.getElementById("btn-canje-elite").addEventListener("click", () => ejecutarCanjeCartaNueva(8, true));
+    document.getElementById("btn-canje-sobre-oro").addEventListener("click", () => {
+      if (obtenerTotalRepetidas() < 5 || COLECCION_CARTAS.length === 0) return;
+      consumirRepetidas(5);
       guardarEstado();
+      document.getElementById("intercambio-modal").classList.add("oculto");
+
+      // Abrir Sobre Oro sin restar monedas
+      limpiarTemporizadoresRevelado();
+      abriendoSobreEnCurso = false;
+      ultimoTipoSobre = "oro";
+      const tiradas = generarTiradasSinRepetidas("oro");
+      const walkoutsPendientes = tiradas.filter(c => normalizarTexto(c.rareza) === "especial");
+
+      sobrePendiente = {
+        tipoSobre: "oro",
+        tiradas,
+        walkoutsPendientes,
+        walkoutIndex: 0,
+        tituloPersonalizado: "¡Sobre Oro de Intercambio!"
+      };
+
+      const faseCerrado = document.getElementById("fase-sobre-cerrado");
+      faseCerrado.classList.remove("abriendo");
+      faseCerrado.style.display = "flex";
+      faseCerrado.className = "sobre-cerrado-anim es-oro";
+      document.getElementById("titulo-sobre-abriendo").textContent = "SOBRE ORO";
+      document.getElementById("fase-walkout").style.display = "none";
+      document.getElementById("fase-cartas-abiertas").style.display = "none";
+      document.getElementById("apertura-modal").classList.remove("oculto");
     });
 
     document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
-      if (confirm("¿Seguro que quieres vaciar tu álbum y reiniciar tus monedas a 500?")) {
-        estadoJuego = { monedas: 500, coleccion: [] };
+      if (confirm("¿Seguro que quieres vaciar tu álbum, borrar tus repetidas y reiniciar tus monedas a 500?")) {
+        estadoJuego = {
+          monedas: 500,
+          coleccion: [],
+          repetidas: {},
+          hitosReclamados: [],
+          ultimoSobreGratis: 0
+        };
         guardarEstado();
-        renderizarAlbum();
+        renderizarTodo();
       }
     });
 
@@ -2075,8 +2958,9 @@
         return;
       }
 
-      if (!document.getElementById("tienda-modal").classList.contains("oculto") && e.key === "Escape") {
+      if (e.key === "Escape") {
         document.getElementById("tienda-modal").classList.add("oculto");
+        document.getElementById("intercambio-modal").classList.add("oculto");
       }
     });
 

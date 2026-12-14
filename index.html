@@ -30,12 +30,52 @@
   <div id="visor-modal" class="modal oculto">
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
     <div class="visor-contenido">
-      <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
+      <div class="visor-barra-superior">
+        <button id="btn-girar-carta" class="btn-girar">🔄 Girar carta</button>
+        <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
+      </div>
       
       <div class="escena-3d">
         <div id="carta-3d" class="carta-3d">
-          <img id="visor-img" src="" alt="Carta">
-          <div id="visor-brillo" class="brillo-holo"></div>
+          <!-- Cara Delantera -->
+          <div class="carta-cara carta-frente">
+            <img id="visor-img" src="" alt="Carta">
+            <div id="visor-brillo" class="brillo-holo"></div>
+          </div>
+
+          <!-- Cara Trasera (Generada automáticamente desde Google Sheets) -->
+          <div class="carta-cara carta-reverso">
+            <div class="reverso-marco">
+              <div class="reverso-top">
+                <span id="reverso-codigo" class="reverso-codigo">BS-001</span>
+                <span id="reverso-rareza" class="reverso-rareza">BASE</span>
+              </div>
+
+              <div class="reverso-centro">
+                <div class="reverso-escudo-box" id="reverso-escudo-box">
+                  <img id="reverso-escudo" src="" alt="Escudo">
+                </div>
+                <h3 id="reverso-nombre" class="reverso-nombre">JUGADOR</h3>
+                <p id="reverso-equipo" class="reverso-equipo">Equipo</p>
+              </div>
+
+              <div class="reverso-ficha">
+                <div class="ficha-dato">
+                  <span class="ficha-etiqueta">POSICIÓN</span>
+                  <span id="reverso-posicion" class="ficha-valor">DEL</span>
+                </div>
+                <div class="ficha-dato">
+                  <span class="ficha-etiqueta">TEMPORADA</span>
+                  <span class="ficha-valor">2026/27</span>
+                </div>
+              </div>
+
+              <div class="reverso-pie">
+                <span id="reverso-id">id-carta</span>
+                <span>COLECCIÓN OFICIAL</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -43,7 +83,7 @@
         <span id="visor-codigo" class="tag-codigo">BS-001</span>
         <h2 id="visor-nombre">Jugador</h2>
         <p id="visor-detalles">Equipo • POS • Rareza</p>
-        <p class="pista-3d">Mueve el ratón o desliza el dedo sobre la carta para ver el efecto 3D</p>
+        <p class="pista-3d">Haz clic en la carta para girarla o mueve el ratón para ver el efecto 3D</p>
       </div>
     </div>
   </div>

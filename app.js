@@ -4,6 +4,7 @@ const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1v
 const STORAGE_KEY = "album_futbol_progreso_v1";
 let COLECCION_CARTAS = [];
 let cartasConseguidas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+let cartaGirada = false;
 
 const gridAlbum = document.getElementById("grid-album");
 const contadorProgreso = document.getElementById("contador-progreso");
@@ -30,6 +31,7 @@ function parsearCSV(textoCSV) {
       posicion: fila["Posición"] || fila["Posicion"] || "",
       equipo: fila["Equipo"] || "",
       rareza: fila["Rareza"] || "Base",
+      escudo: fila["Escudo"] || "",
       imagen: `cartas/${fila["ID"]}.png`
     };
   }).filter(c => c.id !== "" && c.nombre !== "");
@@ -82,18 +84,50 @@ function renderizarAlbum() {
   contadorProgreso.textContent = `${totalConseguidas} / ${COLECCION_CARTAS.length} cartas`;
 }
 
+function aplicarTransformacion3D(rotarX = 0, rotarY = 0) {
+  const baseGiroY = cartaGirada ? 180 : 0;
+  carta3D.style.transform = `rotateX(${rotarX}deg) rotateY(${baseGiroY + rotarY}deg)`;
+}
+
+function alternarGiroCarta() {
+  cartaGirada = !cartaGirada;
+  aplicarTransformacion3D(0, 0);
+}
+
 function abrirVisor3D(carta) {
+  cartaGirada = false;
+
+  // Cara delantera
   const img = document.getElementById("visor-img");
   img.src = carta.imagen;
   img.onerror = () => {
     img.src = `https://placehold.co/630x880/1e293b/38bdf8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}`;
   };
 
+  // Cara trasera
+  document.getElementById("reverso-codigo").textContent = carta.codigo;
+  document.getElementById("reverso-rareza").textContent = carta.rareza;
+  document.getElementById("reverso-nombre").textContent = carta.nombre;
+  document.getElementById("reverso-equipo").textContent = carta.equipo;
+  document.getElementById("reverso-posicion").textContent = carta.posicion;
+  document.getElementById("reverso-id").textContent = carta.id;
+
+  const escudoBox = document.getElementById("reverso-escudo-box");
+  const escudoImg = document.getElementById("reverso-escudo");
+  if (carta.escudo) {
+    escudoBox.style.display = "flex";
+    escudoImg.src = carta.escudo;
+    escudoImg.onerror = () => { escudoBox.style.display = "none"; };
+  } else {
+    escudoBox.style.display = "none";
+  }
+
+  // Info inferior del modal
   document.getElementById("visor-codigo").textContent = carta.codigo;
   document.getElementById("visor-nombre").textContent = carta.nombre;
   document.getElementById("visor-detalles").textContent = `${carta.equipo} • ${carta.posicion} • ${carta.rareza}`;
 
-  carta3D.style.transform = "rotateX(0deg) rotateY(0deg)";
+  aplicarTransformacion3D(0, 0);
   visorModal.classList.remove("oculto");
 }
 
@@ -103,6 +137,8 @@ function cerrarVisor() {
 
 document.getElementById("btn-cerrar-modal").addEventListener("click", cerrarVisor);
 document.getElementById("cerrar-modal-fondo").addEventListener("click", cerrarVisor);
+document.getElementById("btn-girar-carta").addEventListener("click", alternarGiroCarta);
+carta3D.addEventListener("click", alternarGiroCarta);
 
 function manejarMovimiento3D(clientX, clientY) {
   const rect = carta3D.getBoundingClientRect();
@@ -111,7 +147,7 @@ function manejarMovimiento3D(clientX, clientY) {
   const rotarY = ((x - rect.width / 2) / (rect.width / 2)) * 18;
   const rotarX = ((rect.height / 2 - y) / (rect.height / 2)) * 18;
 
-  carta3D.style.transform = `rotateX(${rotarX}deg) rotateY(${rotarY}deg)`;
+  aplicarTransformacion3D(rotarX, rotarY);
 
   const porcX = (x / rect.width) * 100;
   const porcY = (y / rect.height) * 100;
@@ -119,7 +155,7 @@ function manejarMovimiento3D(clientX, clientY) {
 }
 
 carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
-carta3D.addEventListener("mouseleave", () => carta3D.style.transform = "rotateX(0deg) rotateY(0deg)");
+carta3D.addEventListener("mouseleave", () => aplicarTransformacion3D(0, 0));
 carta3D.addEventListener("touchmove", (e) => {
   e.preventDefault();
   carta3D.classList.add("activa");
@@ -127,7 +163,7 @@ carta3D.addEventListener("touchmove", (e) => {
 }, { passive: false });
 carta3D.addEventListener("touchend", () => {
   carta3D.classList.remove("activa");
-  carta3D.style.transform = "rotateX(0deg) rotateY(0deg)";
+  aplicarTransformacion3D(0, 0);
 });
 
 document.getElementById("btn-demo-desbloquear").addEventListener("click", () => {

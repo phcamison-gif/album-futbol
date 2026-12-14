@@ -14,7 +14,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion, .progreso-card-titulo {
+    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion, .progreso-card-titulo, .sobre-pack-titulo, .sobre-pack-badge {
       font-family: 'Barlow Condensed', sans-serif;
       letter-spacing: 0.03em;
     }
@@ -60,6 +60,12 @@
       font-size: 0.82rem;
       font-weight: 700;
       border: 1px solid #334155;
+    }
+
+    .badge-holo-top {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(56, 189, 248, 0.2));
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.45);
     }
 
     .panel-economico {
@@ -182,8 +188,8 @@
 
     .buscador-wrapper {
       position: relative;
-      flex: 1 1 260px;
-      min-width: 220px;
+      flex: 1 1 250px;
+      min-width: 210px;
     }
 
     .buscador-icono {
@@ -237,15 +243,19 @@
     .tab-estado {
       background: transparent;
       color: #94a3b8;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
     .tab-estado.activa {
       background: #1e293b;
       color: #38bdf8;
+    }
+
+    .tab-estado[data-estado="holos"].activa {
+      color: #f472b6;
     }
 
     .filtros-selects {
@@ -323,6 +333,29 @@
       background: #1e293b;
     }
 
+    /* Efecto Holográfico limpio en cuadrícula del álbum */
+    .slot-carta.es-holo {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.48), 0 0 10px rgba(56, 189, 248, 0.45);
+      outline: 2px solid rgba(244, 114, 182, 0.85);
+    }
+
+    .slot-carta.es-holo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        transparent 20%,
+        rgba(255, 0, 128, 0.22) 38%,
+        rgba(0, 255, 255, 0.22) 52%,
+        rgba(255, 255, 0, 0.22) 66%,
+        transparent 82%
+      );
+      mix-blend-mode: color-dodge;
+      z-index: 2;
+    }
+
     .slot-carta img {
       width: 100%;
       height: 100%;
@@ -332,7 +365,20 @@
       pointer-events: none;
     }
 
-    /* Badge de copias repetidas en el álbum */
+    .badge-holo-slot {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      letter-spacing: 0.05em;
+      z-index: 4;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.75);
+    }
+
     .badge-repetida-slot {
       position: absolute;
       top: 8px;
@@ -343,7 +389,7 @@
       font-size: 0.72rem;
       font-weight: 900;
       padding: 2px 7px;
-      z-index: 3;
+      z-index: 4;
       box-shadow: 0 2px 8px rgba(0,0,0,0.7);
     }
 
@@ -678,7 +724,7 @@
     }
 
     /* =========================================
-       APERTURA DE SOBRE Y WALKOUT
+       APERTURA DE SOBRE MEJORADA (3D + RASGADO)
        ========================================= */
     .apertura-contenido {
       position: relative;
@@ -691,85 +737,298 @@
       margin: auto;
     }
 
-    .sobre-cerrado-anim {
-      width: 245px;
-      aspect-ratio: 63 / 88;
-      background: linear-gradient(145deg, #2563eb 0%, #1e3a8a 60%, #0f172a 100%);
-      border: 4px solid #93c5fd;
+    .escena-sobre-3d {
       position: relative;
+      perspective: 1100px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 25px 60px rgba(37, 99, 235, 0.55);
-      animation: flotarSobre 1.8s ease-in-out infinite;
-      text-align: center;
-      padding: 20px;
-      user-select: none;
-      overflow: hidden;
+      padding: 24px;
     }
 
-    .sobre-cerrado-anim::before {
+    .sobre-aura {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, transparent 70%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: pulsarAura 2.2s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .sobre-aura.es-oro {
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.45) 0%, rgba(245, 158, 11, 0.15) 45%, transparent 72%);
+    }
+
+    .sobre-aura.es-gratis {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+    }
+
+    @keyframes pulsarAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .sobre-pack {
+      position: relative;
+      z-index: 2;
+      width: 260px;
+      aspect-ratio: 63 / 92;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: flotarSobre 2.4s ease-in-out infinite;
+    }
+
+    .sobre-pack:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes flotarSobre {
+      0%, 100% { transform: translateY(0) rotateZ(0deg); }
+      50% { transform: translateY(-10px) rotateZ(0.6deg); }
+    }
+
+    .sobre-tapa {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e3a8a 100%);
+      border-top: 3px solid #bfdbfe;
+      border-left: 3px solid #93c5fd;
+      border-right: 3px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 -4px 18px rgba(37, 99, 235, 0.4);
+      transform-origin: left bottom;
+    }
+
+    .sobre-tapa::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 36px;
+      height: 12px;
       background: repeating-linear-gradient(
-        -45deg,
-        rgba(255,255,255,0.14),
-        rgba(255,255,255,0.14) 8px,
-        transparent 8px,
-        transparent 16px
+        90deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 3px,
+        rgba(0,0,0,0.2) 3px,
+        rgba(0,0,0,0.2) 6px
       );
-      border-bottom: 2px dashed rgba(255,255,255,0.45);
     }
 
-    .sobre-cerrado-anim.es-oro {
-      background: linear-gradient(145deg, #f59e0b 0%, #92400e 60%, #1c1917 100%);
+    .sobre-tapa-texto {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #e0f2fe;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .sobre-linea-corte {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ffffff 0px,
+        #ffffff 8px,
+        transparent 8px,
+        transparent 14px
+      );
+      opacity: 0.65;
+      z-index: 5;
+      transition: all 0.25s ease;
+    }
+
+    .sobre-cuerpo {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 58px);
+      background: radial-gradient(circle at 30% 25%, #3b82f6 0%, #1e3a8a 58%, #090d16 100%);
+      border-left: 3px solid #93c5fd;
+      border-right: 3px solid #93c5fd;
+      border-bottom: 3px solid #93c5fd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 24px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(37, 99, 235, 0.45);
+    }
+
+    .sobre-cuerpo::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 3px,
+        rgba(0,0,0,0.25) 3px,
+        rgba(0,0,0,0.25) 6px
+      );
+    }
+
+    .sobre-brillo-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.26) 45%,
+        rgba(255, 255, 255, 0.05) 55%,
+        transparent 80%
+      );
+      background-size: 220% 220%;
+      animation: barridoSobreFoil 3.4s ease-in-out infinite;
+      mix-blend-mode: overlay;
+      z-index: 3;
+    }
+
+    @keyframes barridoSobreFoil {
+      0% { background-position: 140% 0%; }
+      50% { background-position: -40% 100%; }
+      100% { background-position: 140% 0%; }
+    }
+
+    .sobre-pack.es-oro .sobre-tapa {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #78350f 100%);
       border-color: #fde047;
-      box-shadow: 0 25px 60px rgba(234, 179, 8, 0.55);
+    }
+    .sobre-pack.es-oro .sobre-cuerpo {
+      background: radial-gradient(circle at 30% 25%, #fbbf24 0%, #92400e 55%, #1c140d 100%);
+      border-color: #fde047;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(250, 204, 21, 0.5);
     }
 
-    .sobre-cerrado-anim.es-gratis {
-      background: linear-gradient(145deg, #10b981 0%, #065f46 60%, #0f172a 100%);
+    .sobre-pack.es-gratis .sobre-tapa {
+      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #064e3b 100%);
       border-color: #6ee7b7;
-      box-shadow: 0 25px 60px rgba(16, 185, 129, 0.55);
+    }
+    .sobre-pack.es-gratis .sobre-cuerpo {
+      background: radial-gradient(circle at 30% 25%, #34d399 0%, #065f46 58%, #071914 100%);
+      border-color: #6ee7b7;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 38px rgba(16, 185, 129, 0.45);
     }
 
-    @keyframes flotarSobre {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.02); }
+    .sobre-pack-emblema {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.7rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      margin-top: 6px;
     }
 
-    .sobre-cerrado-anim.abriendo {
-      animation: sacudirYEstallar 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    .sobre-pack-titulo {
+      font-size: 2.05rem;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.65);
+    }
+
+    .sobre-pack-badge {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #f8fafc;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .sobre-instruccion-pie {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+      animation: parpadeoSuave 1.6s ease-in-out infinite;
+    }
+
+    @keyframes parpadeoSuave {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .sobre-pack.rasgando {
+      animation: tensionSobre 0.32s ease-in-out forwards;
       pointer-events: none;
     }
 
-    @keyframes sacudirYEstallar {
+    .sobre-pack.rasgando .sobre-linea-corte {
+      background: #ffffff;
+      box-shadow: 0 0 22px #ffffff, 0 0 40px #38bdf8;
+      opacity: 1;
+      transform: scaleY(2.2);
+    }
+
+    .sobre-pack.es-oro.rasgando .sobre-linea-corte {
+      box-shadow: 0 0 24px #ffffff, 0 0 45px #facc15;
+    }
+
+    .sobre-pack.rasgando .sobre-tapa {
+      animation: arrancarSolapa 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards;
+    }
+
+    .sobre-pack.rasgando .sobre-cuerpo {
+      animation: soltarCuerpoSobre 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+
+    @keyframes tensionSobre {
       0% { transform: scale(1) rotate(0deg); }
-      15% { transform: scale(1.05) rotate(-5deg); }
-      30% { transform: scale(1.08) rotate(5deg); }
-      45% { transform: scale(1.1) rotate(-6deg); }
-      60% { transform: scale(1.12) rotate(4deg); filter: brightness(1.4); }
-      80% { transform: scale(1.25); filter: brightness(2.5); opacity: 0.9; }
-      100% { transform: scale(1.5); filter: brightness(3); opacity: 0; }
+      25% { transform: scale(1.04) rotate(-3deg); }
+      50% { transform: scale(1.06) rotate(3deg); }
+      75% { transform: scale(1.08) rotate(-2deg); }
+      100% { transform: scale(1.09) rotate(0deg); }
+    }
+
+    @keyframes arrancarSolapa {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-125px) translateX(28px) rotate(-18deg); opacity: 0; }
+    }
+
+    @keyframes soltarCuerpoSobre {
+      0% { transform: translateY(0) scale(1); opacity: 1; filter: brightness(1); }
+      40% { transform: translateY(8px) scale(1.03); opacity: 1; filter: brightness(1.6); }
+      100% { transform: translateY(75px) scale(0.92); opacity: 0; filter: brightness(2.2); }
     }
 
     .flash-apertura {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(56,189,248,0.45) 50%, transparent 80%);
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(56,189,248,0.5) 48%, transparent 80%);
       z-index: 150;
       pointer-events: none;
       opacity: 0;
     }
 
     .flash-apertura.es-oro {
-      background: radial-gradient(circle, rgba(255,251,235,0.95) 0%, rgba(250,204,21,0.55) 45%, transparent 80%);
+      background: radial-gradient(circle, rgba(255,251,235,0.98) 0%, rgba(250,204,21,0.6) 45%, transparent 80%);
     }
 
     .flash-apertura.activo {
@@ -974,12 +1233,13 @@
       align-items: center;
       perspective: 1000px;
       opacity: 0;
-      animation: entrarCartaSobre 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: entrarCartaSobre 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes entrarCartaSobre {
-      from { opacity: 0; transform: translateY(35px) scale(0.8); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(45px) scale(0.75); }
+      75% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .carta-sobre-flip {
@@ -1023,6 +1283,10 @@
       border-color: #facc15;
       box-shadow: 0 0 25px rgba(250, 204, 21, 0.55);
     }
+    .carta-sobre-dorso.es-holo-pack {
+      border-color: #f472b6;
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.65), 0 0 16px rgba(56, 189, 248, 0.55);
+    }
 
     .dorso-sobre-titulo {
       font-size: 1.35rem;
@@ -1046,11 +1310,49 @@
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
     }
 
+    .carta-sobre-frente.es-holo-pack {
+      outline: 3px solid #f472b6;
+      box-shadow: 0 0 32px rgba(236, 72, 153, 0.75), 0 0 18px rgba(56, 189, 248, 0.65);
+    }
+
+    .carta-sobre-frente.es-holo-pack::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(255, 0, 128, 0.35) 35%,
+        rgba(0, 255, 255, 0.35) 50%,
+        rgba(255, 255, 0, 0.35) 65%,
+        transparent 85%
+      );
+      mix-blend-mode: color-dodge;
+    }
+
     .carta-sobre-frente img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .destello-volteo {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .carta-sobre-flip.volteada .destello-volteo {
+      animation: barridoCartaVolteo 0.65s ease-out 0.15s forwards;
+    }
+
+    @keyframes barridoCartaVolteo {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(120%); }
     }
 
     .estado-sobre-tag {
@@ -1072,6 +1374,11 @@
 
     .tag-nueva { background: #16a34a; color: white; }
     .tag-especial { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0f19; }
+    .tag-holo {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.5);
+    }
     .tag-repetida { background: #2e1065; color: #c4b5fd; border: 1px solid #7c3aed; }
 
     .botones-post-sobre {
@@ -1103,14 +1410,29 @@
     .visor-nav-grupo {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn-girar {
       background: #1e293b;
       color: #38bdf8;
       border: 1px solid #334155;
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-holo-toggle {
+      background: #1e293b;
+      color: #f472b6;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-holo-toggle.activo {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      border-color: transparent;
     }
 
     .btn-cerrar {
@@ -1142,6 +1464,10 @@
       user-select: none;
     }
 
+    .carta-3d.es-holo {
+      box-shadow: 0 0 38px rgba(236, 72, 153, 0.55), 0 0 20px rgba(56, 189, 248, 0.45), 0 25px 50px rgba(0, 0, 0, 0.85);
+    }
+
     .carta-cara {
       position: absolute;
       inset: 0;
@@ -1157,6 +1483,30 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    /* Capa Holográfica original lisa (sin puntos) en el visor 3D */
+    .capa-holo-visor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(255, 0, 128, 0.35) 30%,
+        rgba(0, 255, 255, 0.35) 50%,
+        rgba(255, 255, 0, 0.35) 70%,
+        transparent 85%
+      );
+      background-size: 200% 200%;
+      background-position: 50% 50%;
+      mix-blend-mode: color-dodge;
+      display: none;
+      z-index: 2;
+    }
+
+    .carta-3d.es-holo .capa-holo-visor {
       display: block;
     }
 
@@ -1206,6 +1556,10 @@
       flex-direction: column;
     }
 
+    .carta-3d.es-holo .carta-reverso {
+      border-color: #f472b6;
+    }
+
     .reverso-marco {
       border: 1px solid rgba(255, 255, 255, 0.16);
       height: 100%;
@@ -1238,6 +1592,11 @@
       font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
+    }
+
+    .reverso-rareza.es-holo-tag {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+      color: #ffffff;
     }
 
     .reverso-centro { text-align: center; }
@@ -1336,6 +1695,9 @@
       .walkout-carta-frame {
         width: 195px;
       }
+      .sobre-pack {
+        width: 230px;
+      }
       .tabs-estado {
         width: 100%;
         justify-content: space-between;
@@ -1343,6 +1705,8 @@
       .tab-estado {
         flex: 1;
         text-align: center;
+        padding: 6px 4px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -1355,6 +1719,7 @@
     <div class="brand">
       <h1>⚽ Álbum Coleccionable</h1>
       <span id="contador-progreso" class="badge">0 / 0 cartas</span>
+      <span id="contador-holos" class="badge badge-holo-top">✨ 0 Holos</span>
     </div>
 
     <div class="panel-economico">
@@ -1370,7 +1735,6 @@
   </header>
 
   <main class="contenedor">
-    <!-- NAVEGACIÓN ENTRE ÁLBUM Y PROGRESO -->
     <nav class="nav-vistas" aria-label="Vistas principales">
       <button id="tab-vista-album" class="btn-vista activa">📖 Álbum</button>
       <button id="tab-vista-progreso" class="btn-vista">📊 Progreso por Equipos y Colecciones</button>
@@ -1390,6 +1754,7 @@
             <button class="tab-estado activa" data-estado="todas">Todas</button>
             <button class="tab-estado" data-estado="conseguidas">Conseguidas</button>
             <button class="tab-estado" data-estado="faltantes">Faltantes</button>
+            <button class="tab-estado" data-estado="holos">✨ Holos</button>
             <button class="tab-estado" data-estado="repetidas">Repetidas</button>
           </div>
         </div>
@@ -1439,7 +1804,7 @@
           <div>
             <div class="sobre-icono">🎁</div>
             <h3 class="sobre-titulo" style="color:#34d399;">Sobre Gratis</h3>
-            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>Se recarga gratis cada <strong>4 horas</strong>.</p>
+            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>82% Base · 14% Rara · 4% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
           </div>
           <button id="btn-comprar-gratis" class="btn-sobre-gratis">Reclamar Gratis</button>
         </div>
@@ -1448,7 +1813,7 @@
           <div>
             <div class="sobre-icono">📦</div>
             <h3 class="sobre-titulo">Sobre Básico</h3>
-            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas de la colección.<br>Sin jugadores repetidos en el mismo sobre.</p>
+            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>85% Base · 12% Rara · 3% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
           </div>
           <button id="btn-comprar-basico" class="btn-secundario">Comprar por 100 💰</button>
         </div>
@@ -1457,7 +1822,7 @@
           <div>
             <div class="sobre-icono">✨</div>
             <h3 class="sobre-titulo" style="color:#facc15;">Sobre Oro</h3>
-            <p class="sobre-desc">Contiene <strong>5 cartas</strong> distintas con mayor probabilidad de rarezas especiales.</p>
+            <p class="sobre-desc">Contiene <strong>5 cartas</strong> distintas.<br>60% Base · 28% Rara · 12% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
           </div>
           <button id="btn-comprar-oro" class="btn-tienda">Comprar por 250 💰</button>
         </div>
@@ -1523,11 +1888,25 @@
   <div id="apertura-modal" class="modal oculto">
     <div class="modal-fondo"></div>
     <div class="apertura-contenido">
-      <!-- FASE 1: SOBRE CERRADO -->
-      <div id="fase-sobre-cerrado" class="sobre-cerrado-anim">
-        <div style="font-size: 4rem; margin-bottom: 12px;">⚽</div>
-        <h2 id="titulo-sobre-abriendo" class="sobre-titulo" style="font-size: 1.9rem;">SOBRE BÁSICO</h2>
-        <p style="font-size: 0.85rem; margin-top: 8px; opacity: 0.9;">Pulsa para rasgar el sobre</p>
+      <!-- FASE 1: SOBRE CERRADO 3D CON RASGADO -->
+      <div id="fase-sobre-cerrado" class="escena-sobre-3d">
+        <div id="sobre-aura" class="sobre-aura"></div>
+        <div id="sobre-pack-visual" class="sobre-pack">
+          <div class="sobre-tapa">
+            <span class="sobre-tapa-texto">✂️ TIRAR AQUÍ</span>
+          </div>
+          <div class="sobre-linea-corte"></div>
+          <div class="sobre-cuerpo">
+            <div class="sobre-brillo-foil"></div>
+            <div class="sobre-pack-emblema">⚽</div>
+            <div>
+              <h2 id="titulo-sobre-abriendo" class="sobre-pack-titulo">SOBRE BÁSICO</h2>
+              <p style="font-size: 0.72rem; opacity: 0.85; margin-top: 4px; letter-spacing: 0.08em;">EDICIÓN 2026/27</p>
+            </div>
+            <span id="badge-cantidad-sobre" class="sobre-pack-badge">3 CARTAS</span>
+          </div>
+        </div>
+        <p class="sobre-instruccion-pie">Pulsa sobre el sobre para rasgarlo</p>
       </div>
 
       <!-- FASE 2: WALKOUT DE CARTA ESPECIAL -->
@@ -1559,6 +1938,7 @@
         <div class="visor-nav-grupo">
           <button id="btn-carta-anterior" class="btn-neutro" title="Carta anterior (←)">◀</button>
           <button id="btn-girar-carta" class="btn-girar">🔄 Girar</button>
+          <button id="btn-toggle-holo" class="btn-holo-toggle" title="Previsualizar variante holográfica">✨ Probar Holo</button>
           <button id="btn-carta-siguiente" class="btn-neutro" title="Carta siguiente (→)">▶</button>
         </div>
         <button id="btn-cerrar-modal" class="btn-cerrar" title="Cerrar (Esc)">✕</button>
@@ -1568,6 +1948,7 @@
         <div id="carta-3d" class="carta-3d">
           <div class="carta-cara carta-frente">
             <img id="visor-img" src="" alt="Carta" draggable="false">
+            <div id="capa-holo-visor" class="capa-holo-visor"></div>
             <div id="visor-frente-bloqueada" class="frente-bloqueada" style="display: none;">
               <span class="bloqueada-visor-tag">CARTA NO CONSEGUIDA</span>
               <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
@@ -1616,7 +1997,11 @@
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
     const STORAGE_ESTADO_KEY = "album_futbol_estado_v4";
-    const COOLDOWN_SOBRE_GRATIS_MS = 4 * 60 * 60 * 1000; // 4 horas
+    const COOLDOWN_SOBRE_GRATIS_MS = 4 * 60 * 60 * 1000;
+
+    // Probabilidad de variante holográfica sobre cartas Base (1%)
+    const PROBABILIDAD_HOLO_BASE = 0.01;
+    const PREMIO_HOLO_REPETIDA = 250;
 
     const RECOMPENSA_HITO_EQUIPO = 200;
     const RECOMPENSA_HITO_COLECCION = 300;
@@ -1626,19 +2011,19 @@
         nombre: "SOBRE GRATIS",
         coste: 0,
         cantidad: 3,
-        pesos: { Base: 82, Rara: 14, Especial: 4 }
+        probabilidades: { Base: 82, Rara: 14, Especial: 4 }
       },
       basico: {
         nombre: "SOBRE BÁSICO",
         coste: 100,
         cantidad: 3,
-        pesos: { Base: 85, Rara: 12, Especial: 3 }
+        probabilidades: { Base: 85, Rara: 12, Especial: 3 }
       },
       oro: {
         nombre: "SOBRE ORO",
         coste: 250,
         cantidad: 5,
-        pesos: { Base: 60, Rara: 28, Especial: 12 }
+        probabilidades: { Base: 60, Rara: 28, Especial: 12 }
       }
     };
 
@@ -1646,6 +2031,7 @@
     let listaCartasFiltradas = [];
     let indiceVisorActual = -1;
     let vistaActual = "album";
+    const cacheImagenesPrecargadas = new Set();
 
     function cargarEstadoSeguro() {
       try {
@@ -1654,6 +2040,7 @@
           return {
             monedas: typeof guardado.monedas === "number" ? guardado.monedas : 500,
             coleccion: Array.isArray(guardado.coleccion) ? guardado.coleccion : [],
+            holos: Array.isArray(guardado.holos) ? guardado.holos : [],
             repetidas: guardado.repetidas && typeof guardado.repetidas === "object" ? guardado.repetidas : {},
             hitosReclamados: Array.isArray(guardado.hitosReclamados) ? guardado.hitosReclamados : [],
             ultimoSobreGratis: typeof guardado.ultimoSobreGratis === "number" ? guardado.ultimoSobreGratis : 0
@@ -1665,6 +2052,7 @@
       return {
         monedas: 500,
         coleccion: [],
+        holos: [],
         repetidas: {},
         hitosReclamados: [],
         ultimoSobreGratis: 0
@@ -1690,12 +2078,16 @@
 
     const gridAlbum = document.getElementById("grid-album");
     const contadorProgreso = document.getElementById("contador-progreso");
+    const contadorHolos = document.getElementById("contador-holos");
     const marcadorMonedas = document.getElementById("marcador-monedas");
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
     const visorBrillo = document.getElementById("visor-brillo");
+    const capaHoloVisor = document.getElementById("capa-holo-visor");
     const btnAbrirOtro = document.getElementById("btn-abrir-otro-sobre");
     const btnVoltearTodas = document.getElementById("btn-voltear-todas");
+    const btnToggleHolo = document.getElementById("btn-toggle-holo");
+    const sobrePackVisual = document.getElementById("sobre-pack-visual");
 
     function guardarEstado() {
       try {
@@ -1771,6 +2163,40 @@
         .trim();
     }
 
+    function normalizarRareza(rarezaRaw) {
+      const r = normalizarTexto(rarezaRaw);
+      if (r === "especial" || r === "leyenda" || r === "legendaria") return "Especial";
+      if (r === "rara" || r === "epica") return "Rara";
+      return "Base";
+    }
+
+    /* =========================================
+       PRECARGA DE IMÁGENES EN SEGUNDO PLANO
+       ========================================= */
+    function precargarImagenesSobre(tiradas) {
+      const urls = new Set();
+      tiradas.forEach(({ carta }) => {
+        if (carta.imagen) urls.add(carta.imagen);
+        if (carta.escudo) urls.add(carta.escudo);
+      });
+
+      const promesas = [...urls].map(url => {
+        if (cacheImagenesPrecargadas.has(url)) return Promise.resolve();
+        return new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            cacheImagenesPrecargadas.add(url);
+            resolve();
+          };
+          img.onerror = () => resolve();
+          img.src = url;
+        });
+      });
+
+      const timeout = new Promise(resolve => setTimeout(resolve, 1500));
+      return Promise.race([Promise.all(promesas), timeout]);
+    }
+
     /* PARSER CSV RFC-4180 ROBUSTO */
     function parsearCSV(textoCSV) {
       const filas = [];
@@ -1838,7 +2264,7 @@
           nombre: fila["Nombre"] || "",
           posicion: (fila["Posición"] || fila["Posicion"] || "").toUpperCase(),
           equipo: fila["Equipo"] || "",
-          rareza: fila["Rareza"] || "Base",
+          rareza: normalizarRareza(fila["Rareza"]),
           escudo: fila["Escudo"] || "",
           temporada: fila["Temporada"] || "2026/27",
           imagen: `cartas/${fila["ID"]}.png`
@@ -1906,7 +2332,6 @@
       const nuevosHitos = [];
       if (COLECCION_CARTAS.length === 0) return nuevosHitos;
 
-      // 1. Comprobar equipos
       const gruposEquipos = {};
       COLECCION_CARTAS.forEach(c => {
         if (!c.equipo) return;
@@ -1926,7 +2351,6 @@
         }
       });
 
-      // 2. Comprobar colecciones (prefijo)
       const gruposColecciones = {};
       COLECCION_CARTAS.forEach(c => {
         if (!c.prefijo) return;
@@ -1957,10 +2381,12 @@
 
       return COLECCION_CARTAS.filter(carta => {
         const laTengo = estadoJuego.coleccion.includes(carta.id);
+        const esHolo = estadoJuego.holos.includes(carta.id);
         const cantRep = estadoJuego.repetidas[carta.id] || 0;
 
         if (filtrosActivos.estado === "conseguidas" && !laTengo) return false;
         if (filtrosActivos.estado === "faltantes" && laTengo) return false;
+        if (filtrosActivos.estado === "holos" && !esHolo) return false;
         if (filtrosActivos.estado === "repetidas" && cantRep <= 0) return false;
         if (filtrosActivos.coleccion !== "todas" && carta.prefijo !== filtrosActivos.coleccion) return false;
         if (filtrosActivos.equipo !== "todos" && carta.equipo !== filtrosActivos.equipo) return false;
@@ -1992,20 +2418,24 @@
     function renderizarAlbum() {
       gridAlbum.innerHTML = "";
       let totalConseguidas = 0;
+      let totalHolos = 0;
       let cartasConRepetidas = 0;
 
       COLECCION_CARTAS.forEach(c => {
         if (estadoJuego.coleccion.includes(c.id)) totalConseguidas++;
+        if (estadoJuego.holos.includes(c.id)) totalHolos++;
         if ((estadoJuego.repetidas[c.id] || 0) > 0) cartasConRepetidas++;
       });
 
       contadorProgreso.textContent = `${totalConseguidas} / ${COLECCION_CARTAS.length} cartas`;
+      contadorHolos.textContent = `✨ ${totalHolos} Holos`;
 
       document.querySelectorAll(".tab-estado").forEach(tab => {
         const est = tab.dataset.estado;
         if (est === "todas") tab.textContent = `Todas (${COLECCION_CARTAS.length})`;
         if (est === "conseguidas") tab.textContent = `Conseguidas (${totalConseguidas})`;
         if (est === "faltantes") tab.textContent = `Faltantes (${COLECCION_CARTAS.length - totalConseguidas})`;
+        if (est === "holos") tab.textContent = `✨ Holos (${totalHolos})`;
         if (est === "repetidas") tab.textContent = `Repetidas (${cartasConRepetidas})`;
       });
 
@@ -2034,14 +2464,16 @@
 
       listaCartasFiltradas.forEach((carta, indexFiltrado) => {
         const laTengo = estadoJuego.coleccion.includes(carta.id);
+        const esHolo = estadoJuego.holos.includes(carta.id);
         const cantRep = estadoJuego.repetidas[carta.id] || 0;
 
         const slot = document.createElement("div");
-        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"}`;
+        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"} ${laTengo && esHolo ? "es-holo" : ""}`;
 
         if (laTengo) {
           const placeholder = `https://placehold.co/630x880/1e293b/94a3b8?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
           slot.innerHTML = `
+            ${esHolo ? `<span class="badge-holo-slot" title="Variante Holográfica (1%)">✨ HOLO</span>` : ""}
             ${cantRep > 0 ? `<span class="badge-repetida-slot" title="Tienes ${cantRep} copia(s) repetida(s)">x${cantRep + 1}</span>` : ""}
             <img src="${carta.imagen}" alt="${carta.nombre}" loading="lazy" draggable="false"
                  onerror="this.onerror=null; this.src='${placeholder}'">
@@ -2101,9 +2533,10 @@
 
       const total = COLECCION_CARTAS.length;
       const conseguidas = COLECCION_CARTAS.filter(c => estadoJuego.coleccion.includes(c.id)).length;
+      const totalBase = COLECCION_CARTAS.filter(c => c.rareza === "Base").length;
+      const holosConseguidas = COLECCION_CARTAS.filter(c => c.rareza === "Base" && estadoJuego.holos.includes(c.id)).length;
       const porcGlobal = total > 0 ? Math.round((conseguidas / total) * 100) : 0;
 
-      // Agrupar por colección
       const mapColecciones = {};
       COLECCION_CARTAS.forEach(c => {
         if (!mapColecciones[c.prefijo]) mapColecciones[c.prefijo] = { nombre: c.prefijo, total: 0, obtenidas: 0 };
@@ -2111,7 +2544,6 @@
         if (estadoJuego.coleccion.includes(c.id)) mapColecciones[c.prefijo].obtenidas++;
       });
 
-      // Agrupar por equipo
       const mapEquipos = {};
       COLECCION_CARTAS.forEach(c => {
         const eq = c.equipo || "Sin equipo";
@@ -2178,7 +2610,10 @@
         <div class="progreso-resumen-global">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
             <h2 style="font-size:1.6rem; font-weight:900;">PROGRESO GLOBAL DEL ÁLBUM</h2>
-            <span style="font-size:1.1rem; font-weight:800; color:#38bdf8;">${conseguidas} / ${total} (${porcGlobal}%)</span>
+            <div style="display:flex; gap:14px; align-items:center;">
+              <span style="font-size:0.95rem; font-weight:800; color:#f472b6;">✨ Holos Base: ${holosConseguidas} / ${totalBase}</span>
+              <span style="font-size:1.1rem; font-weight:800; color:#38bdf8;">${conseguidas} / ${total} (${porcGlobal}%)</span>
+            </div>
           </div>
           <div class="barra-track" style="height:14px;">
             <div class="barra-fill" style="width:${porcGlobal}%"></div>
@@ -2215,15 +2650,14 @@
        BANCO DE REPETIDAS E INTERCAMBIO (TRADE-UP)
        ========================================= */
     function consumirRepetidas(cantidadNecesaria) {
-      // Ordenar cartas con repetidas priorizando Base -> Rara -> Especial
-      const ordenRareza = { base: 1, rara: 2, especial: 3 };
+      const ordenRareza = { Base: 1, Rara: 2, Especial: 3 };
       const idsDisponibles = Object.keys(estadoJuego.repetidas)
         .filter(id => (estadoJuego.repetidas[id] || 0) > 0)
         .sort((idA, idB) => {
           const cA = COLECCION_CARTAS.find(c => c.id === idA);
           const cB = COLECCION_CARTAS.find(c => c.id === idB);
-          const rA = ordenRareza[normalizarTexto(cA?.rareza)] || 1;
-          const rB = ordenRareza[normalizarTexto(cB?.rareza)] || 1;
+          const rA = ordenRareza[cA?.rareza] || 1;
+          const rB = ordenRareza[cB?.rareza] || 1;
           return rA - rB;
         });
 
@@ -2250,10 +2684,7 @@
       document.getElementById("total-repetidas-modal").textContent = `${totalRep} carta(s)`;
 
       const faltantes = COLECCION_CARTAS.filter(c => !estadoJuego.coleccion.includes(c.id));
-      const faltantesElite = faltantes.filter(c => {
-        const r = normalizarTexto(c.rareza);
-        return r === "rara" || r === "especial";
-      });
+      const faltantesElite = faltantes.filter(c => c.rareza === "Rara" || c.rareza === "Especial");
 
       const btnNueva = document.getElementById("btn-canje-nueva");
       const btnSobreOro = document.getElementById("btn-canje-sobre-oro");
@@ -2278,7 +2709,6 @@
         btnElite.disabled = totalRep < 8;
       }
 
-      // Renderizar lista de repetidas individuales
       const listaEl = document.getElementById("lista-repetidas-modal");
       const entradas = Object.entries(estadoJuego.repetidas).filter(([, cant]) => cant > 0);
 
@@ -2290,7 +2720,7 @@
       listaEl.innerHTML = entradas.map(([id, cant]) => {
         const carta = COLECCION_CARTAS.find(c => c.id === id);
         if (!carta) return "";
-        const valorVenta = normalizarTexto(carta.rareza) === "especial" ? 150 : (normalizarTexto(carta.rareza) === "rara" ? 60 : 25);
+        const valorVenta = carta.rareza === "Especial" ? 150 : (carta.rareza === "Rara" ? 60 : 25);
         return `
           <div class="item-repetida-fila">
             <div style="min-width:0;">
@@ -2327,26 +2757,71 @@
 
       let candidatas = COLECCION_CARTAS.filter(c => !estadoJuego.coleccion.includes(c.id));
       if (soloElite) {
-        candidatas = candidatas.filter(c => {
-          const r = normalizarTexto(c.rareza);
-          return r === "rara" || r === "especial";
-        });
+        candidatas = candidatas.filter(c => c.rareza === "Rara" || c.rareza === "Especial");
       }
       if (candidatas.length === 0) return;
 
-      // Selección ponderada por rareza
       const pesos = soloElite ? { Rara: 72, Especial: 28 } : { Base: 75, Rara: 20, Especial: 5 };
-      const bolsa = [];
-      candidatas.forEach(c => {
-        const peso = pesos[c.rareza] || 50;
-        for (let i = 0; i < peso; i++) bolsa.push(c);
-      });
+      const cartaGanada = seleccionarCartaPorRarezaExacta(candidatas, pesos);
+      const esHolo = cartaGanada.rareza === "Base" && Math.random() < PROBABILIDAD_HOLO_BASE;
 
-      const cartaGanada = bolsa[Math.floor(Math.random() * bolsa.length)];
       consumirRepetidas(costeRepetidas);
 
       document.getElementById("intercambio-modal").classList.add("oculto");
-      lanzarAperturaDirecta([cartaGanada], soloElite ? "oro" : "basico", "¡Canje completado!");
+      lanzarAperturaDirecta([{ carta: cartaGanada, esHolo }], soloElite ? "oro" : "basico", "¡Canje completado!");
+    }
+
+    /* =========================================
+       MOTOR DE PROBABILIDADES EXACTAS + 1% HOLO
+       ========================================= */
+    function seleccionarCartaPorRarezaExacta(candidatas, probs) {
+      const rarezasPresentes = ["Base", "Rara", "Especial"].filter(r =>
+        candidatas.some(c => c.rareza === r)
+      );
+
+      if (rarezasPresentes.length === 0) {
+        return candidatas[Math.floor(Math.random() * candidatas.length)];
+      }
+
+      const totalPeso = rarezasPresentes.reduce((acc, r) => acc + (probs[r] || 0), 0);
+      let tirada = Math.random() * totalPeso;
+      let rarezaElegida = rarezasPresentes[0];
+
+      for (const r of rarezasPresentes) {
+        const peso = probs[r] || 0;
+        if (tirada < peso) {
+          rarezaElegida = r;
+          break;
+        }
+        tirada -= peso;
+      }
+
+      const poolRareza = candidatas.filter(c => c.rareza === rarezaElegida);
+      return poolRareza[Math.floor(Math.random() * poolRareza.length)];
+    }
+
+    function generarTiradasSinRepetidas(tipoSobre) {
+      const cfg = CONFIG_SOBRES[tipoSobre];
+      const cantidad = Math.min(cfg.cantidad, COLECCION_CARTAS.length);
+
+      let candidatasDisponibles = [...COLECCION_CARTAS];
+      const elegidas = [];
+
+      for (let i = 0; i < cantidad; i++) {
+        if (candidatasDisponibles.length === 0) break;
+
+        const seleccionada = seleccionarCartaPorRarezaExacta(candidatasDisponibles, cfg.probabilidades);
+        // 1% de probabilidad de variante holográfica en cartas Base
+        const esHolo = seleccionada.rareza === "Base" && Math.random() < PROBABILIDAD_HOLO_BASE;
+
+        elegidas.push({ carta: seleccionada, esHolo });
+
+        candidatasDisponibles = candidatasDisponibles.filter(
+          c => c.id !== seleccionada.id && normalizarTexto(c.nombre) !== normalizarTexto(seleccionada.nombre)
+        );
+      }
+
+      return elegidas;
     }
 
     /* =========================================
@@ -2357,35 +2832,41 @@
       temporizadoresRevelado = [];
     }
 
-    function generarTiradasSinRepetidas(tipoSobre) {
-      const cfg = CONFIG_SOBRES[tipoSobre];
-      const pesos = cfg.pesos;
-      const cantidad = Math.min(cfg.cantidad, COLECCION_CARTAS.length);
+    function prepararModalSobreCerrado(tipoSobre, tiradas, tituloPersonalizado = "¡Cartas obtenidas!") {
+      const cfg = CONFIG_SOBRES[tipoSobre] || CONFIG_SOBRES.basico;
+      const walkoutsPendientes = tiradas
+        .filter(t => t.carta.rareza === "Especial")
+        .map(t => t.carta);
 
-      let candidatasDisponibles = [...COLECCION_CARTAS];
-      const elegidas = [];
+      const promesaPrecarga = precargarImagenesSobre(tiradas);
 
-      for (let i = 0; i < cantidad; i++) {
-        const bolsa = [];
-        candidatasDisponibles.forEach(carta => {
-          const r = carta.rareza || "Base";
-          const peso = pesos[r] || 85;
-          for (let p = 0; p < peso; p++) {
-            bolsa.push(carta);
-          }
-        });
+      sobrePendiente = {
+        tipoSobre,
+        tiradas,
+        walkoutsPendientes,
+        walkoutIndex: 0,
+        tituloPersonalizado,
+        promesaPrecarga
+      };
 
-        const seleccionada = bolsa[Math.floor(Math.random() * bolsa.length)];
-        elegidas.push(seleccionada);
+      const faseCerrado = document.getElementById("fase-sobre-cerrado");
+      const faseWalkout = document.getElementById("fase-walkout");
+      const faseAbierta = document.getElementById("fase-cartas-abiertas");
+      const auraEl = document.getElementById("sobre-aura");
 
-        candidatasDisponibles = candidatasDisponibles.filter(
-          c => c.id !== seleccionada.id && normalizarTexto(c.nombre) !== normalizarTexto(seleccionada.nombre)
-        );
+      const claseExtra = tipoSobre === "oro" ? "es-oro" : (tipoSobre === "gratis" ? "es-gratis" : "");
 
-        if (candidatasDisponibles.length === 0) break;
-      }
+      sobrePackVisual.className = `sobre-pack ${claseExtra}`;
+      sobrePackVisual.style.transform = "";
+      auraEl.className = `sobre-aura ${claseExtra}`;
 
-      return elegidas;
+      document.getElementById("titulo-sobre-abriendo").textContent = cfg.nombre;
+      document.getElementById("badge-cantidad-sobre").textContent = `${tiradas.length} CARTAS`;
+
+      faseCerrado.style.display = "flex";
+      faseWalkout.style.display = "none";
+      faseAbierta.style.display = "none";
+      document.getElementById("apertura-modal").classList.remove("oculto");
     }
 
     function iniciarCompraSobre(tipoSobre) {
@@ -2406,49 +2887,33 @@
       guardarEstado();
 
       const tiradas = generarTiradasSinRepetidas(tipoSobre);
-      const walkoutsPendientes = tiradas.filter(c => normalizarTexto(c.rareza) === "especial");
-
-      sobrePendiente = {
-        tipoSobre,
-        tiradas,
-        walkoutsPendientes,
-        walkoutIndex: 0,
-        tituloPersonalizado: "¡Cartas obtenidas!"
-      };
-
       document.getElementById("tienda-modal").classList.add("oculto");
-      const faseCerrado = document.getElementById("fase-sobre-cerrado");
-      const faseWalkout = document.getElementById("fase-walkout");
-      const faseAbierta = document.getElementById("fase-cartas-abiertas");
-
-      faseCerrado.classList.remove("abriendo");
-      faseCerrado.style.display = "flex";
-      const claseExtra = tipoSobre === "oro" ? "es-oro" : (tipoSobre === "gratis" ? "es-gratis" : "");
-      faseCerrado.className = `sobre-cerrado-anim ${claseExtra}`;
-      document.getElementById("titulo-sobre-abriendo").textContent = cfg.nombre;
-
-      faseWalkout.style.display = "none";
-      faseAbierta.style.display = "none";
-      document.getElementById("apertura-modal").classList.remove("oculto");
+      prepararModalSobreCerrado(tipoSobre, tiradas, "¡Cartas obtenidas!");
     }
 
-    function lanzarAperturaDirecta(tiradas, tipoVisual, tituloPersonalizado) {
+    async function lanzarAperturaDirecta(tiradas, tipoVisual, tituloPersonalizado) {
       limpiarTemporizadoresRevelado();
       abriendoSobreEnCurso = false;
-      const walkoutsPendientes = tiradas.filter(c => normalizarTexto(c.rareza) === "especial");
+      const walkoutsPendientes = tiradas
+        .filter(t => t.carta.rareza === "Especial")
+        .map(t => t.carta);
+      const promesaPrecarga = precargarImagenesSobre(tiradas);
 
       sobrePendiente = {
         tipoSobre: tipoVisual,
         tiradas,
         walkoutsPendientes,
         walkoutIndex: 0,
-        tituloPersonalizado
+        tituloPersonalizado,
+        promesaPrecarga
       };
 
       document.getElementById("fase-sobre-cerrado").style.display = "none";
       document.getElementById("fase-walkout").style.display = "none";
       document.getElementById("fase-cartas-abiertas").style.display = "none";
       document.getElementById("apertura-modal").classList.remove("oculto");
+
+      await promesaPrecarga;
 
       if (walkoutsPendientes.length > 0) {
         mostrarSiguienteWalkout();
@@ -2570,49 +3035,77 @@
         sobrePendiente.tituloPersonalizado || "¡Cartas obtenidas!";
 
       let nuevasCount = 0;
+      let holosNuevasCount = 0;
       let repetidasCount = 0;
+      let monedasBonusHolo = 0;
       let retrasoAcumulado = 0;
 
-      sobrePendiente.tiradas.forEach((carta, index) => {
+      sobrePendiente.tiradas.forEach(({ carta, esHolo }, index) => {
         const yaLaTenia = estadoJuego.coleccion.includes(carta.id);
-        const esEspecial = normalizarTexto(carta.rareza) === "especial";
+        const yaTeniaHolo = estadoJuego.holos.includes(carta.id);
+        const esEspecial = carta.rareza === "Especial";
+
         let etiquetaTexto = "";
         let claseTag = "";
 
-        if (!yaLaTenia) {
-          estadoJuego.coleccion.push(carta.id);
-          nuevasCount++;
-          if (esEspecial) {
-            etiquetaTexto = "⭐ ¡ESPECIAL NUEVA!";
-            claseTag = "tag-especial";
+        if (esHolo) {
+          if (!yaLaTenia) {
+            estadoJuego.coleccion.push(carta.id);
+            estadoJuego.holos.push(carta.id);
+            nuevasCount++;
+            holosNuevasCount++;
+            etiquetaTexto = "✨ ¡BASE HOLO (1%)! ✨";
+            claseTag = "tag-holo";
+          } else if (!yaTeniaHolo) {
+            estadoJuego.holos.push(carta.id);
+            holosNuevasCount++;
+            etiquetaTexto = "✨ ¡EVOLUCIÓN HOLO! ✨";
+            claseTag = "tag-holo";
           } else {
-            etiquetaTexto = "¡NUEVA!";
-            claseTag = "tag-nueva";
+            estadoJuego.monedas += PREMIO_HOLO_REPETIDA;
+            monedasBonusHolo += PREMIO_HOLO_REPETIDA;
+            etiquetaTexto = `✨ HOLO REP. (+${PREMIO_HOLO_REPETIDA} 💰)`;
+            claseTag = "tag-holo";
           }
         } else {
-          estadoJuego.repetidas[carta.id] = (estadoJuego.repetidas[carta.id] || 0) + 1;
-          repetidasCount++;
-          const totalCopias = estadoJuego.repetidas[carta.id] + 1;
-          etiquetaTexto = `🔁 REPETIDA (x${totalCopias})`;
-          claseTag = "tag-repetida";
+          if (!yaLaTenia) {
+            estadoJuego.coleccion.push(carta.id);
+            nuevasCount++;
+            if (esEspecial) {
+              etiquetaTexto = "⭐ ¡ESPECIAL NUEVA!";
+              claseTag = "tag-especial";
+            } else {
+              etiquetaTexto = "¡NUEVA!";
+              claseTag = "tag-nueva";
+            }
+          } else {
+            estadoJuego.repetidas[carta.id] = (estadoJuego.repetidas[carta.id] || 0) + 1;
+            repetidasCount++;
+            const totalCopias = estadoJuego.repetidas[carta.id] + 1;
+            etiquetaTexto = `🔁 REPETIDA (x${totalCopias})`;
+            claseTag = "tag-repetida";
+          }
         }
 
-        const claseRareza = esEspecial ? "rareza-especial" : (normalizarTexto(carta.rareza) === "rara" ? "rareza-rara" : "");
+        const claseRareza = esHolo
+          ? "es-holo-pack"
+          : (esEspecial ? "rareza-especial" : (carta.rareza === "Rara" ? "rareza-rara" : ""));
         const placeholder = `https://placehold.co/630x880/1e293b/38bdf8?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
 
         const cardEl = document.createElement("div");
         cardEl.className = "carta-sobre-item";
-        cardEl.style.animationDelay = `${index * 0.1}s`;
+        cardEl.style.animationDelay = `${index * 0.09}s`;
         cardEl.innerHTML = `
           <div class="carta-sobre-flip ${esEspecial ? "volteada" : ""}" id="flip-sobre-${index}">
             <div class="carta-sobre-cara carta-sobre-dorso ${claseRareza}">
-              <span style="font-size: 2rem;">⚽</span>
+              <span style="font-size: 2rem;">${esHolo ? "✨" : "⚽"}</span>
               <div class="dorso-sobre-titulo">COLECCIÓN<br>OFICIAL</div>
-              <span style="font-size: 0.68rem; color: #94a3b8; margin-top: 6px;">${carta.rareza.toUpperCase()}</span>
+              <span style="font-size: 0.68rem; color: #94a3b8; margin-top: 6px;">${esHolo ? "HOLO 1%" : carta.rareza.toUpperCase()}</span>
             </div>
             <div class="carta-sobre-cara carta-sobre-frente ${claseRareza}">
               <img src="${carta.imagen}" alt="${carta.nombre}" draggable="false"
                    onerror="this.onerror=null; this.src='${placeholder}'">
+              <div class="destello-volteo"></div>
             </div>
           </div>
           <span class="estado-sobre-tag ${claseTag} ${esEspecial ? "visible" : ""}" id="tag-sobre-${index}">${etiquetaTexto}</span>
@@ -2629,7 +3122,7 @@
         });
 
         if (!esEspecial) {
-          const tiempoVolteo = 550 + retrasoAcumulado * 420;
+          const tiempoVolteo = 500 + retrasoAcumulado * 380;
           retrasoAcumulado++;
           const timerId = setTimeout(() => {
             flipEl.classList.add("volteada");
@@ -2640,7 +3133,6 @@
         }
       });
 
-      // Comprobar si se completó algún equipo o colección con estas nuevas cartas
       const nuevosHitos = comprobarNuevosHitos();
       if (nuevosHitos.length > 0) {
         bannerHitos.innerHTML = nuevosHitos.map(h =>
@@ -2649,13 +3141,12 @@
       }
 
       const resumenEl = document.getElementById("resumen-sobre-monedas");
-      if (repetidasCount > 0 && nuevasCount > 0) {
-        resumenEl.textContent = `${nuevasCount} nueva(s) añadidas al álbum · ${repetidasCount} guardada(s) en tu Banco de Repetidas`;
-      } else if (repetidasCount > 0) {
-        resumenEl.textContent = `Todas guardadas en tu Banco de Repetidas (Total: ${obtenerTotalRepetidas()} repetidas)`;
-      } else {
-        resumenEl.textContent = "¡Todas las cartas son nuevas para tu álbum!";
-      }
+      const partesResumen = [];
+      if (nuevasCount > 0) partesResumen.push(`${nuevasCount} nueva(s) en el álbum`);
+      if (holosNuevasCount > 0) partesResumen.push(`✨ ${holosNuevasCount} variante(s) Holográfica`);
+      if (repetidasCount > 0) partesResumen.push(`${repetidasCount} repetida(s) al banco`);
+      if (monedasBonusHolo > 0) partesResumen.push(`+${monedasBonusHolo} 💰 por Holo repetida`);
+      resumenEl.textContent = partesResumen.join(" · ") || "¡Sobre abierto!";
 
       guardarEstado();
       renderizarTodo();
@@ -2664,27 +3155,46 @@
       sobrePendiente = null;
     }
 
-    document.getElementById("fase-sobre-cerrado").addEventListener("click", () => {
+    sobrePackVisual.addEventListener("mousemove", (e) => {
+      if (abriendoSobreEnCurso) return;
+      const rect = sobrePackVisual.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotarY = ((x - rect.width / 2) / (rect.width / 2)) * 14;
+      const rotarX = ((rect.height / 2 - y) / (rect.height / 2)) * 14;
+      sobrePackVisual.style.transform = `rotateX(${rotarX}deg) rotateY(${rotarY}deg) scale(1.03)`;
+    });
+
+    sobrePackVisual.addEventListener("mouseleave", () => {
+      if (abriendoSobreEnCurso) return;
+      sobrePackVisual.style.transform = "";
+    });
+
+    sobrePackVisual.addEventListener("click", async () => {
       if (!sobrePendiente || abriendoSobreEnCurso) return;
       abriendoSobreEnCurso = true;
 
+      sobrePackVisual.style.transform = "";
+      sobrePackVisual.classList.add("rasgando");
+
       const faseCerrado = document.getElementById("fase-sobre-cerrado");
-      faseCerrado.classList.add("abriendo");
 
-      setTimeout(() => {
+      const flashTimer = setTimeout(() => {
         dispararFlash(sobrePendiente && sobrePendiente.tipoSobre === "oro");
-      }, 420);
+      }, 340);
 
-      setTimeout(() => {
-        faseCerrado.style.display = "none";
-        abriendoSobreEnCurso = false;
+      const animacionMinima = new Promise(resolve => setTimeout(resolve, 720));
+      await Promise.all([animacionMinima, sobrePendiente.promesaPrecarga]);
 
-        if (sobrePendiente && sobrePendiente.walkoutsPendientes.length > 0) {
-          mostrarSiguienteWalkout();
-        } else {
-          mostrarGridCartasSobre();
-        }
-      }, 620);
+      clearTimeout(flashTimer);
+      faseCerrado.style.display = "none";
+      abriendoSobreEnCurso = false;
+
+      if (sobrePendiente && sobrePendiente.walkoutsPendientes.length > 0) {
+        mostrarSiguienteWalkout();
+      } else {
+        mostrarGridCartasSobre();
+      }
     });
 
     btnVoltearTodas.addEventListener("click", voltearTodasLasCartasSobre);
@@ -2702,6 +3212,12 @@
     /* =========================================
        VISOR 3D INTERACTIVO Y NAVEGACIÓN
        ========================================= */
+    function actualizarEstadoBotonHoloVisor() {
+      const activa = carta3D.classList.contains("es-holo");
+      btnToggleHolo.classList.toggle("activo", activa);
+      btnToggleHolo.textContent = activa ? "✨ Holo: ON" : "✨ Probar Holo";
+    }
+
     function aplicarTransformacion3D(rotarX = 0, rotarY = 0) {
       const baseGiroY = cartaGirada ? 180 : 0;
       carta3D.style.transform = `rotateX(${rotarX}deg) rotateY(${baseGiroY + rotarY}deg)`;
@@ -2719,9 +3235,14 @@
         : listaCartasFiltradas.findIndex(c => c.id === carta.id);
 
       const laTengo = estadoJuego.coleccion.includes(carta.id);
+      const esHolo = estadoJuego.holos.includes(carta.id);
       const cantRep = estadoJuego.repetidas[carta.id] || 0;
       const img = document.getElementById("visor-img");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
+
+      carta3D.classList.toggle("es-holo", laTengo && esHolo);
+      capaHoloVisor.style.backgroundPosition = "50% 50%";
+      actualizarEstadoBotonHoloVisor();
 
       if (laTengo) {
         img.style.display = "block";
@@ -2740,7 +3261,15 @@
       }
 
       document.getElementById("reverso-codigo").textContent = carta.codigo;
-      document.getElementById("reverso-rareza").textContent = carta.rareza;
+      const revRareza = document.getElementById("reverso-rareza");
+      if (laTengo && esHolo) {
+        revRareza.textContent = `${carta.rareza} · ✨ HOLO`;
+        revRareza.classList.add("es-holo-tag");
+      } else {
+        revRareza.textContent = carta.rareza;
+        revRareza.classList.remove("es-holo-tag");
+      }
+
       document.getElementById("reverso-nombre").textContent = carta.nombre;
       document.getElementById("reverso-equipo").textContent = carta.equipo;
       document.getElementById("reverso-posicion").textContent = carta.posicion;
@@ -2784,6 +3313,10 @@
     document.getElementById("btn-cerrar-modal").addEventListener("click", cerrarVisor);
     document.getElementById("cerrar-modal-fondo").addEventListener("click", cerrarVisor);
     document.getElementById("btn-girar-carta").addEventListener("click", alternarGiroCarta);
+    btnToggleHolo.addEventListener("click", () => {
+      carta3D.classList.toggle("es-holo");
+      actualizarEstadoBotonHoloVisor();
+    });
     document.getElementById("btn-carta-anterior").addEventListener("click", () => navegarVisor(-1));
     document.getElementById("btn-carta-siguiente").addEventListener("click", () => navegarVisor(1));
     carta3D.addEventListener("click", alternarGiroCarta);
@@ -2800,10 +3333,14 @@
       const porcX = (x / rect.width) * 100;
       const porcY = (y / rect.height) * 100;
       visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 35%, transparent 70%)`;
+      capaHoloVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
     }
 
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
-    carta3D.addEventListener("mouseleave", () => aplicarTransformacion3D(0, 0));
+    carta3D.addEventListener("mouseleave", () => {
+      aplicarTransformacion3D(0, 0);
+      capaHoloVisor.style.backgroundPosition = "50% 50%";
+    });
     carta3D.addEventListener("touchmove", (e) => {
       e.preventDefault();
       carta3D.classList.add("activa");
@@ -2812,6 +3349,7 @@
     carta3D.addEventListener("touchend", () => {
       carta3D.classList.remove("activa");
       aplicarTransformacion3D(0, 0);
+      capaHoloVisor.style.backgroundPosition = "50% 50%";
     });
 
     /* EVENTOS DE NAVEGACIÓN, FILTROS Y BUSCADOR */
@@ -2907,29 +3445,11 @@
       guardarEstado();
       document.getElementById("intercambio-modal").classList.add("oculto");
 
-      // Abrir Sobre Oro sin restar monedas
       limpiarTemporizadoresRevelado();
       abriendoSobreEnCurso = false;
       ultimoTipoSobre = "oro";
       const tiradas = generarTiradasSinRepetidas("oro");
-      const walkoutsPendientes = tiradas.filter(c => normalizarTexto(c.rareza) === "especial");
-
-      sobrePendiente = {
-        tipoSobre: "oro",
-        tiradas,
-        walkoutsPendientes,
-        walkoutIndex: 0,
-        tituloPersonalizado: "¡Sobre Oro de Intercambio!"
-      };
-
-      const faseCerrado = document.getElementById("fase-sobre-cerrado");
-      faseCerrado.classList.remove("abriendo");
-      faseCerrado.style.display = "flex";
-      faseCerrado.className = "sobre-cerrado-anim es-oro";
-      document.getElementById("titulo-sobre-abriendo").textContent = "SOBRE ORO";
-      document.getElementById("fase-walkout").style.display = "none";
-      document.getElementById("fase-cartas-abiertas").style.display = "none";
-      document.getElementById("apertura-modal").classList.remove("oculto");
+      prepararModalSobreCerrado("oro", tiradas, "¡Sobre Oro de Intercambio!");
     });
 
     document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
@@ -2937,6 +3457,7 @@
         estadoJuego = {
           monedas: 500,
           coleccion: [],
+          holos: [],
           repetidas: {},
           hitosReclamados: [],
           ultimoSobreGratis: 0

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Álbum de Fútbol</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap');
 
     * {
       box-sizing: border-box;
@@ -14,7 +14,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo {
+    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo {
       font-family: 'Barlow Condensed', sans-serif;
       letter-spacing: 0.03em;
     }
@@ -25,10 +25,11 @@
       min-height: 100vh;
     }
 
+    /* BARRA SUPERIOR */
     .top-bar {
       background: #111827;
       border-bottom: 1px solid #1e293b;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -36,13 +37,14 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
@@ -55,14 +57,35 @@
       color: #38bdf8;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       border: 1px solid #334155;
     }
 
-    .acciones-demo {
+    .badge-holo {
+      background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(56,189,248,0.2));
+      color: #f472b6;
+      border-color: rgba(244,114,182,0.4);
+    }
+
+    .panel-economico {
       display: flex;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .monedas-box {
+      background: #1e293b;
+      border: 1px solid #eab308;
+      color: #facc15;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     button {
@@ -71,16 +94,32 @@
       border-radius: 8px;
       padding: 8px 14px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       transition: transform 0.15s, opacity 0.15s;
     }
 
-    button:hover { opacity: 0.9; }
-    button:active { transform: scale(0.97); }
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-tienda {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b0f19;
+      font-weight: 800;
+    }
+
+    .btn-mas-monedas {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
 
     .btn-secundario { background: #2563eb; color: white; }
     .btn-peligro { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
 
+    /* CONTENEDOR Y CUADRÍCULA */
     .contenedor {
       max-width: 1200px;
       margin: 0 auto;
@@ -93,7 +132,6 @@
       gap: 20px;
     }
 
-    /* Todas las cartas de la cuadrícula son pulsables y tienen bordes rectos */
     .slot-carta {
       aspect-ratio: 63 / 88;
       border-radius: 0px;
@@ -111,6 +149,35 @@
     .slot-carta.conseguida {
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       background: #1e293b;
+    }
+
+    /* Estilo Holográfico en la cuadrícula del álbum */
+    .slot-carta.es-holo {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45), 0 0 8px rgba(56, 189, 248, 0.5);
+      outline: 2px solid rgba(244, 114, 182, 0.8);
+    }
+
+    .slot-carta.es-holo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,0,128,0.22) 0%, rgba(0,255,255,0.22) 35%, rgba(255,255,0,0.22) 70%, rgba(128,0,255,0.22) 100%);
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+    }
+
+    .etiqueta-holo-grid {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      letter-spacing: 0.08em;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
 
     .slot-carta img {
@@ -146,7 +213,7 @@
       font-weight: 600;
     }
 
-    /* Modal Visor 3D */
+    /* MODALES GENERALES */
     .modal {
       position: fixed;
       inset: 0;
@@ -162,10 +229,180 @@
     .modal-fondo {
       position: absolute;
       inset: 0;
-      background: rgba(5, 8, 15, 0.88);
+      background: rgba(5, 8, 15, 0.9);
       backdrop-filter: blur(8px);
     }
 
+    /* TIENDA DE SOBRES */
+    .tienda-caja {
+      position: relative;
+      z-index: 2;
+      background: #111827;
+      border: 1px solid #334155;
+      max-width: 680px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    }
+
+    .tienda-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+    }
+
+    .sobres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .sobre-card {
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .sobre-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+
+    .sobre-card.sobre-oro {
+      border-color: #eab308;
+      background: linear-gradient(160deg, #292112 0%, #0f172a 100%);
+    }
+
+    .sobre-icono {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+    }
+
+    .sobre-titulo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .sobre-desc {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin: 8px 0 16px;
+      line-height: 1.4;
+    }
+
+    /* APERTURA DE SOBRE ANIMADA */
+    .apertura-contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .sobre-cerrado-anim {
+      width: 240px;
+      aspect-ratio: 63 / 88;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8, #0f172a);
+      border: 4px solid #93c5fd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.5);
+      animation: flotarSobre 1.6s ease-in-out infinite;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .sobre-cerrado-anim.es-oro {
+      background: linear-gradient(135deg, #f59e0b, #b45309, #1c1917);
+      border-color: #fde047;
+      box-shadow: 0 20px 50px rgba(234, 179, 8, 0.5);
+    }
+
+    @keyframes flotarSobre {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-1.5deg); }
+      75% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .cartas-reveladas-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .carta-sobre-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: aparecerCarta 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes aparecerCarta {
+      from { opacity: 0; transform: scale(0.7) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .carta-sobre-visual {
+      width: 175px;
+      aspect-ratio: 63 / 88;
+      position: relative;
+      border-radius: 0px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    }
+
+    .carta-sobre-visual.es-holo {
+      outline: 3px solid #f472b6;
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.75);
+    }
+
+    .carta-sobre-visual.es-holo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,0,128,0.28) 0%, rgba(0,255,255,0.28) 35%, rgba(255,255,0,0.28) 70%, rgba(128,0,255,0.28) 100%);
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+    }
+
+    .carta-sobre-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .estado-sobre-tag {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .tag-nueva { background: #16a34a; color: white; }
+    .tag-holo-nueva { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; }
+    .tag-repetida { background: #334155; color: #facc15; }
+
+    /* VISOR 3D INTERACTIVO */
     .visor-contenido {
       position: relative;
       z-index: 2;
@@ -235,6 +472,32 @@
       display: block;
     }
 
+    /* Capa Holográfica en el visor 3D */
+    .capa-holo-visor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(255, 0, 128, 0.35) 30%,
+        rgba(0, 255, 255, 0.35) 50%,
+        rgba(255, 255, 0, 0.35) 70%,
+        transparent 85%
+      );
+      background-size: 200% 200%;
+      mix-blend-mode: color-dodge;
+      display: none;
+    }
+
+    .carta-3d.es-holo .capa-holo-visor {
+      display: block;
+    }
+
+    .carta-3d.es-holo .carta-frente {
+      outline: 3px solid #f472b6;
+    }
+
     /* Vista frontal cuando la carta está bloqueada */
     .frente-bloqueada {
       width: 100%;
@@ -282,6 +545,10 @@
       flex-direction: column;
     }
 
+    .carta-3d.es-holo .carta-reverso {
+      border-color: #f472b6;
+    }
+
     .reverso-marco {
       border: 1px solid rgba(255, 255, 255, 0.16);
       height: 100%;
@@ -316,9 +583,12 @@
       text-transform: uppercase;
     }
 
-    .reverso-centro {
-      text-align: center;
+    .reverso-rareza.es-holo-tag {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
     }
+
+    .reverso-centro { text-align: center; }
 
     .reverso-escudo-box {
       width: 72px;
@@ -407,6 +677,9 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
+      .carta-sobre-visual {
+        width: 140px;
+      }
     }
   </style>
 </head>
@@ -416,11 +689,17 @@
     <div class="brand">
       <h1>⚽ Álbum Coleccionable</h1>
       <span id="contador-progreso" class="badge">0 / 0 cartas</span>
+      <span id="contador-holo" class="badge badge-holo">✨ 0 Holo</span>
     </div>
 
-    <div class="acciones-demo">
-      <button id="btn-demo-desbloquear" class="btn-secundario">🔓 Desbloquear todas (Demo)</button>
-      <button id="btn-demo-reiniciar" class="btn-peligro">🗑️ Vaciar álbum</button>
+    <div class="panel-economico">
+      <div class="monedas-box">
+        <span>💰</span>
+        <span id="marcador-monedas">500</span>
+      </div>
+      <button id="btn-sumar-monedas" class="btn-mas-monedas" title="Añadir monedas para probar">+500 💰</button>
+      <button id="btn-abrir-tienda" class="btn-tienda">🛒 Tienda de Sobres</button>
+      <button id="btn-demo-reiniciar" class="btn-peligro" title="Reiniciar partida">🗑️</button>
     </div>
   </header>
 
@@ -428,7 +707,57 @@
     <div id="grid-album" class="grid-album"></div>
   </main>
 
-  <!-- Visor 3D Interactivo -->
+  <!-- MODAL TIENDA DE SOBRES -->
+  <div id="tienda-modal" class="modal oculto">
+    <div class="modal-fondo" id="cerrar-tienda-fondo"></div>
+    <div class="tienda-caja">
+      <div class="tienda-header">
+        <h2>🛒 Tienda de Sobres</h2>
+        <button id="btn-cerrar-tienda" class="btn-cerrar">✕</button>
+      </div>
+
+      <div class="sobres-grid">
+        <div class="sobre-card">
+          <div>
+            <div class="sobre-icono">📦</div>
+            <h3 class="sobre-titulo">Sobre Básico</h3>
+            <p class="sobre-desc">Contiene <strong>3 cartas</strong> de la colección.<br>Probabilidad de variante <strong>Holográfica: 1%</strong> por carta.</p>
+          </div>
+          <button id="btn-comprar-basico" class="btn-secundario">Comprar por 100 💰</button>
+        </div>
+
+        <div class="sobre-card sobre-oro">
+          <div>
+            <div class="sobre-icono">✨</div>
+            <h3 class="sobre-titulo" style="color:#facc15;">Sobre Oro</h3>
+            <p class="sobre-desc">Contiene <strong>5 cartas</strong> de la colección con mayor probabilidad de rarezas especiales.<br>Variante <strong>Holográfica: 1%</strong> por carta.</p>
+          </div>
+          <button id="btn-comprar-oro" class="btn-tienda">Comprar por 250 💰</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL APERTURA DE SOBRE -->
+  <div id="apertura-modal" class="modal oculto">
+    <div class="modal-fondo"></div>
+    <div class="apertura-contenido">
+      <div id="fase-sobre-cerrado" class="sobre-cerrado-anim">
+        <div style="font-size: 4rem; margin-bottom: 12px;">✉️</div>
+        <h2 id="titulo-sobre-abriendo" class="sobre-titulo" style="font-size: 1.8rem;">SOBRE BÁSICO</h2>
+        <p style="font-size: 0.85rem; margin-top: 8px; opacity: 0.9;">Haz clic para abrir</p>
+      </div>
+
+      <div id="fase-cartas-abiertas" style="display: none; text-align: center; width: 100%;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 6px;">¡Cartas obtenidas!</h2>
+        <p id="resumen-sobre-monedas" style="color: #facc15; font-size: 0.9rem; font-weight: 700;"></p>
+        <div id="cartas-reveladas-grid" class="cartas-reveladas-grid"></div>
+        <button id="btn-recoger-cartas" class="btn-secundario" style="padding: 12px 28px; font-size: 1rem;">Guardar en el álbum</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISOR 3D INTERACTIVO -->
   <div id="visor-modal" class="modal oculto">
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
     <div class="visor-contenido">
@@ -439,9 +768,9 @@
       
       <div class="escena-3d">
         <div id="carta-3d" class="carta-3d">
-          <!-- Cara Delantera -->
           <div class="carta-cara carta-frente">
             <img id="visor-img" src="" alt="Carta">
+            <div id="capa-holo-visor" class="capa-holo-visor"></div>
             <div id="visor-frente-bloqueada" class="frente-bloqueada" style="display: none;">
               <span class="bloqueada-visor-tag">CARTA NO CONSEGUIDA</span>
               <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
@@ -450,7 +779,6 @@
             <div id="visor-brillo" class="brillo-holo"></div>
           </div>
 
-          <!-- Cara Trasera -->
           <div class="carta-cara carta-reverso">
             <div class="reverso-marco">
               <div class="reverso-top">
@@ -491,16 +819,37 @@
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
 
-    const STORAGE_KEY = "album_futbol_progreso_v1";
+    // Guardamos objeto { "id-carta": { normal: true/false, holo: true/false } } y monedas
+    const STORAGE_ESTADO_KEY = "album_futbol_estado_v2";
+
     let COLECCION_CARTAS = [];
-    let cartasConseguidas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let estadoJuego = JSON.parse(localStorage.getItem(STORAGE_ESTADO_KEY)) || {
+      monedas: 500,
+      coleccion: {}
+    };
+
     let cartaGirada = false;
+    let sobrePendiente = null;
 
     const gridAlbum = document.getElementById("grid-album");
     const contadorProgreso = document.getElementById("contador-progreso");
+    const contadorHolo = document.getElementById("contador-holo");
+    const marcadorMonedas = document.getElementById("marcador-monedas");
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
     const visorBrillo = document.getElementById("visor-brillo");
+    const capaHoloVisor = document.getElementById("capa-holo-visor");
+
+    function guardarEstado() {
+      localStorage.setItem(STORAGE_ESTADO_KEY, JSON.stringify(estadoJuego));
+      actualizarMarcadores();
+    }
+
+    function actualizarMarcadores() {
+      marcadorMonedas.textContent = estadoJuego.monedas;
+      document.getElementById("btn-comprar-basico").disabled = estadoJuego.monedas < 100;
+      document.getElementById("btn-comprar-oro").disabled = estadoJuego.monedas < 250;
+    }
 
     function parsearCSV(textoCSV) {
       const lineas = textoCSV.trim().split("\n");
@@ -533,29 +882,32 @@
         const textoCSV = await respuesta.text();
         COLECCION_CARTAS = parsearCSV(textoCSV);
         renderizarAlbum();
+        actualizarMarcadores();
       } catch (error) {
         gridAlbum.innerHTML = "<p style='color:#f87171'>Error al conectar con Google Sheets. Revisa el enlace CSV.</p>";
         console.error(error);
       }
     }
 
-    function guardarProgreso() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cartasConseguidas));
-    }
-
     function renderizarAlbum() {
       gridAlbum.innerHTML = "";
       let totalConseguidas = 0;
+      let totalHolos = 0;
 
       COLECCION_CARTAS.forEach((carta) => {
-        const laTengo = cartasConseguidas.includes(carta.id);
+        const registro = estadoJuego.coleccion[carta.id];
+        const laTengo = Boolean(registro && (registro.normal || registro.holo));
+        const esHolo = Boolean(registro && registro.holo);
+
         if (laTengo) totalConseguidas++;
+        if (esHolo) totalHolos++;
 
         const slot = document.createElement("div");
-        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"}`;
+        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"} ${esHolo ? "es-holo" : ""}`;
 
         if (laTengo) {
           slot.innerHTML = `
+            ${esHolo ? '<span class="etiqueta-holo-grid">✨ HOLO</span>' : ''}
             <img src="${carta.imagen}" alt="${carta.nombre}" onerror="this.src='https://placehold.co/630x880/1e293b/94a3b8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}'">
           `;
         } else {
@@ -565,15 +917,136 @@
           `;
         }
 
-        // Ahora TODAS las cartas (desbloqueadas y bloqueadas) abren el visor al pulsar
-        slot.addEventListener("click", () => abrirVisor3D(carta, laTengo));
-
+        slot.addEventListener("click", () => abrirVisor3D(carta, laTengo, esHolo));
         gridAlbum.appendChild(slot);
       });
 
       contadorProgreso.textContent = `${totalConseguidas} / ${COLECCION_CARTAS.length} cartas`;
+      contadorHolo.textContent = `✨ ${totalHolos} Holo`;
     }
 
+    /* LÓGICA DE TIENDA Y SOBRES */
+    function elegirCartaAleatoria(tipoSobre) {
+      // Ponderación por rareza si en el futuro añades cartas Raras/Especiales en Google Sheets
+      const pesos = tipoSobre === "oro"
+        ? { Base: 60, Rara: 28, Especial: 12 }
+        : { Base: 85, Rara: 12, Especial: 3 };
+
+      const bolsa = [];
+      COLECCION_CARTAS.forEach(carta => {
+        const r = carta.rareza || "Base";
+        const peso = pesos[r] || 85;
+        for (let i = 0; i < peso; i++) {
+          bolsa.push(carta);
+        }
+      });
+
+      const elegida = bolsa[Math.floor(Math.random() * bolsa.length)];
+      // Probabilidad exacta del 1% (0.01) de salir en versión Holográfica
+      const salioHolo = Math.random() < 0.01;
+
+      return { carta: elegida, esHolo: salioHolo };
+    }
+
+    function iniciarCompraSobre(tipoSobre, coste, cantidadCartas) {
+      if (estadoJuego.monedas < coste || COLECCION_CARTAS.length === 0) return;
+
+      estadoJuego.monedas -= coste;
+      guardarEstado();
+
+      const tiradas = [];
+      for (let i = 0; i < cantidadCartas; i++) {
+        tiradas.push(elegirCartaAleatoria(tipoSobre));
+      }
+
+      sobrePendiente = { tipoSobre, tiradas };
+
+      document.getElementById("tienda-modal").classList.add("oculto");
+      const faseCerrado = document.getElementById("fase-sobre-cerrado");
+      const faseAbierta = document.getElementById("fase-cartas-abiertas");
+
+      faseCerrado.style.display = "flex";
+      faseCerrado.className = `sobre-cerrado-anim ${tipoSobre === "oro" ? "es-oro" : ""}`;
+      document.getElementById("titulo-sobre-abriendo").textContent = tipoSobre === "oro" ? "SOBRE ORO" : "SOBRE BÁSICO";
+
+      faseAbierta.style.display = "none";
+      document.getElementById("apertura-modal").classList.remove("oculto");
+    }
+
+    document.getElementById("fase-sobre-cerrado").addEventListener("click", () => {
+      if (!sobrePendiente) return;
+
+      document.getElementById("fase-sobre-cerrado").style.display = "none";
+      const faseAbierta = document.getElementById("fase-cartas-abiertas");
+      const gridReveladas = document.getElementById("cartas-reveladas-grid");
+      gridReveladas.innerHTML = "";
+
+      let monedasDevueltas = 0;
+
+      sobrePendiente.tiradas.forEach((item, index) => {
+        const { carta, esHolo } = item;
+        if (!estadoJuego.coleccion[carta.id]) {
+          estadoJuego.coleccion[carta.id] = { normal: false, holo: false };
+        }
+
+        const reg = estadoJuego.coleccion[carta.id];
+        let etiquetaTexto = "";
+        let claseTag = "";
+
+        if (esHolo) {
+          if (!reg.holo) {
+            reg.holo = true;
+            reg.normal = true;
+            etiquetaTexto = "✨ ¡HOLOGRÁFICA! ✨";
+            claseTag = "tag-holo-nueva";
+          } else {
+            monedasDevueltas += 250;
+            etiquetaTexto = "HOLO REPETIDA (+250 💰)";
+            claseTag = "tag-repetida";
+          }
+        } else {
+          if (!reg.normal && !reg.holo) {
+            reg.normal = true;
+            etiquetaTexto = "¡NUEVA!";
+            claseTag = "tag-nueva";
+          } else {
+            const reembolso = carta.rareza === "Especial" ? 150 : (carta.rareza === "Rara" ? 60 : 25);
+            monedasDevueltas += reembolso;
+            etiquetaTexto = `REPETIDA (+${reembolso} 💰)`;
+            claseTag = "tag-repetida";
+          }
+        }
+
+        const cardEl = document.createElement("div");
+        cardEl.className = "carta-sobre-item";
+        cardEl.style.animationDelay = `${index * 0.12}s`;
+        cardEl.innerHTML = `
+          <div class="carta-sobre-visual ${esHolo ? "es-holo" : ""}">
+            <img src="${carta.imagen}" alt="${carta.nombre}" onerror="this.src='https://placehold.co/630x880/1e293b/38bdf8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}'">
+          </div>
+          <span class="estado-sobre-tag ${claseTag}">${etiquetaTexto}</span>
+        `;
+        gridReveladas.appendChild(cardEl);
+      });
+
+      if (monedasDevueltas > 0) {
+        estadoJuego.monedas += monedasDevueltas;
+        document.getElementById("resumen-sobre-monedas").textContent = `Has recuperado +${monedasDevueltas} 💰 por cartas repetidas`;
+      } else {
+        document.getElementById("resumen-sobre-monedas").textContent = "¡Todas las cartas son nuevas para tu álbum!";
+      }
+
+      guardarEstado();
+      renderizarAlbum();
+      faseAbierta.style.display = "block";
+      sobrePendiente = null;
+    });
+
+    document.getElementById("btn-recoger-cartas").addEventListener("click", () => {
+      document.getElementById("apertura-modal").classList.add("oculto");
+    });
+
+    /* VISOR 3D INTERACTIVO */
     function aplicarTransformacion3D(rotarX = 0, rotarY = 0) {
       const baseGiroY = cartaGirada ? 180 : 0;
       carta3D.style.transform = `rotateX(${rotarX}deg) rotateY(${baseGiroY + rotarY}deg)`;
@@ -584,8 +1057,14 @@
       aplicarTransformacion3D(0, 0);
     }
 
-    function abrirVisor3D(carta, laTengo) {
+    function abrirVisor3D(carta, laTengo, esHolo) {
       cartaGirada = false;
+
+      if (esHolo) {
+        carta3D.classList.add("es-holo");
+      } else {
+        carta3D.classList.remove("es-holo");
+      }
 
       const img = document.getElementById("visor-img");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
@@ -604,9 +1083,16 @@
         document.getElementById("bloqueada-visor-nombre").textContent = carta.nombre;
       }
 
-      // Rellenar la parte trasera (disponible tanto en desbloqueadas como en bloqueadas)
       document.getElementById("reverso-codigo").textContent = carta.codigo;
-      document.getElementById("reverso-rareza").textContent = carta.rareza;
+      const revRareza = document.getElementById("reverso-rareza");
+      if (esHolo) {
+        revRareza.textContent = "✨ HOLO 1%";
+        revRareza.classList.add("es-holo-tag");
+      } else {
+        revRareza.textContent = carta.rareza;
+        revRareza.classList.remove("es-holo-tag");
+      }
+
       document.getElementById("reverso-nombre").textContent = carta.nombre;
       document.getElementById("reverso-equipo").textContent = carta.equipo;
       document.getElementById("reverso-posicion").textContent = carta.posicion;
@@ -647,6 +1133,7 @@
       const porcX = (x / rect.width) * 100;
       const porcY = (y / rect.height) * 100;
       visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 35%, transparent 70%)`;
+      capaHoloVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
     }
 
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
@@ -661,16 +1148,32 @@
       aplicarTransformacion3D(0, 0);
     });
 
-    document.getElementById("btn-demo-desbloquear").addEventListener("click", () => {
-      cartasConseguidas = COLECCION_CARTAS.map((c) => c.id);
-      guardarProgreso();
-      renderizarAlbum();
+    /* EVENTOS DE TIENDA Y CONTROLES */
+    document.getElementById("btn-abrir-tienda").addEventListener("click", () => {
+      actualizarMarcadores();
+      document.getElementById("tienda-modal").classList.remove("oculto");
+    });
+    document.getElementById("btn-cerrar-tienda").addEventListener("click", () => {
+      document.getElementById("tienda-modal").classList.add("oculto");
+    });
+    document.getElementById("cerrar-tienda-fondo").addEventListener("click", () => {
+      document.getElementById("tienda-modal").classList.add("oculto");
+    });
+
+    document.getElementById("btn-comprar-basico").addEventListener("click", () => iniciarCompraSobre("basico", 100, 3));
+    document.getElementById("btn-comprar-oro").addEventListener("click", () => iniciarCompraSobre("oro", 250, 5));
+
+    document.getElementById("btn-sumar-monedas").addEventListener("click", () => {
+      estadoJuego.monedas += 500;
+      guardarEstado();
     });
 
     document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
-      cartasConseguidas = [];
-      guardarProgreso();
-      renderizarAlbum();
+      if (confirm("¿Seguro que quieres vaciar tu álbum y reiniciar tus monedas a 500?")) {
+        estadoJuego = { monedas: 500, coleccion: {} };
+        guardarEstado();
+        renderizarAlbum();
+      }
     });
 
     cargarColeccionDesdeSheets();

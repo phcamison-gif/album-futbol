@@ -62,12 +62,6 @@
       border: 1px solid #334155;
     }
 
-    .badge-holo {
-      background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(56,189,248,0.2));
-      color: #f472b6;
-      border-color: rgba(244,114,182,0.4);
-    }
-
     .panel-economico {
       display: flex;
       align-items: center;
@@ -149,35 +143,6 @@
     .slot-carta.conseguida {
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       background: #1e293b;
-    }
-
-    /* Holográfico original en la cuadrícula del álbum */
-    .slot-carta.es-holo {
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45), 0 0 8px rgba(56, 189, 248, 0.5);
-      outline: 2px solid rgba(244, 114, 182, 0.8);
-    }
-
-    .slot-carta.es-holo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255,0,128,0.22) 0%, rgba(0,255,255,0.22) 35%, rgba(255,255,0,0.22) 70%, rgba(128,0,255,0.22) 100%);
-      mix-blend-mode: color-dodge;
-      pointer-events: none;
-    }
-
-    .etiqueta-holo-grid {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
-      color: white;
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      letter-spacing: 0.08em;
-      z-index: 3;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
 
     .slot-carta img {
@@ -368,20 +333,6 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.7);
     }
 
-    .carta-sobre-visual.es-holo {
-      outline: 3px solid #f472b6;
-      box-shadow: 0 0 28px rgba(236, 72, 153, 0.75);
-    }
-
-    .carta-sobre-visual.es-holo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255,0,128,0.28) 0%, rgba(0,255,255,0.28) 35%, rgba(255,255,0,0.28) 70%, rgba(128,0,255,0.28) 100%);
-      mix-blend-mode: color-dodge;
-      pointer-events: none;
-    }
-
     .carta-sobre-visual img {
       width: 100%;
       height: 100%;
@@ -399,7 +350,6 @@
     }
 
     .tag-nueva { background: #16a34a; color: white; }
-    .tag-holo-nueva { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; }
     .tag-repetida { background: #334155; color: #facc15; }
 
     /* VISOR 3D INTERACTIVO */
@@ -424,22 +374,8 @@
       background: #1e293b;
       color: #38bdf8;
       border: 1px solid #334155;
-      padding: 7px 11px;
-      font-size: 0.8rem;
-    }
-
-    .btn-holo-test {
-      background: #1e293b;
-      color: #f472b6;
-      border: 1px solid rgba(244, 114, 182, 0.45);
-      padding: 7px 11px;
-      font-size: 0.8rem;
-    }
-
-    .btn-holo-test.activo {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      color: white;
-      border-color: transparent;
+      padding: 7px 14px;
+      font-size: 0.82rem;
     }
 
     .btn-cerrar {
@@ -485,33 +421,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    /* Capa Holográfica original en el visor 3D */
-    .capa-holo-visor {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 15%,
-        rgba(255, 0, 128, 0.35) 30%,
-        rgba(0, 255, 255, 0.35) 50%,
-        rgba(255, 255, 0, 0.35) 70%,
-        transparent 85%
-      );
-      background-size: 200% 200%;
-      mix-blend-mode: color-dodge;
-      display: none;
-      z-index: 2;
-    }
-
-    .carta-3d.es-holo .capa-holo-visor {
-      display: block;
-    }
-
-    .carta-3d.es-holo .carta-frente {
-      outline: 3px solid #f472b6;
     }
 
     /* Vista frontal cuando la carta está bloqueada */
@@ -561,10 +470,6 @@
       flex-direction: column;
     }
 
-    .carta-3d.es-holo .carta-reverso {
-      border-color: #f472b6;
-    }
-
     .reverso-marco {
       border: 1px solid rgba(255, 255, 255, 0.16);
       height: 100%;
@@ -597,11 +502,6 @@
       font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-    }
-
-    .reverso-rareza.es-holo-tag {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      color: white;
     }
 
     .reverso-centro { text-align: center; }
@@ -673,7 +573,7 @@
       padding-top: 6px;
     }
 
-    .brillo-holo {
+    .brillo-luz {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -684,8 +584,8 @@
       z-index: 3;
     }
 
-    .carta-3d:hover .brillo-holo,
-    .carta-3d.activa .brillo-holo {
+    .carta-3d:hover .brillo-luz,
+    .carta-3d.activa .brillo-luz {
       opacity: 1;
     }
 
@@ -706,7 +606,6 @@
     <div class="brand">
       <h1>⚽ Álbum Coleccionable</h1>
       <span id="contador-progreso" class="badge">0 / 0 cartas</span>
-      <span id="contador-holo" class="badge badge-holo">✨ 0 Holo</span>
     </div>
 
     <div class="panel-economico">
@@ -738,7 +637,7 @@
           <div>
             <div class="sobre-icono">📦</div>
             <h3 class="sobre-titulo">Sobre Básico</h3>
-            <p class="sobre-desc">Contiene <strong>3 cartas</strong> de la colección.<br>Probabilidad de variante <strong>Holográfica: 1%</strong> por carta.</p>
+            <p class="sobre-desc">Contiene <strong>3 cartas</strong> de la colección.</p>
           </div>
           <button id="btn-comprar-basico" class="btn-secundario">Comprar por 100 💰</button>
         </div>
@@ -747,7 +646,7 @@
           <div>
             <div class="sobre-icono">✨</div>
             <h3 class="sobre-titulo" style="color:#facc15;">Sobre Oro</h3>
-            <p class="sobre-desc">Contiene <strong>5 cartas</strong> de la colección con mayor probabilidad de rarezas especiales.<br>Variante <strong>Holográfica: 1%</strong> por carta.</p>
+            <p class="sobre-desc">Contiene <strong>5 cartas</strong> de la colección con mayor probabilidad de rarezas especiales.</p>
           </div>
           <button id="btn-comprar-oro" class="btn-tienda">Comprar por 250 💰</button>
         </div>
@@ -779,8 +678,7 @@
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
     <div class="visor-contenido">
       <div class="visor-barra-superior">
-        <button id="btn-girar-carta" class="btn-girar">🔄 Girar</button>
-        <button id="btn-toggle-holo" class="btn-holo-test">✨ Probar Holo</button>
+        <button id="btn-girar-carta" class="btn-girar">🔄 Girar carta</button>
         <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
       </div>
       
@@ -788,13 +686,12 @@
         <div id="carta-3d" class="carta-3d">
           <div class="carta-cara carta-frente">
             <img id="visor-img" src="" alt="Carta">
-            <div id="capa-holo-visor" class="capa-holo-visor"></div>
             <div id="visor-frente-bloqueada" class="frente-bloqueada" style="display: none;">
               <span class="bloqueada-visor-tag">CARTA NO CONSEGUIDA</span>
               <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
               <div id="bloqueada-visor-nombre" class="bloqueada-visor-nombre"></div>
             </div>
-            <div id="visor-brillo" class="brillo-holo"></div>
+            <div id="visor-brillo" class="brillo-luz"></div>
           </div>
 
           <div class="carta-cara carta-reverso">
@@ -836,12 +733,12 @@
 
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
-    const STORAGE_ESTADO_KEY = "album_futbol_estado_v2";
+    const STORAGE_ESTADO_KEY = "album_futbol_estado_v3";
 
     let COLECCION_CARTAS = [];
     let estadoJuego = JSON.parse(localStorage.getItem(STORAGE_ESTADO_KEY)) || {
       monedas: 500,
-      coleccion: {}
+      coleccion: []
     };
 
     let cartaGirada = false;
@@ -849,13 +746,10 @@
 
     const gridAlbum = document.getElementById("grid-album");
     const contadorProgreso = document.getElementById("contador-progreso");
-    const contadorHolo = document.getElementById("contador-holo");
     const marcadorMonedas = document.getElementById("marcador-monedas");
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
     const visorBrillo = document.getElementById("visor-brillo");
-    const capaHoloVisor = document.getElementById("capa-holo-visor");
-    const btnToggleHolo = document.getElementById("btn-toggle-holo");
 
     function guardarEstado() {
       localStorage.setItem(STORAGE_ESTADO_KEY, JSON.stringify(estadoJuego));
@@ -909,22 +803,16 @@
     function renderizarAlbum() {
       gridAlbum.innerHTML = "";
       let totalConseguidas = 0;
-      let totalHolos = 0;
 
       COLECCION_CARTAS.forEach((carta) => {
-        const registro = estadoJuego.coleccion[carta.id];
-        const laTengo = Boolean(registro && (registro.normal || registro.holo));
-        const esHolo = Boolean(registro && registro.holo);
-
+        const laTengo = estadoJuego.coleccion.includes(carta.id);
         if (laTengo) totalConseguidas++;
-        if (esHolo) totalHolos++;
 
         const slot = document.createElement("div");
-        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"} ${esHolo ? "es-holo" : ""}`;
+        slot.className = `slot-carta ${laTengo ? "conseguida" : "bloqueada"}`;
 
         if (laTengo) {
           slot.innerHTML = `
-            ${esHolo ? '<span class="etiqueta-holo-grid">✨ HOLO</span>' : ''}
             <img src="${carta.imagen}" alt="${carta.nombre}" onerror="this.src='https://placehold.co/630x880/1e293b/94a3b8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}'">
           `;
         } else {
@@ -934,12 +822,11 @@
           `;
         }
 
-        slot.addEventListener("click", () => abrirVisor3D(carta, laTengo, esHolo));
+        slot.addEventListener("click", () => abrirVisor3D(carta, laTengo));
         gridAlbum.appendChild(slot);
       });
 
       contadorProgreso.textContent = `${totalConseguidas} / ${COLECCION_CARTAS.length} cartas`;
-      contadorHolo.textContent = `✨ ${totalHolos} Holo`;
     }
 
     /* LÓGICA DE TIENDA Y SOBRES */
@@ -957,10 +844,7 @@
         }
       });
 
-      const elegida = bolsa[Math.floor(Math.random() * bolsa.length)];
-      const salioHolo = Math.random() < 0.01;
-
-      return { carta: elegida, esHolo: salioHolo };
+      return bolsa[Math.floor(Math.random() * bolsa.length)];
     }
 
     function iniciarCompraSobre(tipoSobre, coste, cantidadCartas) {
@@ -998,45 +882,27 @@
 
       let monedasDevueltas = 0;
 
-      sobrePendiente.tiradas.forEach((item, index) => {
-        const { carta, esHolo } = item;
-        if (!estadoJuego.coleccion[carta.id]) {
-          estadoJuego.coleccion[carta.id] = { normal: false, holo: false };
-        }
-
-        const reg = estadoJuego.coleccion[carta.id];
+      sobrePendiente.tiradas.forEach((carta, index) => {
+        const yaLaTenia = estadoJuego.coleccion.includes(carta.id);
         let etiquetaTexto = "";
         let claseTag = "";
 
-        if (esHolo) {
-          if (!reg.holo) {
-            reg.holo = true;
-            reg.normal = true;
-            etiquetaTexto = "✨ ¡HOLOGRÁFICA! ✨";
-            claseTag = "tag-holo-nueva";
-          } else {
-            monedasDevueltas += 250;
-            etiquetaTexto = "HOLO REPETIDA (+250 💰)";
-            claseTag = "tag-repetida";
-          }
+        if (!yaLaTenia) {
+          estadoJuego.coleccion.push(carta.id);
+          etiquetaTexto = "¡NUEVA!";
+          claseTag = "tag-nueva";
         } else {
-          if (!reg.normal && !reg.holo) {
-            reg.normal = true;
-            etiquetaTexto = "¡NUEVA!";
-            claseTag = "tag-nueva";
-          } else {
-            const reembolso = carta.rareza === "Especial" ? 150 : (carta.rareza === "Rara" ? 60 : 25);
-            monedasDevueltas += reembolso;
-            etiquetaTexto = `REPETIDA (+${reembolso} 💰)`;
-            claseTag = "tag-repetida";
-          }
+          const reembolso = carta.rareza === "Especial" ? 150 : (carta.rareza === "Rara" ? 60 : 25);
+          monedasDevueltas += reembolso;
+          etiquetaTexto = `REPETIDA (+${reembolso} 💰)`;
+          claseTag = "tag-repetida";
         }
 
         const cardEl = document.createElement("div");
         cardEl.className = "carta-sobre-item";
         cardEl.style.animationDelay = `${index * 0.12}s`;
         cardEl.innerHTML = `
-          <div class="carta-sobre-visual ${esHolo ? "es-holo" : ""}">
+          <div class="carta-sobre-visual">
             <img src="${carta.imagen}" alt="${carta.nombre}" onerror="this.src='https://placehold.co/630x880/1e293b/38bdf8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}'">
           </div>
           <span class="estado-sobre-tag ${claseTag}">${etiquetaTexto}</span>
@@ -1072,21 +938,8 @@
       aplicarTransformacion3D(0, 0);
     }
 
-    function actualizarEstadoBotonHolo(esHolo) {
-      if (esHolo) {
-        carta3D.classList.add("es-holo");
-        btnToggleHolo.classList.add("activo");
-        btnToggleHolo.textContent = "✨ Holo: ON";
-      } else {
-        carta3D.classList.remove("es-holo");
-        btnToggleHolo.classList.remove("activo");
-        btnToggleHolo.textContent = "✨ Probar Holo";
-      }
-    }
-
-    function abrirVisor3D(carta, laTengo, esHolo) {
+    function abrirVisor3D(carta, laTengo) {
       cartaGirada = false;
-      actualizarEstadoBotonHolo(esHolo);
 
       const img = document.getElementById("visor-img");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
@@ -1106,15 +959,7 @@
       }
 
       document.getElementById("reverso-codigo").textContent = carta.codigo;
-      const revRareza = document.getElementById("reverso-rareza");
-      if (esHolo) {
-        revRareza.textContent = "✨ HOLO 1%";
-        revRareza.classList.add("es-holo-tag");
-      } else {
-        revRareza.textContent = carta.rareza;
-        revRareza.classList.remove("es-holo-tag");
-      }
-
+      document.getElementById("reverso-rareza").textContent = carta.rareza;
       document.getElementById("reverso-nombre").textContent = carta.nombre;
       document.getElementById("reverso-equipo").textContent = carta.equipo;
       document.getElementById("reverso-posicion").textContent = carta.posicion;
@@ -1143,11 +988,6 @@
     document.getElementById("btn-girar-carta").addEventListener("click", alternarGiroCarta);
     carta3D.addEventListener("click", alternarGiroCarta);
 
-    btnToggleHolo.addEventListener("click", () => {
-      const nuevoEstado = !carta3D.classList.contains("es-holo");
-      actualizarEstadoBotonHolo(nuevoEstado);
-    });
-
     function manejarMovimiento3D(clientX, clientY) {
       const rect = carta3D.getBoundingClientRect();
       const x = clientX - rect.left;
@@ -1160,7 +1000,6 @@
       const porcX = (x / rect.width) * 100;
       const porcY = (y / rect.height) * 100;
       visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 35%, transparent 70%)`;
-      capaHoloVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
     }
 
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
@@ -1197,7 +1036,7 @@
 
     document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
       if (confirm("¿Seguro que quieres vaciar tu álbum y reiniciar tus monedas a 500?")) {
-        estadoJuego = { monedas: 500, coleccion: {} };
+        estadoJuego = { monedas: 500, coleccion: [] };
         guardarEstado();
         renderizarAlbum();
       }

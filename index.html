@@ -14,7 +14,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion, .progreso-card-titulo, .sobre-pack-titulo, .sobre-pack-badge {
+    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .bloqueada-visor-codigo, .sobre-titulo, .dorso-sobre-titulo, .walkout-nombre, .walkout-posicion, .progreso-card-titulo, .sobre-pack-titulo, .sobre-pack-badge, .once-stat-valor {
       font-family: 'Barlow Condensed', sans-serif;
       letter-spacing: 0.03em;
     }
@@ -25,7 +25,9 @@
       min-height: 100vh;
     }
 
-    /* BARRA SUPERIOR */
+    /* =========================================
+       BARRA SUPERIOR DE ESTADO
+       ========================================= */
     .top-bar {
       background: #111827;
       border-bottom: 1px solid #1e293b;
@@ -37,7 +39,7 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .brand {
@@ -79,10 +81,10 @@
       background: #1e293b;
       border: 1px solid #eab308;
       color: #facc15;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -116,13 +118,6 @@
       box-shadow: none;
     }
 
-    .btn-intercambio {
-      background: #1e293b;
-      color: #a78bfa;
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      font-weight: 800;
-    }
-
     .btn-tienda {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #0b0f19;
@@ -134,36 +129,81 @@
     .btn-peligro { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
 
     /* =========================================
-       CONTENEDOR Y NAVEGACIÓN PRINCIPAL
+       MENÚ PRINCIPAL DE NAVEGACIÓN (5 SECCIONES)
        ========================================= */
-    .contenedor {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 20px 40px;
-    }
-
-    .nav-vistas {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+    .menu-principal {
+      background: #0f172a;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 12px;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 57px;
+      z-index: 25;
     }
 
-    .btn-vista {
+    .menu-item {
+      position: relative;
       background: #111827;
       color: #94a3b8;
       border: 1px solid #1e293b;
       padding: 9px 18px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 800;
-      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    .btn-vista.activa {
+    .menu-item:hover {
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+
+    .menu-item.activa {
       background: #1e293b;
       color: #38bdf8;
       border-color: #38bdf8;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.16);
+    }
+
+    .menu-pill-alerta {
+      background: #10b981;
+      color: #052e16;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .menu-pill-alerta.morado {
+      background: #a78bfa;
+      color: #1e1b4b;
+    }
+
+    .menu-pill-alerta.oro {
+      background: #facc15;
+      color: #422006;
+    }
+
+    /* =========================================
+       CONTENEDOR PRINCIPAL
+       ========================================= */
+    .contenedor {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    .seccion-panel {
+      display: none;
+    }
+
+    .seccion-panel.activa {
+      display: block;
     }
 
     /* BUSCADOR Y FILTROS DEL ÁLBUM */
@@ -333,7 +373,6 @@
       background: #1e293b;
     }
 
-    /* Efecto Holográfico limpio en cuadrícula del álbum */
     .slot-carta.es-holo {
       box-shadow: 0 0 20px rgba(236, 72, 153, 0.48), 0 0 10px rgba(56, 189, 248, 0.45);
       outline: 2px solid rgba(244, 114, 182, 0.85);
@@ -418,7 +457,93 @@
     }
 
     /* =========================================
-       VISTA DE PROGRESO POR EQUIPOS Y COLECCIONES
+       SECCIÓN 2: TIENDA DE SOBRES (VISTA INTEGRADA)
+       ========================================= */
+    .sobres-header-banner {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pity-box {
+      background: #0b0f19;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 10px 14px;
+      border-radius: 10px;
+      min-width: 240px;
+    }
+
+    .sobres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .sobre-card {
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .sobre-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+
+    .sobre-card.sobre-gratis-card {
+      border-color: #10b981;
+      background: linear-gradient(160deg, #0f2922 0%, #0f172a 100%);
+    }
+
+    .sobre-card.sobre-oro {
+      border-color: #eab308;
+      background: linear-gradient(160deg, #292112 0%, #0f172a 100%);
+    }
+
+    .sobre-icono {
+      font-size: 3.3rem;
+      margin-bottom: 10px;
+    }
+
+    .sobre-titulo {
+      font-size: 1.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .sobre-probs-tabla {
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px;
+      margin: 12px 0 16px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .prob-fila {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* =========================================
+       SECCIÓN 3: OBJETIVOS (MISIONES + HITOS)
        ========================================= */
     .progreso-resumen-global {
       background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
@@ -429,7 +554,7 @@
     }
 
     .progreso-seccion-titulo {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 900;
       text-transform: uppercase;
       margin-bottom: 14px;
@@ -455,6 +580,11 @@
       flex-direction: column;
       gap: 10px;
       transition: border-color 0.2s;
+    }
+
+    .progreso-card.lista-reclamar {
+      border-color: #facc15;
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.1) 0%, #111827 100%);
     }
 
     .progreso-card.completada {
@@ -532,6 +662,10 @@
       background: linear-gradient(90deg, #059669, #34d399);
     }
 
+    .progreso-card.lista-reclamar .barra-fill {
+      background: linear-gradient(90deg, #f59e0b, #facc15);
+    }
+
     .progreso-card-pie {
       display: flex;
       justify-content: space-between;
@@ -548,102 +682,16 @@
       border-radius: 6px;
     }
 
-    /* MODALES GENERALES */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-y: auto;
-    }
-
-    .modal.oculto { display: none !important; }
-
-    .modal-fondo {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 15, 0.93);
-      backdrop-filter: blur(8px);
-    }
-
-    /* TIENDA DE SOBRES Y CENTRO DE INTERCAMBIO */
-    .caja-modal-amplia {
-      position: relative;
-      z-index: 2;
+    /* =========================================
+       SECCIÓN 4: CENTRO DE INTERCAMBIO
+       ========================================= */
+    .intercambio-panel {
       background: #111827;
-      border: 1px solid #334155;
-      max-width: 820px;
-      width: 100%;
-      padding: 24px;
+      border: 1px solid #1e293b;
       border-radius: 12px;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.85);
-      margin: auto;
+      padding: 20px;
     }
 
-    .modal-header-std {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 12px;
-      gap: 12px;
-    }
-
-    .sobres-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .sobre-card {
-      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-      border: 2px solid #334155;
-      padding: 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .sobre-card:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
-    }
-
-    .sobre-card.sobre-gratis-card {
-      border-color: #10b981;
-      background: linear-gradient(160deg, #0f2922 0%, #0f172a 100%);
-    }
-
-    .sobre-card.sobre-oro {
-      border-color: #eab308;
-      background: linear-gradient(160deg, #292112 0%, #0f172a 100%);
-    }
-
-    .sobre-icono {
-      font-size: 3rem;
-      margin-bottom: 8px;
-    }
-
-    .sobre-titulo {
-      font-size: 1.55rem;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .sobre-desc {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin: 8px 0 16px;
-      line-height: 1.4;
-    }
-
-    /* CENTRO DE INTERCAMBIO (TRADE-UP) */
     .intercambio-status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -659,9 +707,9 @@
 
     .recetas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .receta-card {
@@ -693,38 +741,233 @@
     }
 
     .lista-repetidas-box {
-      max-height: 220px;
-      overflow-y: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px;
-      padding-right: 4px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
     }
 
     .item-repetida-fila {
       background: #0b0f19;
       border: 1px solid #1e293b;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     .btn-vender-rep {
       background: #1e293b;
       color: #facc15;
       border: 1px solid #334155;
-      padding: 4px 8px;
-      font-size: 0.72rem;
+      padding: 5px 9px;
+      font-size: 0.74rem;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
     /* =========================================
-       APERTURA DE SOBRE MEJORADA (3D + RASGADO)
+       SECCIÓN 5: MI ONCE IDEAL (4-3-3) + SYNC
+       ========================================= */
+    .once-header-card {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .once-stats-grupo {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .once-stat-box {
+      background: #0b0f19;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .once-stat-valor {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+
+    .once-stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .campo-futbol {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0 65px, transparent 67px),
+        linear-gradient(to bottom, transparent 49.6%, rgba(255,255,255,0.16) 49.6% 50.4%, transparent 50.4%),
+        repeating-linear-gradient(
+          0deg,
+          #0d3b26 0px,
+          #0d3b26 44px,
+          #10472e 44px,
+          #10472e 88px
+        );
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 26px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .linea-campo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .puesto-once {
+      width: 118px;
+      aspect-ratio: 63 / 88;
+      background: rgba(11, 15, 25, 0.78);
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .puesto-once:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .puesto-once.ocupado {
+      border-style: solid;
+      border-color: #e2e8f0;
+      padding: 0;
+    }
+
+    .puesto-once.ocupado.es-holo {
+      border-color: #f472b6;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.65);
+    }
+
+    .puesto-once img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .puesto-tag-pos {
+      background: rgba(15, 23, 42, 0.9);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .puesto-once.ocupado .puesto-tag-pos {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      z-index: 3;
+    }
+
+    .sync-box-card {
+      margin-top: 24px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================
+       MODALES GENERALES Y SELECTOR DE ONCE
+       ========================================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal.oculto { display: none !important; }
+
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.93);
+      backdrop-filter: blur(8px);
+    }
+
+    .caja-modal-amplia {
+      position: relative;
+      z-index: 2;
+      background: #111827;
+      border: 1px solid #334155;
+      max-width: 780px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.85);
+      margin: auto;
+    }
+
+    .modal-header-std {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+      gap: 12px;
+    }
+
+    .grid-selector-once {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    /* =========================================
+       APERTURA DE SOBRE (3D + RASGADO)
        ========================================= */
     .apertura-contenido {
       position: relative;
@@ -784,9 +1027,7 @@
       animation: flotarSobre 2.4s ease-in-out infinite;
     }
 
-    .sobre-pack:hover {
-      animation-play-state: paused;
-    }
+    .sobre-pack:hover { animation-play-state: paused; }
 
     @keyframes flotarSobre {
       0%, 100% { transform: translateY(0) rotateZ(0deg); }
@@ -812,17 +1053,9 @@
     .sobre-tapa::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(255,255,255,0.22) 0px,
-        rgba(255,255,255,0.22) 3px,
-        rgba(0,0,0,0.2) 3px,
-        rgba(0,0,0,0.2) 6px
-      );
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px 3px, rgba(0,0,0,0.2) 3px 6px);
     }
 
     .sobre-tapa-texto {
@@ -838,13 +1071,7 @@
       position: relative;
       width: 100%;
       height: 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        #ffffff 0px,
-        #ffffff 8px,
-        transparent 8px,
-        transparent 14px
-      );
+      background: repeating-linear-gradient(90deg, #ffffff 0px 8px, transparent 8px 14px);
       opacity: 0.65;
       z-index: 5;
       transition: all 0.25s ease;
@@ -871,30 +1098,16 @@
     .sobre-cuerpo::after {
       content: "";
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       height: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(255,255,255,0.22) 0px,
-        rgba(255,255,255,0.22) 3px,
-        rgba(0,0,0,0.25) 3px,
-        rgba(0,0,0,0.25) 6px
-      );
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px 3px, rgba(0,0,0,0.25) 3px 6px);
     }
 
     .sobre-brillo-foil {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.26) 45%,
-        rgba(255, 255, 255, 0.05) 55%,
-        transparent 80%
-      );
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.26) 45%, rgba(255, 255, 255, 0.05) 55%, transparent 80%);
       background-size: 220% 220%;
       animation: barridoSobreFoil 3.4s ease-in-out infinite;
       mix-blend-mode: overlay;
@@ -907,25 +1120,10 @@
       100% { background-position: 140% 0%; }
     }
 
-    .sobre-pack.es-oro .sobre-tapa {
-      background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #78350f 100%);
-      border-color: #fde047;
-    }
-    .sobre-pack.es-oro .sobre-cuerpo {
-      background: radial-gradient(circle at 30% 25%, #fbbf24 0%, #92400e 55%, #1c140d 100%);
-      border-color: #fde047;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(250, 204, 21, 0.5);
-    }
-
-    .sobre-pack.es-gratis .sobre-tapa {
-      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #064e3b 100%);
-      border-color: #6ee7b7;
-    }
-    .sobre-pack.es-gratis .sobre-cuerpo {
-      background: radial-gradient(circle at 30% 25%, #34d399 0%, #065f46 58%, #071914 100%);
-      border-color: #6ee7b7;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 38px rgba(16, 185, 129, 0.45);
-    }
+    .sobre-pack.es-oro .sobre-tapa { background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #78350f 100%); border-color: #fde047; }
+    .sobre-pack.es-oro .sobre-cuerpo { background: radial-gradient(circle at 30% 25%, #fbbf24 0%, #92400e 55%, #1c140d 100%); border-color: #fde047; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(250, 204, 21, 0.5); }
+    .sobre-pack.es-gratis .sobre-tapa { background: linear-gradient(135deg, #059669 0%, #10b981 50%, #064e3b 100%); border-color: #6ee7b7; }
+    .sobre-pack.es-gratis .sobre-cuerpo { background: radial-gradient(circle at 30% 25%, #34d399 0%, #065f46 58%, #071914 100%); border-color: #6ee7b7; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 38px rgba(16, 185, 129, 0.45); }
 
     .sobre-pack-emblema {
       width: 78px;
@@ -975,29 +1173,11 @@
       50% { opacity: 1; }
     }
 
-    .sobre-pack.rasgando {
-      animation: tensionSobre 0.32s ease-in-out forwards;
-      pointer-events: none;
-    }
-
-    .sobre-pack.rasgando .sobre-linea-corte {
-      background: #ffffff;
-      box-shadow: 0 0 22px #ffffff, 0 0 40px #38bdf8;
-      opacity: 1;
-      transform: scaleY(2.2);
-    }
-
-    .sobre-pack.es-oro.rasgando .sobre-linea-corte {
-      box-shadow: 0 0 24px #ffffff, 0 0 45px #facc15;
-    }
-
-    .sobre-pack.rasgando .sobre-tapa {
-      animation: arrancarSolapa 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards;
-    }
-
-    .sobre-pack.rasgando .sobre-cuerpo {
-      animation: soltarCuerpoSobre 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
-    }
+    .sobre-pack.rasgando { animation: tensionSobre 0.32s ease-in-out forwards; pointer-events: none; }
+    .sobre-pack.rasgando .sobre-linea-corte { background: #ffffff; box-shadow: 0 0 22px #ffffff, 0 0 40px #38bdf8; opacity: 1; transform: scaleY(2.2); }
+    .sobre-pack.es-oro.rasgando .sobre-linea-corte { box-shadow: 0 0 24px #ffffff, 0 0 45px #facc15; }
+    .sobre-pack.rasgando .sobre-tapa { animation: arrancarSolapa 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards; }
+    .sobre-pack.rasgando .sobre-cuerpo { animation: soltarCuerpoSobre 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards; }
 
     @keyframes tensionSobre {
       0% { transform: scale(1) rotate(0deg); }
@@ -1031,16 +1211,14 @@
       background: radial-gradient(circle, rgba(255,251,235,0.98) 0%, rgba(250,204,21,0.6) 45%, transparent 80%);
     }
 
-    .flash-apertura.activo {
-      animation: flashAnim 0.65s ease-out forwards;
-    }
+    .flash-apertura.activo { animation: flashAnim 0.65s ease-out forwards; }
 
     @keyframes flashAnim {
       0% { opacity: 1; }
       100% { opacity: 0; }
     }
 
-    /* ESCENA DE WALKOUT (CARTA ESPECIAL) */
+    /* ESCENA DE WALKOUT */
     .escena-walkout {
       position: relative;
       width: 100%;
@@ -1060,11 +1238,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(250, 204, 21, 0.16) 0deg 12deg,
-        transparent 12deg 24deg
-      );
+      background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.16) 0deg 12deg, transparent 12deg 24deg);
       border-radius: 50%;
       pointer-events: none;
       animation: rotarRayos 14s linear infinite;
@@ -1078,13 +1252,7 @@
       to { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
-    .walkout-capa {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .walkout-capa { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
 
     .walkout-banner {
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
@@ -1100,44 +1268,10 @@
       animation: walkoutFadeSlide 0.4s ease forwards;
     }
 
-    .walkout-pistas {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 16px;
-      min-height: 44px;
-    }
-
-    .walkout-posicion {
-      background: #1e293b;
-      border: 2px solid #facc15;
-      color: #facc15;
-      font-size: 1.5rem;
-      font-weight: 900;
-      padding: 3px 14px;
-      opacity: 0;
-      animation: walkoutFadeSlide 0.4s ease 0.25s forwards;
-    }
-
-    .walkout-club-pista {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 5px 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      opacity: 0;
-      animation: walkoutFadeSlide 0.4s ease 0.55s forwards;
-    }
-
-    .walkout-club-pista img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-    }
+    .walkout-pistas { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; min-height: 44px; }
+    .walkout-posicion { background: #1e293b; border: 2px solid #facc15; color: #facc15; font-size: 1.5rem; font-weight: 900; padding: 3px 14px; opacity: 0; animation: walkoutFadeSlide 0.4s ease 0.25s forwards; }
+    .walkout-club-pista { display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(250, 204, 21, 0.45); padding: 5px 12px; font-weight: 700; font-size: 0.9rem; opacity: 0; animation: walkoutFadeSlide 0.4s ease 0.55s forwards; }
+    .walkout-club-pista img { width: 28px; height: 28px; object-fit: contain; }
 
     .walkout-carta-frame {
       width: 235px;
@@ -1151,12 +1285,7 @@
       animation: walkoutCartaEntrada 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
     }
 
-    .walkout-carta-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .walkout-carta-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     @keyframes walkoutCartaEntrada {
       0% { opacity: 0; transform: scale(0.4) translateY(35px); filter: brightness(2); }
@@ -1169,72 +1298,15 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .walkout-nombre {
-      font-size: 2.2rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 4px 20px rgba(250, 204, 21, 0.5);
-      margin-top: 14px;
-      opacity: 0;
-      animation: walkoutFadeSlide 0.4s ease 1.15s forwards;
-    }
+    .walkout-nombre { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; color: #ffffff; text-shadow: 0 4px 20px rgba(250, 204, 21, 0.5); margin-top: 14px; opacity: 0; animation: walkoutFadeSlide 0.4s ease 1.15s forwards; }
+    .walkout-subinfo { font-size: 0.85rem; font-weight: 700; color: #fde047; margin-top: 2px; opacity: 0; animation: walkoutFadeSlide 0.4s ease 1.25s forwards; }
+    .walkout-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; opacity: 0; animation: walkoutFadeSlide 0.35s ease 1.35s forwards; }
 
-    .walkout-subinfo {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fde047;
-      margin-top: 2px;
-      opacity: 0;
-      animation: walkoutFadeSlide 0.4s ease 1.25s forwards;
-    }
+    .banner-hitos-sobre { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 4px; }
+    .pill-hito-ganado { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(234, 179, 8, 0.25)); border: 1px solid #34d399; color: #ecfdf5; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
 
-    .walkout-acciones {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 18px;
-      opacity: 0;
-      animation: walkoutFadeSlide 0.35s ease 1.35s forwards;
-    }
-
-    /* Banner de hitos desbloqueados */
-    .banner-hitos-sobre {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 8px 0 4px;
-    }
-
-    .pill-hito-ganado {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(234, 179, 8, 0.25));
-      border: 1px solid #34d399;
-      color: #ecfdf5;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    /* Cartas reveladas en cuadrícula */
-    .cartas-reveladas-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      margin: 18px 0;
-    }
-
-    .carta-sobre-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      perspective: 1000px;
-      opacity: 0;
-      animation: entrarCartaSobre 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .cartas-reveladas-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 18px 0; }
+    .carta-sobre-item { display: flex; flex-direction: column; align-items: center; perspective: 1000px; opacity: 0; animation: entrarCartaSobre 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes entrarCartaSobre {
       0% { opacity: 0; transform: translateY(45px) scale(0.75); }
@@ -1242,472 +1314,112 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .carta-sobre-flip {
-      width: 175px;
-      aspect-ratio: 63 / 88;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-      cursor: pointer;
-    }
-
-    .carta-sobre-flip.volteada {
-      transform: rotateY(180deg);
-    }
-
-    .carta-sobre-cara {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 0px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.75);
-    }
-
-    .carta-sobre-dorso {
-      background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
-      border: 6px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      text-align: center;
-    }
-
+    .carta-sobre-flip { width: 175px; aspect-ratio: 63 / 88; position: relative; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
+    .carta-sobre-flip.volteada { transform: rotateY(180deg); }
+    .carta-sobre-cara { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.75); }
+    .carta-sobre-dorso { background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%); border: 6px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; }
     .carta-sobre-dorso.rareza-rara { border-color: #38bdf8; }
-    .carta-sobre-dorso.rareza-especial {
-      border-color: #facc15;
-      box-shadow: 0 0 25px rgba(250, 204, 21, 0.55);
-    }
-    .carta-sobre-dorso.es-holo-pack {
-      border-color: #f472b6;
-      box-shadow: 0 0 28px rgba(236, 72, 153, 0.65), 0 0 16px rgba(56, 189, 248, 0.55);
-    }
-
-    .dorso-sobre-titulo {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #f8fafc;
-      letter-spacing: 0.06em;
-      margin-top: 8px;
-    }
-
-    .carta-sobre-frente {
-      transform: rotateY(180deg);
-    }
-
-    .carta-sobre-frente.rareza-especial {
-      outline: 3px solid #facc15;
-      box-shadow: 0 0 28px rgba(250, 204, 21, 0.65);
-    }
-
-    .carta-sobre-frente.rareza-rara {
-      outline: 2px solid #38bdf8;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
-    }
-
-    .carta-sobre-frente.es-holo-pack {
-      outline: 3px solid #f472b6;
-      box-shadow: 0 0 32px rgba(236, 72, 153, 0.75), 0 0 18px rgba(56, 189, 248, 0.65);
-    }
-
-    .carta-sobre-frente.es-holo-pack::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 15%,
-        rgba(255, 0, 128, 0.35) 35%,
-        rgba(0, 255, 255, 0.35) 50%,
-        rgba(255, 255, 0, 0.35) 65%,
-        transparent 85%
-      );
-      mix-blend-mode: color-dodge;
-    }
-
-    .carta-sobre-frente img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .destello-volteo {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%);
-      transform: translateX(-120%);
-      pointer-events: none;
-    }
-
-    .carta-sobre-flip.volteada .destello-volteo {
-      animation: barridoCartaVolteo 0.65s ease-out 0.15s forwards;
-    }
+    .carta-sobre-dorso.rareza-especial { border-color: #facc15; box-shadow: 0 0 25px rgba(250, 204, 21, 0.55); }
+    .carta-sobre-dorso.es-holo-pack { border-color: #f472b6; box-shadow: 0 0 28px rgba(236, 72, 153, 0.65), 0 0 16px rgba(56, 189, 248, 0.55); }
+    .dorso-sobre-titulo { font-size: 1.35rem; font-weight: 900; color: #f8fafc; letter-spacing: 0.06em; margin-top: 8px; }
+    .carta-sobre-frente { transform: rotateY(180deg); }
+    .carta-sobre-frente.rareza-especial { outline: 3px solid #facc15; box-shadow: 0 0 28px rgba(250, 204, 21, 0.65); }
+    .carta-sobre-frente.rareza-rara { outline: 2px solid #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.45); }
+    .carta-sobre-frente.es-holo-pack { outline: 3px solid #f472b6; box-shadow: 0 0 32px rgba(236, 72, 153, 0.75), 0 0 18px rgba(56, 189, 248, 0.65); }
+    .carta-sobre-frente.es-holo-pack::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 15%, rgba(255, 0, 128, 0.35) 35%, rgba(0, 255, 255, 0.35) 50%, rgba(255, 255, 0, 0.35) 65%, transparent 85%); mix-blend-mode: color-dodge; }
+    .carta-sobre-frente img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .destello-volteo { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%); transform: translateX(-120%); pointer-events: none; }
+    .carta-sobre-flip.volteada .destello-volteo { animation: barridoCartaVolteo 0.65s ease-out 0.15s forwards; }
 
     @keyframes barridoCartaVolteo {
       from { transform: translateX(-120%); }
       to { transform: translateX(120%); }
     }
 
-    .estado-sobre-tag {
-      margin-top: 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .estado-sobre-tag.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .estado-sobre-tag { margin-top: 9px; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .estado-sobre-tag.visible { opacity: 1; transform: translateY(0); }
     .tag-nueva { background: #16a34a; color: white; }
     .tag-especial { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0f19; }
-    .tag-holo {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(236, 72, 153, 0.5);
-    }
+    .tag-holo { background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4); color: #ffffff; box-shadow: 0 0 14px rgba(236, 72, 153, 0.5); }
     .tag-repetida { background: #2e1065; color: #c4b5fd; border: 1px solid #7c3aed; }
-
-    .botones-post-sobre {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .botones-post-sobre { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
 
     /* VISOR 3D INTERACTIVO */
-    .visor-contenido {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .visor-barra-superior {
-      width: 310px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .visor-nav-grupo {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-girar {
-      background: #1e293b;
-      color: #38bdf8;
-      border: 1px solid #334155;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-holo-toggle {
-      background: #1e293b;
-      color: #f472b6;
-      border: 1px solid rgba(244, 114, 182, 0.45);
-      padding: 7px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-holo-toggle.activo {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .btn-cerrar {
-      background: #1e293b;
-      color: white;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1rem;
-      padding: 0;
-      flex-shrink: 0;
-    }
-
-    .escena-3d {
-      perspective: 1100px;
-      width: 310px;
-      aspect-ratio: 63 / 88;
-    }
-
-    .carta-3d {
-      width: 100%;
-      height: 100%;
-      border-radius: 0px;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .carta-3d.es-holo {
-      box-shadow: 0 0 38px rgba(236, 72, 153, 0.55), 0 0 20px rgba(56, 189, 248, 0.45), 0 25px 50px rgba(0, 0, 0, 0.85);
-    }
-
-    .carta-cara {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 0px;
-      overflow: hidden;
-    }
-
-    .carta-frente img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Capa Holográfica original lisa (sin puntos) en el visor 3D */
-    .capa-holo-visor {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 15%,
-        rgba(255, 0, 128, 0.35) 30%,
-        rgba(0, 255, 255, 0.35) 50%,
-        rgba(255, 255, 0, 0.35) 70%,
-        transparent 85%
-      );
-      background-size: 200% 200%;
-      background-position: 50% 50%;
-      mix-blend-mode: color-dodge;
-      display: none;
-      z-index: 2;
-    }
-
-    .carta-3d.es-holo .capa-holo-visor {
-      display: block;
-    }
-
-    .frente-bloqueada {
-      width: 100%;
-      height: 100%;
-      background: #131a2a;
-      border: 4px dashed #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .bloqueada-visor-tag {
-      background: #1e293b;
-      color: #94a3b8;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-    }
-
-    .bloqueada-visor-codigo {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: #64748b;
-    }
-
-    .bloqueada-visor-nombre {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-top: 6px;
-    }
-
-    /* Cara trasera */
-    .carta-reverso {
-      transform: rotateY(180deg);
-      background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
-      border: 8px solid #e2e8f0;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .carta-3d.es-holo .carta-reverso {
-      border-color: #f472b6;
-    }
-
-    .reverso-marco {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      height: 100%;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-      background-size: 12px 12px;
-    }
-
-    .reverso-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding-bottom: 8px;
-    }
-
-    .reverso-codigo {
-      font-weight: 900;
-      font-size: 1.15rem;
-      color: #38bdf8;
-    }
-
-    .reverso-rareza {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
-      padding: 2px 8px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .reverso-rareza.es-holo-tag {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
-      color: #ffffff;
-    }
-
+    .visor-contenido { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+    .visor-barra-superior { width: 310px; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .visor-nav-grupo { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-girar { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 7px 10px; font-size: 0.8rem; }
+    .btn-holo-toggle { background: #1e293b; color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.45); padding: 7px 10px; font-size: 0.8rem; }
+    .btn-holo-toggle.activo { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; border-color: transparent; }
+    .btn-cerrar { background: #1e293b; color: white; width: 36px; height: 36px; border-radius: 50%; font-size: 1rem; padding: 0; flex-shrink: 0; }
+    .escena-3d { perspective: 1100px; width: 310px; aspect-ratio: 63 / 88; }
+    .carta-3d { width: 100%; height: 100%; border-radius: 0px; position: relative; transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8); cursor: pointer; user-select: none; }
+    .carta-3d.es-holo { box-shadow: 0 0 38px rgba(236, 72, 153, 0.55), 0 0 20px rgba(56, 189, 248, 0.45), 0 25px 50px rgba(0, 0, 0, 0.85); }
+    .carta-cara { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0px; overflow: hidden; }
+    .carta-frente img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .capa-holo-visor { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 15%, rgba(255, 0, 128, 0.35) 30%, rgba(0, 255, 255, 0.35) 50%, rgba(255, 255, 0, 0.35) 70%, transparent 85%); background-size: 200% 200%; background-position: 50% 50%; mix-blend-mode: color-dodge; display: none; z-index: 2; }
+    .carta-3d.es-holo .capa-holo-visor { display: block; }
+    .frente-bloqueada { width: 100%; height: 100%; background: #131a2a; border: 4px dashed #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    .bloqueada-visor-tag { background: #1e293b; color: #94a3b8; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; letter-spacing: 0.1em; margin-bottom: 14px; }
+    .bloqueada-visor-codigo { font-size: 2.2rem; font-weight: 900; color: #64748b; }
+    .bloqueada-visor-nombre { font-size: 1.1rem; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .carta-reverso { transform: rotateY(180deg); background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%); border: 8px solid #e2e8f0; padding: 12px; display: flex; flex-direction: column; }
+    .carta-3d.es-holo .carta-reverso { border-color: #f472b6; }
+    .reverso-marco { border: 1px solid rgba(255, 255, 255, 0.16); height: 100%; padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px); background-size: 12px 12px; }
+    .reverso-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 8px; }
+    .reverso-codigo { font-weight: 900; font-size: 1.15rem; color: #38bdf8; }
+    .reverso-rareza { background: rgba(255, 255, 255, 0.1); color: #f8fafc; padding: 2px 8px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+    .reverso-rareza.es-holo-tag { background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4); color: #ffffff; }
     .reverso-centro { text-align: center; }
+    .reverso-escudo-box { width: 72px; height: 72px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+    .reverso-escudo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .reverso-nombre { font-size: 1.55rem; font-weight: 900; text-transform: uppercase; color: #ffffff; line-height: 1.1; }
+    .reverso-equipo { font-size: 0.85rem; font-weight: 600; color: #94a3b8; margin-top: 4px; }
+    .reverso-ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; }
+    .ficha-dato { display: flex; flex-direction: column; align-items: center; }
+    .ficha-etiqueta { font-size: 0.62rem; color: #64748b; font-weight: 700; }
+    .ficha-valor { font-size: 0.85rem; font-weight: 800; color: #e2e8f0; margin-top: 2px; }
+    .reverso-pie { display: flex; justify-content: space-between; font-size: 0.62rem; color: #64748b; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 6px; }
+    .brillo-luz { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(56, 189, 248, 0.15) 35%, transparent 70%); mix-blend-mode: overlay; opacity: 0; transition: opacity 0.2s; z-index: 3; }
+    .carta-3d:hover .brillo-luz, .carta-3d.activa .brillo-luz { opacity: 1; }
 
-    .reverso-escudo-box {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .reverso-escudo-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .reverso-nombre {
-      font-size: 1.55rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .reverso-equipo {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-
-    .reverso-ficha {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px;
-    }
-
-    .ficha-dato {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .ficha-etiqueta {
-      font-size: 0.62rem;
-      color: #64748b;
-      font-weight: 700;
-    }
-
-    .ficha-valor {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #e2e8f0;
-      margin-top: 2px;
-    }
-
-    .reverso-pie {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.62rem;
-      color: #64748b;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 6px;
-    }
-
-    .brillo-luz {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(56, 189, 248, 0.15) 35%, transparent 70%);
-      mix-blend-mode: overlay;
-      opacity: 0;
-      transition: opacity 0.2s;
-      z-index: 3;
-    }
-
-    .carta-3d:hover .brillo-luz,
-    .carta-3d.activa .brillo-luz {
-      opacity: 1;
-    }
-
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: 68px;
+      }
+      .menu-principal {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 8px 6px;
+        gap: 4px;
+        border-top: 1px solid #334155;
+        border-bottom: none;
+        background: rgba(15, 23, 42, 0.97);
+        backdrop-filter: blur(10px);
+      }
+      .menu-item {
+        flex: 1;
+        flex-direction: column;
+        padding: 6px 4px;
+        font-size: 0.7rem;
+        gap: 2px;
+        border-radius: 8px;
+        text-align: center;
+      }
       .grid-album {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
-      .carta-sobre-flip {
-        width: 138px;
-      }
-      .walkout-carta-frame {
-        width: 195px;
-      }
-      .sobre-pack {
-        width: 230px;
-      }
-      .tabs-estado {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .tab-estado {
-        flex: 1;
-        text-align: center;
-        padding: 6px 4px;
-        font-size: 0.72rem;
-      }
+      .carta-sobre-flip { width: 138px; }
+      .walkout-carta-frame { width: 195px; }
+      .sobre-pack { width: 230px; }
+      .puesto-once { width: 82px; }
+      .linea-campo { gap: 8px; }
+      .tabs-estado { width: 100%; justify-content: space-between; }
+      .tab-estado { flex: 1; text-align: center; padding: 6px 4px; font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -1715,6 +1427,7 @@
 
   <div id="flash-apertura" class="flash-apertura"></div>
 
+  <!-- BARRA SUPERIOR -->
   <header class="top-bar">
     <div class="brand">
       <h1>⚽ Álbum Coleccionable</h1>
@@ -1727,22 +1440,44 @@
         <span>💰</span>
         <span id="marcador-monedas">500</span>
       </div>
-      <button id="btn-sobre-gratis-top" class="btn-sobre-gratis">🎁 Sobre Gratis</button>
-      <button id="btn-abrir-intercambio" class="btn-intercambio">🔁 Intercambio (0)</button>
-      <button id="btn-abrir-tienda" class="btn-tienda">🛒 Tienda</button>
       <button id="btn-demo-reiniciar" class="btn-peligro" title="Reiniciar partida">🗑️</button>
     </div>
   </header>
 
-  <main class="contenedor">
-    <nav class="nav-vistas" aria-label="Vistas principales">
-      <button id="tab-vista-album" class="btn-vista activa">📖 Álbum</button>
-      <button id="tab-vista-progreso" class="btn-vista">📊 Progreso por Equipos y Colecciones</button>
-    </nav>
+  <!-- MENÚ PRINCIPAL -->
+  <nav class="menu-principal" aria-label="Menú principal">
+    <button class="menu-item activa" data-seccion="album">
+      <span>📖</span>
+      <span>Álbum</span>
+    </button>
+    <button class="menu-item" data-seccion="sobres">
+      <span>📦</span>
+      <span>Sobres</span>
+      <span id="pill-menu-sobres" class="menu-pill-alerta">GRATIS</span>
+    </button>
+    <button class="menu-item" data-seccion="objetivos">
+      <span>🎯</span>
+      <span>Objetivos</span>
+      <span id="pill-menu-objetivos" class="menu-pill-alerta oro" style="display:none;">0</span>
+    </button>
+    <button class="menu-item" data-seccion="intercambio">
+      <span>🔁</span>
+      <span>Intercambio</span>
+      <span id="pill-menu-repetidas" class="menu-pill-alerta morado">0</span>
+    </button>
+    <button class="menu-item" data-seccion="mi-once">
+      <span>⚽</span>
+      <span>Mi Once</span>
+    </button>
+  </nav>
 
-    <!-- VISTA 1: ÁLBUM -->
-    <div id="vista-album-contenedor">
-      <section class="barra-filtros" aria-label="Filtros del álbum">
+  <main class="contenedor">
+
+    <!-- =====================================
+         SECCIÓN 1: ÁLBUM
+         ===================================== -->
+    <section id="seccion-album" class="seccion-panel activa">
+      <div class="barra-filtros" aria-label="Filtros del álbum">
         <div class="filtros-fila-superior">
           <div class="buscador-wrapper">
             <span class="buscador-icono">🔍</span>
@@ -1781,22 +1516,30 @@
           <span id="texto-resultados-filtro">Cargando cartas...</span>
           <button id="btn-reset-filtros" class="btn-reset-filtros" style="display: none;">Limpiar filtros</button>
         </div>
-      </section>
+      </div>
 
       <div id="grid-album" class="grid-album"></div>
-    </div>
+    </section>
 
-    <!-- VISTA 2: PROGRESO POR EQUIPOS Y COLECCIONES -->
-    <div id="vista-progreso-contenedor" style="display: none;"></div>
-  </main>
+    <!-- =====================================
+         SECCIÓN 2: SOBRES (TIENDA)
+         ===================================== -->
+    <section id="seccion-sobres" class="seccion-panel">
+      <div class="sobres-header-banner">
+        <div>
+          <h2 style="font-size: 1.7rem; font-weight: 900;">📦 TIENDA DE SOBRES</h2>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 2px;">Nunca salen dos jugadores repetidos dentro del mismo sobre. Todas las cartas Base tienen un <strong>1% de variante ✨ Holográfica</strong>.</p>
+        </div>
 
-  <!-- MODAL TIENDA DE SOBRES -->
-  <div id="tienda-modal" class="modal oculto">
-    <div class="modal-fondo" id="cerrar-tienda-fondo"></div>
-    <div class="caja-modal-amplia">
-      <div class="modal-header-std">
-        <h2>🛒 Tienda de Sobres</h2>
-        <button id="btn-cerrar-tienda" class="btn-cerrar">✕</button>
+        <div class="pity-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:#facc15; margin-bottom:6px;">
+            <span>⭐ Especial garantizada (Pity)</span>
+            <span id="texto-pity">0 / 10 sobres</span>
+          </div>
+          <div class="barra-track" style="height:8px;">
+            <div id="barra-pity-fill" class="barra-fill" style="width:0%; background: linear-gradient(90deg, #f59e0b, #facc15);"></div>
+          </div>
+        </div>
       </div>
 
       <div class="sobres-grid">
@@ -1804,83 +1547,128 @@
           <div>
             <div class="sobre-icono">🎁</div>
             <h3 class="sobre-titulo" style="color:#34d399;">Sobre Gratis</h3>
-            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>82% Base · 14% Rara · 4% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-top:4px;"><strong>3 cartas distintas</strong> · Recarga cada 4 horas</p>
+            <div class="sobre-probs-tabla">
+              <div class="prob-fila"><span>Carta Base</span><strong>82%</strong></div>
+              <div class="prob-fila"><span>Carta Rara</span><strong style="color:#38bdf8;">14%</strong></div>
+              <div class="prob-fila"><span>Carta Especial</span><strong style="color:#facc15;">4%</strong></div>
+              <div class="prob-fila"><span>Variante ✨ Holo (en Base)</span><strong style="color:#f472b6;">1%</strong></div>
+            </div>
           </div>
-          <button id="btn-comprar-gratis" class="btn-sobre-gratis">Reclamar Gratis</button>
+          <button id="btn-comprar-gratis" class="btn-sobre-gratis" style="padding:11px;">🎁 Reclamar Gratis</button>
         </div>
 
         <div class="sobre-card">
           <div>
             <div class="sobre-icono">📦</div>
             <h3 class="sobre-titulo">Sobre Básico</h3>
-            <p class="sobre-desc">Contiene <strong>3 cartas</strong> distintas.<br>85% Base · 12% Rara · 3% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-top:4px;"><strong>3 cartas distintas</strong> · Ideal para completar equipos</p>
+            <div class="sobre-probs-tabla">
+              <div class="prob-fila"><span>Carta Base</span><strong>85%</strong></div>
+              <div class="prob-fila"><span>Carta Rara</span><strong style="color:#38bdf8;">12%</strong></div>
+              <div class="prob-fila"><span>Carta Especial</span><strong style="color:#facc15;">3%</strong></div>
+              <div class="prob-fila"><span>Variante ✨ Holo (en Base)</span><strong style="color:#f472b6;">1%</strong></div>
+            </div>
           </div>
-          <button id="btn-comprar-basico" class="btn-secundario">Comprar por 100 💰</button>
+          <button id="btn-comprar-basico" class="btn-secundario" style="padding:11px;">Comprar por 100 💰</button>
         </div>
 
         <div class="sobre-card sobre-oro">
           <div>
             <div class="sobre-icono">✨</div>
             <h3 class="sobre-titulo" style="color:#facc15;">Sobre Oro</h3>
-            <p class="sobre-desc">Contiene <strong>5 cartas</strong> distintas.<br>60% Base · 28% Rara · 12% Especial.<br><em>1% variante ✨ Holo en cartas Base.</em></p>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-top:4px;"><strong>5 cartas distintas</strong> · Alta probabilidad de Especial</p>
+            <div class="sobre-probs-tabla">
+              <div class="prob-fila"><span>Carta Base</span><strong>60%</strong></div>
+              <div class="prob-fila"><span>Carta Rara</span><strong style="color:#38bdf8;">28%</strong></div>
+              <div class="prob-fila"><span>Carta Especial</span><strong style="color:#facc15;">12%</strong></div>
+              <div class="prob-fila"><span>Variante ✨ Holo (en Base)</span><strong style="color:#f472b6;">1%</strong></div>
+            </div>
           </div>
-          <button id="btn-comprar-oro" class="btn-tienda">Comprar por 250 💰</button>
+          <button id="btn-comprar-oro" class="btn-tienda" style="padding:11px;">Comprar por 250 💰</button>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- MODAL CENTRO DE INTERCAMBIO (TRADE-UP) -->
-  <div id="intercambio-modal" class="modal oculto">
-    <div class="modal-fondo" id="cerrar-intercambio-fondo"></div>
+    <!-- =====================================
+         SECCIÓN 3: OBJETIVOS (MISIONES + HITOS)
+         ===================================== -->
+    <section id="seccion-objetivos" class="seccion-panel"></section>
+
+    <!-- =====================================
+         SECCIÓN 4: INTERCAMBIO
+         ===================================== -->
+    <section id="seccion-intercambio" class="seccion-panel">
+      <div class="intercambio-panel">
+        <div style="margin-bottom: 16px;">
+          <h2 style="font-size: 1.7rem; font-weight: 900;">🔁 BANCO DE REPETIDAS E INTERCAMBIO</h2>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 2px;">Canjea tus cartas repetidas por cartas nuevas garantizadas, sobres o monedas.</p>
+        </div>
+
+        <div class="intercambio-status-bar">
+          <div>
+            <span style="font-size: 0.85rem; color: #94a3b8;">Cartas repetidas disponibles:</span>
+            <strong id="total-repetidas-panel" style="color: #a78bfa; font-size: 1.1rem; margin-left: 6px;">0</strong>
+          </div>
+          <span style="font-size: 0.78rem; color: #64748b;">Los canjes consumen primero tus repetidas de menor rareza</span>
+        </div>
+
+        <div class="recetas-grid">
+          <div class="receta-card">
+            <div>
+              <span class="receta-coste-badge">Coste: 3 repetidas</span>
+              <h3 style="font-size: 1.35rem; font-weight: 900;">🆕 Carta Nueva Garantizada</h3>
+              <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Obtén al instante <strong>1 carta que aún no tienes</strong> en tu álbum.</p>
+            </div>
+            <button id="btn-canje-nueva" class="btn-secundario">Canjear (3 rep.)</button>
+          </div>
+
+          <div class="receta-card">
+            <div>
+              <span class="receta-coste-badge">Coste: 5 repetidas</span>
+              <h3 style="font-size: 1.35rem; font-weight: 900; color: #facc15;">✨ Sobre Oro Completo</h3>
+              <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Canjea 5 repetidas para abrir un <strong>Sobre Oro de 5 cartas</strong>.</p>
+            </div>
+            <button id="btn-canje-sobre-oro" class="btn-tienda">Canjear (5 rep.)</button>
+          </div>
+
+          <div class="receta-card elite">
+            <div>
+              <span class="receta-coste-badge">Coste: 8 repetidas</span>
+              <h3 style="font-size: 1.35rem; font-weight: 900; color: #c4b5fd;">⭐ Rara / Especial Nueva</h3>
+              <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Garantiza <strong>1 carta Rara o Especial nueva</strong> que te falte.</p>
+            </div>
+            <button id="btn-canje-elite" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">Canjear (8 rep.)</button>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; color: #cbd5e1;">Tus cartas repetidas actuales</h3>
+        <div id="lista-repetidas-panel" class="lista-repetidas-box"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECCIÓN 5: MI ONCE IDEAL + SINCRONIZAR
+         ===================================== -->
+    <section id="seccion-mi-once" class="seccion-panel"></section>
+
+  </main>
+
+  <!-- MODAL SELECTOR DE JUGADOR PARA MI ONCE -->
+  <div id="selector-once-modal" class="modal oculto">
+    <div class="modal-fondo" id="cerrar-selector-once-fondo"></div>
     <div class="caja-modal-amplia">
       <div class="modal-header-std">
         <div>
-          <h2>🔁 Banco de Repetidas e Intercambio</h2>
-          <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 2px;">Canjea tus cartas repetidas por cartas nuevas garantizadas, sobres o monedas.</p>
+          <h2 id="titulo-selector-once">Elegir jugador</h2>
+          <p style="font-size: 0.8rem; color: #94a3b8;">Solo aparecen los jugadores que ya tienes desbloqueados en tu álbum.</p>
         </div>
-        <button id="btn-cerrar-intercambio" class="btn-cerrar">✕</button>
-      </div>
-
-      <div class="intercambio-status-bar">
-        <div>
-          <span style="font-size: 0.82rem; color: #94a3b8;">Cartas repetidas disponibles:</span>
-          <strong id="total-repetidas-modal" style="color: #a78bfa; font-size: 1.05rem; margin-left: 6px;">0</strong>
-        </div>
-        <span style="font-size: 0.75rem; color: #64748b;">Los canjes usan primero tus repetidas Base</span>
-      </div>
-
-      <div class="recetas-grid">
-        <div class="receta-card">
-          <div>
-            <span class="receta-coste-badge">Coste: 3 repetidas</span>
-            <h3 style="font-size: 1.3rem; font-weight: 900;">🆕 Carta Nueva Garantizada</h3>
-            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Obtén al instante <strong>1 carta que aún no tienes</strong> en tu álbum.</p>
-          </div>
-          <button id="btn-canje-nueva" class="btn-secundario">Canjear (3 rep.)</button>
-        </div>
-
-        <div class="receta-card">
-          <div>
-            <span class="receta-coste-badge">Coste: 5 repetidas</span>
-            <h3 style="font-size: 1.3rem; font-weight: 900; color: #facc15;">✨ Sobre Oro Completo</h3>
-            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Canjea 5 repetidas para abrir un <strong>Sobre Oro de 5 cartas</strong>.</p>
-          </div>
-          <button id="btn-canje-sobre-oro" class="btn-tienda">Canjear (5 rep.)</button>
-        </div>
-
-        <div class="receta-card elite">
-          <div>
-            <span class="receta-coste-badge">Coste: 8 repetidas</span>
-            <h3 style="font-size: 1.3rem; font-weight: 900; color: #c4b5fd;">⭐ Rara / Especial Nueva</h3>
-            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">Garantiza <strong>1 carta Rara o Especial nueva</strong> que te falte.</p>
-          </div>
-          <button id="btn-canje-elite" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">Canjear (8 rep.)</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-quitar-jugador-once" class="btn-peligro" style="display:none;">Quitar puesto</button>
+          <button id="btn-cerrar-selector-once" class="btn-cerrar">✕</button>
         </div>
       </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; color: #cbd5e1;">Tus cartas repetidas actuales</h3>
-      <div id="lista-repetidas-modal" class="lista-repetidas-box"></div>
+      <div id="grid-selector-once" class="grid-selector-once"></div>
     </div>
   </div>
 
@@ -1996,12 +1784,12 @@
 
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
-    const STORAGE_ESTADO_KEY = "album_futbol_estado_v4";
+    const STORAGE_ESTADO_KEY = "album_futbol_estado_v5";
     const COOLDOWN_SOBRE_GRATIS_MS = 4 * 60 * 60 * 1000;
 
-    // Probabilidad de variante holográfica sobre cartas Base (1%)
     const PROBABILIDAD_HOLO_BASE = 0.01;
     const PREMIO_HOLO_REPETIDA = 250;
+    const PITY_LIMITE_ESPECIAL = 10;
 
     const RECOMPENSA_HITO_EQUIPO = 200;
     const RECOMPENSA_HITO_COLECCION = 300;
@@ -2027,15 +1815,42 @@
       }
     };
 
+    const DEFINICION_MISIONES = [
+      { id: "m-sobre-1", titulo: "Primer sobre", desc: "Abre tu primer sobre en la tienda", meta: 1, recompensa: 150, tipo: "sobres" },
+      { id: "m-sobre-5", titulo: "Coleccionista activo", desc: "Abre 5 sobres en total", meta: 5, recompensa: 250, tipo: "sobres" },
+      { id: "m-sobre-15", titulo: "Fiebre de sobres", desc: "Abre 15 sobres en total", meta: 15, recompensa: 500, tipo: "sobres" },
+      { id: "m-cartas-10", titulo: "Primer once", desc: "Reúne 10 cartas distintas en tu álbum", meta: 10, recompensa: 200, tipo: "cartas" },
+      { id: "m-cartas-25", titulo: "Plantilla amplia", desc: "Reúne 25 cartas distintas en tu álbum", meta: 25, recompensa: 400, tipo: "cartas" },
+      { id: "m-rara-3", titulo: "Cazatalentos", desc: "Consigue 3 cartas de rareza Rara", meta: 3, recompensa: 250, tipo: "raras" },
+      { id: "m-esp-1", titulo: "Estrella galáctica", desc: "Consigue tu primera carta Especial", meta: 1, recompensa: 300, tipo: "especiales" },
+      { id: "m-holo-1", titulo: "Destello prismático (1%)", desc: "Consigue 1 variante ✨ Holográfica", meta: 1, recompensa: 500, tipo: "holos" }
+    ];
+
+    const ESQUEMA_ONCE = [
+      { slot: 0, etiqueta: "POR", posPermitida: "POR" },
+      { slot: 1, etiqueta: "DFC", posPermitida: "DEF" },
+      { slot: 2, etiqueta: "DFC", posPermitida: "DEF" },
+      { slot: 3, etiqueta: "DFC", posPermitida: "DEF" },
+      { slot: 4, etiqueta: "DFC", posPermitida: "DEF" },
+      { slot: 5, etiqueta: "MC", posPermitida: "MED" },
+      { slot: 6, etiqueta: "MC", posPermitida: "MED" },
+      { slot: 7, etiqueta: "MC", posPermitida: "MED" },
+      { slot: 8, etiqueta: "DEL", posPermitida: "DEL" },
+      { slot: 9, etiqueta: "DEL", posPermitida: "DEL" },
+      { slot: 10, etiqueta: "DEL", posPermitida: "DEL" }
+    ];
+
     let COLECCION_CARTAS = [];
     let listaCartasFiltradas = [];
     let indiceVisorActual = -1;
-    let vistaActual = "album";
+    let seccionActiva = "album";
+    let slotOnceEditando = null;
     const cacheImagenesPrecargadas = new Set();
 
     function cargarEstadoSeguro() {
       try {
-        const guardado = JSON.parse(localStorage.getItem(STORAGE_ESTADO_KEY));
+        const guardado = JSON.parse(localStorage.getItem(STORAGE_ESTADO_KEY))
+          || JSON.parse(localStorage.getItem("album_futbol_estado_v4"));
         if (guardado && typeof guardado === "object") {
           return {
             monedas: typeof guardado.monedas === "number" ? guardado.monedas : 500,
@@ -2043,7 +1858,13 @@
             holos: Array.isArray(guardado.holos) ? guardado.holos : [],
             repetidas: guardado.repetidas && typeof guardado.repetidas === "object" ? guardado.repetidas : {},
             hitosReclamados: Array.isArray(guardado.hitosReclamados) ? guardado.hitosReclamados : [],
-            ultimoSobreGratis: typeof guardado.ultimoSobreGratis === "number" ? guardado.ultimoSobreGratis : 0
+            misionesReclamadas: Array.isArray(guardado.misionesReclamadas) ? guardado.misionesReclamadas : [],
+            sobresAbiertos: typeof guardado.sobresAbiertos === "number" ? guardado.sobresAbiertos : 0,
+            pityEspecial: typeof guardado.pityEspecial === "number" ? guardado.pityEspecial : 0,
+            ultimoSobreGratis: typeof guardado.ultimoSobreGratis === "number" ? guardado.ultimoSobreGratis : 0,
+            miOnce: Array.isArray(guardado.miOnce) && guardado.miOnce.length === 11
+              ? guardado.miOnce
+              : Array(11).fill(null)
           };
         }
       } catch (e) {
@@ -2055,7 +1876,11 @@
         holos: [],
         repetidas: {},
         hitosReclamados: [],
-        ultimoSobreGratis: 0
+        misionesReclamadas: [],
+        sobresAbiertos: 0,
+        pityEspecial: 0,
+        ultimoSobreGratis: 0,
+        miOnce: Array(11).fill(null)
       };
     }
 
@@ -2115,22 +1940,40 @@
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
+    function obtenerProgresoMision(m) {
+      if (m.tipo === "sobres") return estadoJuego.sobresAbiertos;
+      if (m.tipo === "cartas") return estadoJuego.coleccion.length;
+      if (m.tipo === "holos") return estadoJuego.holos.length;
+      if (m.tipo === "raras") {
+        return COLECCION_CARTAS.filter(c => c.rareza === "Rara" && estadoJuego.coleccion.includes(c.id)).length;
+      }
+      if (m.tipo === "especiales") {
+        return COLECCION_CARTAS.filter(c => c.rareza === "Especial" && estadoJuego.coleccion.includes(c.id)).length;
+      }
+      return 0;
+    }
+
+    function contarMisionesListasParaReclamar() {
+      return DEFINICION_MISIONES.filter(m =>
+        !estadoJuego.misionesReclamadas.includes(m.id) && obtenerProgresoMision(m) >= m.meta
+      ).length;
+    }
+
     function actualizarEstadoSobreGratisUI() {
       const restante = tiempoRestanteSobreGratis();
-      const btnTop = document.getElementById("btn-sobre-gratis-top");
       const btnTienda = document.getElementById("btn-comprar-gratis");
+      const pillSobres = document.getElementById("pill-menu-sobres");
 
       if (restante === 0) {
-        btnTop.textContent = "🎁 Sobre Gratis";
-        btnTop.classList.remove("recargando");
         btnTienda.textContent = "🎁 Reclamar Gratis";
         btnTienda.disabled = COLECCION_CARTAS.length === 0;
+        pillSobres.style.display = "inline-block";
+        pillSobres.textContent = "GRATIS";
       } else {
         const reloj = formatearCuentaAtras(restante);
-        btnTop.textContent = `⏳ ${reloj}`;
-        btnTop.classList.add("recargando");
         btnTienda.textContent = `⏳ Disponible en ${reloj}`;
         btnTienda.disabled = true;
+        pillSobres.style.display = "none";
       }
     }
 
@@ -2140,7 +1983,16 @@
       document.getElementById("btn-comprar-oro").disabled = estadoJuego.monedas < CONFIG_SOBRES.oro.coste;
 
       const totalRep = obtenerTotalRepetidas();
-      document.getElementById("btn-abrir-intercambio").textContent = `🔁 Intercambio (${totalRep})`;
+      document.getElementById("pill-menu-repetidas").textContent = totalRep;
+
+      const misionesListas = contarMisionesListasParaReclamar();
+      const pillObj = document.getElementById("pill-menu-objetivos");
+      pillObj.style.display = misionesListas > 0 ? "inline-block" : "none";
+      pillObj.textContent = misionesListas;
+
+      const pityVal = Math.min(estadoJuego.pityEspecial, PITY_LIMITE_ESPECIAL);
+      document.getElementById("texto-pity").textContent = `${pityVal} / ${PITY_LIMITE_ESPECIAL} sobres`;
+      document.getElementById("barra-pity-fill").style.width = `${(pityVal / PITY_LIMITE_ESPECIAL) * 100}%`;
 
       const tipoSiguiente = ultimoTipoSobre === "gratis" ? "basico" : ultimoTipoSobre;
       const cfgActual = CONFIG_SOBRES[tipoSiguiente];
@@ -2169,6 +2021,30 @@
       if (r === "rara" || r === "epica") return "Rara";
       return "Base";
     }
+
+    /* =========================================
+       NAVEGACIÓN ENTRE LAS 5 SECCIONES DEL MENÚ
+       ========================================= */
+    function cambiarSeccionMenu(nombreSeccion) {
+      seccionActiva = nombreSeccion;
+
+      document.querySelectorAll(".menu-item").forEach(btn => {
+        btn.classList.toggle("activa", btn.dataset.seccion === nombreSeccion);
+      });
+
+      document.querySelectorAll(".seccion-panel").forEach(panel => {
+        panel.classList.toggle("activa", panel.id === `seccion-${nombreSeccion}`);
+      });
+
+      if (nombreSeccion === "objetivos") renderizarObjetivos();
+      if (nombreSeccion === "intercambio") actualizarPanelIntercambio();
+      if (nombreSeccion === "mi-once") renderizarMiOnce();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".menu-item").forEach(btn => {
+      btn.addEventListener("click", () => cambiarSeccionMenu(btn.dataset.seccion));
+    });
 
     /* =========================================
        PRECARGA DE IMÁGENES EN SEGUNDO PLANO
@@ -2321,7 +2197,9 @@
 
     function renderizarTodo() {
       renderizarAlbum();
-      renderizarVistaProgreso();
+      renderizarObjetivos();
+      actualizarPanelIntercambio();
+      renderizarMiOnce();
       actualizarMarcadores();
     }
 
@@ -2374,7 +2252,7 @@
     }
 
     /* =========================================
-       RENDERIZADO DEL ÁLBUM Y FILTROS
+       SECCIÓN 1: RENDERIZADO DEL ÁLBUM Y FILTROS
        ========================================= */
     function obtenerCartasFiltradas() {
       const q = normalizarTexto(filtrosActivos.busqueda);
@@ -2513,21 +2391,12 @@
     }
 
     /* =========================================
-       VISTA DE PROGRESO POR EQUIPOS Y COLECCIONES
+       SECCIÓN 3: OBJETIVOS (MISIONES + HITOS)
        ========================================= */
-    function cambiarVistaPrincipal(vista) {
-      vistaActual = vista;
-      document.getElementById("tab-vista-album").classList.toggle("activa", vista === "album");
-      document.getElementById("tab-vista-progreso").classList.toggle("activa", vista === "progreso");
-      document.getElementById("vista-album-contenedor").style.display = vista === "album" ? "block" : "none";
-      document.getElementById("vista-progreso-contenedor").style.display = vista === "progreso" ? "block" : "none";
-      if (vista === "progreso") renderizarVistaProgreso();
-    }
-
-    function renderizarVistaProgreso() {
-      const contenedor = document.getElementById("vista-progreso-contenedor");
+    function renderizarObjetivos() {
+      const contenedor = document.getElementById("seccion-objetivos");
       if (COLECCION_CARTAS.length === 0) {
-        contenedor.innerHTML = "<p style='color:#94a3b8'>Cargando datos de progreso...</p>";
+        contenedor.innerHTML = "<p style='color:#94a3b8'>Cargando objetivos...</p>";
         return;
       }
 
@@ -2536,6 +2405,36 @@
       const totalBase = COLECCION_CARTAS.filter(c => c.rareza === "Base").length;
       const holosConseguidas = COLECCION_CARTAS.filter(c => c.rareza === "Base" && estadoJuego.holos.includes(c.id)).length;
       const porcGlobal = total > 0 ? Math.round((conseguidas / total) * 100) : 0;
+
+      const htmlMisiones = DEFINICION_MISIONES.map(m => {
+        const actual = Math.min(obtenerProgresoMision(m), m.meta);
+        const porc = Math.round((actual / m.meta) * 100);
+        const reclamada = estadoJuego.misionesReclamadas.includes(m.id);
+        const lista = !reclamada && actual >= m.meta;
+
+        return `
+          <div class="progreso-card ${reclamada ? "completada" : (lista ? "lista-reclamar" : "")}">
+            <div class="progreso-card-top">
+              <div class="progreso-identidad">
+                <span style="font-size:1.3rem;">${reclamada ? "✅" : (lista ? "🎁" : "🎯")}</span>
+                <div class="progreso-card-titulo">${m.titulo}</div>
+              </div>
+              <span class="progreso-recompensa-tag ${reclamada ? "tag-hito-logrado" : "tag-hito-pendiente"}">
+                ${reclamada ? "Cobrado" : `+${m.recompensa} 💰`}
+              </span>
+            </div>
+            <p style="font-size:0.78rem; color:#94a3b8;">${m.desc}</p>
+            <div class="barra-track"><div class="barra-fill" style="width:${porc}%"></div></div>
+            <div class="progreso-card-pie">
+              <span><strong>${actual} / ${m.meta}</strong> (${porc}%)</span>
+              ${lista
+                ? `<button class="btn-tienda" data-reclamar-mision="${m.id}" style="padding:5px 12px; font-size:0.78rem;">Reclamar +${m.recompensa} 💰</button>`
+                : `<span>${reclamada ? "Completada" : "En curso"}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
 
       const mapColecciones = {};
       COLECCION_CARTAS.forEach(c => {
@@ -2567,7 +2466,7 @@
           <div class="progreso-card ${completa ? "completada" : ""}">
             <div class="progreso-card-top">
               <div class="progreso-identidad">
-                <span style="font-size:1.4rem;">🗂️</span>
+                <span style="font-size:1.3rem;">🗂️</span>
                 <div class="progreso-card-titulo">Colección ${col.nombre}</div>
               </div>
               <span class="progreso-recompensa-tag ${completa ? "tag-hito-logrado" : "tag-hito-pendiente"}">
@@ -2609,7 +2508,7 @@
       contenedor.innerHTML = `
         <div class="progreso-resumen-global">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-            <h2 style="font-size:1.6rem; font-weight:900;">PROGRESO GLOBAL DEL ÁLBUM</h2>
+            <h2 style="font-size:1.65rem; font-weight:900;">🎯 OBJETIVOS Y PROGRESO GLOBAL</h2>
             <div style="display:flex; gap:14px; align-items:center;">
               <span style="font-size:0.95rem; font-weight:800; color:#f472b6;">✨ Holos Base: ${holosConseguidas} / ${totalBase}</span>
               <span style="font-size:1.1rem; font-weight:800; color:#38bdf8;">${conseguidas} / ${total} (${porcGlobal}%)</span>
@@ -2618,17 +2517,31 @@
           <div class="barra-track" style="height:14px;">
             <div class="barra-fill" style="width:${porcGlobal}%"></div>
           </div>
-          <p style="font-size:0.82rem; color:#94a3b8; margin-top:10px;">
-            Completa equipos enteros (+${RECOMPENSA_HITO_EQUIPO} 💰) o colecciones completas (+${RECOMPENSA_HITO_COLECCION} 💰) para ganar monedas extra automáticamente.
-          </p>
         </div>
 
-        <h3 class="progreso-seccion-titulo"><span>🗂️ Colecciones</span></h3>
+        <h3 class="progreso-seccion-titulo"><span>🏅 Misiones de Coleccionista</span></h3>
+        <div class="progreso-grid">${htmlMisiones}</div>
+
+        <h3 class="progreso-seccion-titulo"><span>🗂️ Hitos por Colección</span></h3>
         <div class="progreso-grid">${htmlColecciones}</div>
 
-        <h3 class="progreso-seccion-titulo"><span>🛡️ Equipos (${listaEquipos.length})</span></h3>
+        <h3 class="progreso-seccion-titulo"><span>🛡️ Hitos por Equipo (${listaEquipos.length})</span></h3>
         <div class="progreso-grid">${htmlEquipos}</div>
       `;
+
+      contenedor.querySelectorAll("[data-reclamar-mision]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mId = btn.dataset.reclamarMision;
+          const mision = DEFINICION_MISIONES.find(x => x.id === mId);
+          if (!mision || estadoJuego.misionesReclamadas.includes(mId)) return;
+          if (obtenerProgresoMision(mision) >= mision.meta) {
+            estadoJuego.misionesReclamadas.push(mId);
+            estadoJuego.monedas += mision.recompensa;
+            guardarEstado();
+            renderizarObjetivos();
+          }
+        });
+      });
 
       contenedor.querySelectorAll(".btn-ver-grupo").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2640,14 +2553,14 @@
             filtrosActivos.equipo = btn.dataset.valor;
             document.getElementById("filtro-equipo").value = btn.dataset.valor;
           }
-          cambiarVistaPrincipal("album");
+          cambiarSeccionMenu("album");
           renderizarAlbum();
         });
       });
     }
 
     /* =========================================
-       BANCO DE REPETIDAS E INTERCAMBIO (TRADE-UP)
+       SECCIÓN 4: BANCO DE REPETIDAS E INTERCAMBIO
        ========================================= */
     function consumirRepetidas(cantidadNecesaria) {
       const ordenRareza = { Base: 1, Rara: 2, Especial: 3 };
@@ -2674,14 +2587,9 @@
       }
     }
 
-    function abrirModalIntercambio() {
-      actualizarModalIntercambio();
-      document.getElementById("intercambio-modal").classList.remove("oculto");
-    }
-
-    function actualizarModalIntercambio() {
+    function actualizarPanelIntercambio() {
       const totalRep = obtenerTotalRepetidas();
-      document.getElementById("total-repetidas-modal").textContent = `${totalRep} carta(s)`;
+      document.getElementById("total-repetidas-panel").textContent = `${totalRep} carta(s)`;
 
       const faltantes = COLECCION_CARTAS.filter(c => !estadoJuego.coleccion.includes(c.id));
       const faltantesElite = faltantes.filter(c => c.rareza === "Rara" || c.rareza === "Especial");
@@ -2709,7 +2617,7 @@
         btnElite.disabled = totalRep < 8;
       }
 
-      const listaEl = document.getElementById("lista-repetidas-modal");
+      const listaEl = document.getElementById("lista-repetidas-panel");
       const entradas = Object.entries(estadoJuego.repetidas).filter(([, cant]) => cant > 0);
 
       if (entradas.length === 0) {
@@ -2727,7 +2635,7 @@
               <div style="font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 <span style="color:#a78bfa;">x${cant}</span> ${carta.nombre}
               </div>
-              <div style="font-size:0.7rem; color:#64748b;">${carta.codigo} · ${carta.rareza}</div>
+              <div style="font-size:0.72rem; color:#64748b;">${carta.codigo} · ${carta.rareza}</div>
             </div>
             <button class="btn-vender-rep" data-vender-id="${carta.id}" data-valor="${valorVenta}" title="Vender 1 copia repetida">
               Vender +${valorVenta} 💰
@@ -2746,7 +2654,7 @@
             estadoJuego.monedas += valor;
             guardarEstado();
             renderizarAlbum();
-            actualizarModalIntercambio();
+            actualizarPanelIntercambio();
           }
         });
       });
@@ -2766,10 +2674,217 @@
       const esHolo = cartaGanada.rareza === "Base" && Math.random() < PROBABILIDAD_HOLO_BASE;
 
       consumirRepetidas(costeRepetidas);
-
-      document.getElementById("intercambio-modal").classList.add("oculto");
       lanzarAperturaDirecta([{ carta: cartaGanada, esHolo }], soloElite ? "oro" : "basico", "¡Canje completado!");
     }
+
+    /* =========================================
+       SECCIÓN 5: MI ONCE IDEAL (4-3-3) + SYNC
+       ========================================= */
+    function calcularEstadisticasOnce() {
+      let valor = 0;
+      let jugadoresColocados = 0;
+      const conteoEquipos = {};
+
+      estadoJuego.miOnce.forEach(id => {
+        if (!id || !estadoJuego.coleccion.includes(id)) return;
+        const carta = COLECCION_CARTAS.find(c => c.id === id);
+        if (!carta) return;
+
+        jugadoresColocados++;
+        const esHolo = estadoJuego.holos.includes(carta.id);
+        const basePuntos = carta.rareza === "Especial" ? 92 : (carta.rareza === "Rara" ? 86 : 80);
+        valor += basePuntos + (esHolo ? 5 : 0);
+
+        if (carta.equipo) {
+          conteoEquipos[carta.equipo] = (conteoEquipos[carta.equipo] || 0) + 1;
+        }
+      });
+
+      const media = jugadoresColocados > 0 ? Math.round(valor / jugadoresColocados) : 0;
+      let quimica = jugadoresColocados * 5;
+      Object.values(conteoEquipos).forEach(cant => {
+        if (cant >= 2) quimica += (cant - 1) * 6;
+      });
+      quimica = Math.min(100, quimica);
+
+      return { jugadoresColocados, media, quimica };
+    }
+
+    function renderizarMiOnce() {
+      const contenedor = document.getElementById("seccion-mi-once");
+      const stats = calcularEstadisticasOnce();
+
+      const crearPuestoHTML = (slotIdx) => {
+        const esquema = ESQUEMA_ONCE[slotIdx];
+        const cartaId = estadoJuego.miOnce[slotIdx];
+        const carta = cartaId && estadoJuego.coleccion.includes(cartaId)
+          ? COLECCION_CARTAS.find(c => c.id === cartaId)
+          : null;
+
+        if (carta) {
+          const esHolo = estadoJuego.holos.includes(carta.id);
+          const placeholder = `https://placehold.co/630x880/1e293b/38bdf8?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
+          return `
+            <div class="puesto-once ocupado ${esHolo ? "es-holo" : ""}" data-slot-once="${slotIdx}" title="${carta.nombre} (Pulsa para cambiar)">
+              <img src="${carta.imagen}" alt="${carta.nombre}" draggable="false" onerror="this.onerror=null; this.src='${placeholder}'">
+              <span class="puesto-tag-pos">${esHolo ? "✨ " : ""}${esquema.etiqueta}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="puesto-once" data-slot-once="${slotIdx}" title="Elegir ${esquema.posPermitida}">
+            <span style="font-size:1.3rem; color:#64748b; margin-bottom:4px;">+</span>
+            <span class="puesto-tag-pos">${esquema.etiqueta}</span>
+          </div>
+        `;
+      };
+
+      contenedor.innerHTML = `
+        <div class="once-header-card">
+          <div>
+            <h2 style="font-size:1.7rem; font-weight:900;">⚽ MI ONCE TITULAR (4-3-3)</h2>
+            <p style="font-size:0.84rem; color:#94a3b8; margin-top:2px;">Pulsa en cualquier posición del campo para alinear a tus cartas desbloqueadas. Las cartas <strong>✨ Holo</strong> y jugadores del mismo club suben tu valoración.</p>
+          </div>
+
+          <div class="once-stats-grupo">
+            <div class="once-stat-box">
+              <div class="once-stat-valor">${stats.jugadoresColocados}/11</div>
+              <div class="once-stat-label">Titulares</div>
+            </div>
+            <div class="once-stat-box">
+              <div class="once-stat-valor" style="color:#facc15;">${stats.media}</div>
+              <div class="once-stat-label">Media</div>
+            </div>
+            <div class="once-stat-box">
+              <div class="once-stat-valor" style="color:#34d399;">${stats.quimica}%</div>
+              <div class="once-stat-label">Química</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo-futbol">
+          <div class="linea-campo">
+            ${[8, 9, 10].map(crearPuestoHTML).join("")}
+          </div>
+          <div class="linea-campo">
+            ${[5, 6, 7].map(crearPuestoHTML).join("")}
+          </div>
+          <div class="linea-campo">
+            ${[1, 2, 3, 4].map(crearPuestoHTML).join("")}
+          </div>
+          <div class="linea-campo">
+            ${crearPuestoHTML(0)}
+          </div>
+        </div>
+
+        <div class="sync-box-card">
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:900;">💾 Copia de Seguridad (PC ↔ Móvil)</h3>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">Exporta tu álbum para pasarlo a otro dispositivo o restaurarlo cuando quieras.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-exportar-save" class="btn-neutro">📤 Exportar código</button>
+            <button id="btn-importar-save" class="btn-secundario">📥 Importar código</button>
+          </div>
+        </div>
+      `;
+
+      contenedor.querySelectorAll("[data-slot-once]").forEach(el => {
+        el.addEventListener("click", () => abrirSelectorOnce(Number(el.dataset.slotOnce)));
+      });
+
+      document.getElementById("btn-exportar-save").addEventListener("click", () => {
+        const codigo = btoa(unescape(encodeURIComponent(JSON.stringify(estadoJuego))));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codigo).then(() => {
+            alert("✅ Código de partida copiado al portapapeles. Pégalo en tu otro dispositivo usando 'Importar código'.");
+          }).catch(() => prompt("Copia este código de guardado:", codigo));
+        } else {
+          prompt("Copia este código de guardado:", codigo);
+        }
+      });
+
+      document.getElementById("btn-importar-save").addEventListener("click", () => {
+        const pegado = prompt("Pega aquí tu código de guardado:");
+        if (!pegado) return;
+        try {
+          const decodificado = JSON.parse(decodeURIComponent(escape(atob(pegado.trim()))));
+          if (decodificado && Array.isArray(decodificado.coleccion)) {
+            estadoJuego = { ...cargarEstadoSeguro(), ...decodificado };
+            guardarEstado();
+            renderizarTodo();
+            alert("✅ ¡Partida restaurada correctamente!");
+          } else {
+            alert("❌ El código introducido no es válido.");
+          }
+        } catch (err) {
+          alert("❌ No se pudo leer el código. Asegúrate de copiarlo completo.");
+        }
+      });
+    }
+
+    function abrirSelectorOnce(slotIdx) {
+      slotOnceEditando = slotIdx;
+      const esquema = ESQUEMA_ONCE[slotIdx];
+      document.getElementById("titulo-selector-once").textContent = `Elegir ${esquema.etiqueta} (${esquema.posPermitida})`;
+
+      const btnQuitar = document.getElementById("btn-quitar-jugador-once");
+      btnQuitar.style.display = estadoJuego.miOnce[slotIdx] ? "inline-block" : "none";
+
+      const usadosEnOtrosSlots = new Set(
+        estadoJuego.miOnce.filter((id, idx) => id && idx !== slotIdx)
+      );
+
+      const disponibles = COLECCION_CARTAS.filter(c =>
+        estadoJuego.coleccion.includes(c.id) &&
+        c.posicion === esquema.posPermitida &&
+        !usadosEnOtrosSlots.has(c.id)
+      );
+
+      const gridEl = document.getElementById("grid-selector-once");
+      if (disponibles.length === 0) {
+        gridEl.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1; padding:20px 0;">No tienes más jugadores libres en la posición <strong>${esquema.posPermitida}</strong>. ¡Abre sobres para fichar más!</p>`;
+      } else {
+        gridEl.innerHTML = disponibles.map(carta => {
+          const esHolo = estadoJuego.holos.includes(carta.id);
+          const placeholder = `https://placehold.co/630x880/1e293b/38bdf8?text=${encodeURIComponent(carta.codigo)}%0A${encodeURIComponent(carta.nombre)}`;
+          return `
+            <div class="slot-carta conseguida ${esHolo ? "es-holo" : ""}" data-elegir-carta="${carta.id}">
+              ${esHolo ? `<span class="badge-holo-slot">✨ HOLO</span>` : ""}
+              <img src="${carta.imagen}" alt="${carta.nombre}" draggable="false" onerror="this.onerror=null; this.src='${placeholder}'">
+            </div>
+          `;
+        }).join("");
+
+        gridEl.querySelectorAll("[data-elegir-carta]").forEach(card => {
+          card.addEventListener("click", () => {
+            estadoJuego.miOnce[slotOnceEditando] = card.dataset.elegirCarta;
+            guardarEstado();
+            document.getElementById("selector-once-modal").classList.add("oculto");
+            renderizarMiOnce();
+          });
+        });
+      }
+
+      document.getElementById("selector-once-modal").classList.remove("oculto");
+    }
+
+    document.getElementById("btn-quitar-jugador-once").addEventListener("click", () => {
+      if (slotOnceEditando !== null) {
+        estadoJuego.miOnce[slotOnceEditando] = null;
+        guardarEstado();
+        document.getElementById("selector-once-modal").classList.add("oculto");
+        renderizarMiOnce();
+      }
+    });
+
+    document.getElementById("btn-cerrar-selector-once").addEventListener("click", () => {
+      document.getElementById("selector-once-modal").classList.add("oculto");
+    });
+    document.getElementById("cerrar-selector-once-fondo").addEventListener("click", () => {
+      document.getElementById("selector-once-modal").classList.add("oculto");
+    });
 
     /* =========================================
        MOTOR DE PROBABILIDADES EXACTAS + 1% HOLO
@@ -2806,12 +2921,24 @@
 
       let candidatasDisponibles = [...COLECCION_CARTAS];
       const elegidas = [];
+      let salioEspecial = false;
+
+      // Garantía Pity si lleva 9 sobres previos sin Especial
+      const forzarEspecialPity = (estadoJuego.pityEspecial + 1) >= PITY_LIMITE_ESPECIAL &&
+        candidatasDisponibles.some(c => c.rareza === "Especial");
 
       for (let i = 0; i < cantidad; i++) {
         if (candidatasDisponibles.length === 0) break;
 
-        const seleccionada = seleccionarCartaPorRarezaExacta(candidatasDisponibles, cfg.probabilidades);
-        // 1% de probabilidad de variante holográfica en cartas Base
+        let seleccionada;
+        if (i === 0 && forzarEspecialPity) {
+          const poolEsp = candidatasDisponibles.filter(c => c.rareza === "Especial");
+          seleccionada = poolEsp[Math.floor(Math.random() * poolEsp.length)];
+        } else {
+          seleccionada = seleccionarCartaPorRarezaExacta(candidatasDisponibles, cfg.probabilidades);
+        }
+
+        if (seleccionada.rareza === "Especial") salioEspecial = true;
         const esHolo = seleccionada.rareza === "Base" && Math.random() < PROBABILIDAD_HOLO_BASE;
 
         elegidas.push({ carta: seleccionada, esHolo });
@@ -2821,11 +2948,14 @@
         );
       }
 
+      estadoJuego.sobresAbiertos++;
+      estadoJuego.pityEspecial = salioEspecial ? 0 : (estadoJuego.pityEspecial + 1);
+
       return elegidas;
     }
 
     /* =========================================
-       LÓGICA DE TIENDA, WALKOUT Y SOBRES
+       LÓGICA DE WALKOUT Y APERTURA DE SOBRES
        ========================================= */
     function limpiarTemporizadoresRevelado() {
       temporizadoresRevelado.forEach(id => clearTimeout(id));
@@ -2884,10 +3014,9 @@
       limpiarTemporizadoresRevelado();
       abriendoSobreEnCurso = false;
       ultimoTipoSobre = tipoSobre;
-      guardarEstado();
 
       const tiradas = generarTiradasSinRepetidas(tipoSobre);
-      document.getElementById("tienda-modal").classList.add("oculto");
+      guardarEstado();
       prepararModalSobreCerrado(tipoSobre, tiradas, "¡Cartas obtenidas!");
     }
 
@@ -3352,10 +3481,7 @@
       capaHoloVisor.style.backgroundPosition = "50% 50%";
     });
 
-    /* EVENTOS DE NAVEGACIÓN, FILTROS Y BUSCADOR */
-    document.getElementById("tab-vista-album").addEventListener("click", () => cambiarVistaPrincipal("album"));
-    document.getElementById("tab-vista-progreso").addEventListener("click", () => cambiarVistaPrincipal("progreso"));
-
+    /* EVENTOS DE FILTROS Y BUSCADOR */
     const inputBuscador = document.getElementById("buscador-album");
     const btnLimpiarBusqueda = document.getElementById("btn-limpiar-busqueda");
 
@@ -3404,51 +3530,21 @@
 
     document.getElementById("btn-reset-filtros").addEventListener("click", resetearFiltros);
 
-    /* EVENTOS DE TIENDA, INTERCAMBIO Y CONTROLES */
-    document.getElementById("btn-sobre-gratis-top").addEventListener("click", () => {
-      if (tiempoRestanteSobreGratis() === 0 && COLECCION_CARTAS.length > 0) {
-        iniciarCompraSobre("gratis");
-      } else {
-        actualizarMarcadores();
-        document.getElementById("tienda-modal").classList.remove("oculto");
-      }
-    });
-
-    document.getElementById("btn-abrir-tienda").addEventListener("click", () => {
-      actualizarMarcadores();
-      document.getElementById("tienda-modal").classList.remove("oculto");
-    });
-    document.getElementById("btn-cerrar-tienda").addEventListener("click", () => {
-      document.getElementById("tienda-modal").classList.add("oculto");
-    });
-    document.getElementById("cerrar-tienda-fondo").addEventListener("click", () => {
-      document.getElementById("tienda-modal").classList.add("oculto");
-    });
-
+    /* EVENTOS DE SOBRES, INTERCAMBIO Y CONTROLES */
     document.getElementById("btn-comprar-gratis").addEventListener("click", () => iniciarCompraSobre("gratis"));
     document.getElementById("btn-comprar-basico").addEventListener("click", () => iniciarCompraSobre("basico"));
     document.getElementById("btn-comprar-oro").addEventListener("click", () => iniciarCompraSobre("oro"));
-
-    document.getElementById("btn-abrir-intercambio").addEventListener("click", abrirModalIntercambio);
-    document.getElementById("btn-cerrar-intercambio").addEventListener("click", () => {
-      document.getElementById("intercambio-modal").classList.add("oculto");
-    });
-    document.getElementById("cerrar-intercambio-fondo").addEventListener("click", () => {
-      document.getElementById("intercambio-modal").classList.add("oculto");
-    });
 
     document.getElementById("btn-canje-nueva").addEventListener("click", () => ejecutarCanjeCartaNueva(3, false));
     document.getElementById("btn-canje-elite").addEventListener("click", () => ejecutarCanjeCartaNueva(8, true));
     document.getElementById("btn-canje-sobre-oro").addEventListener("click", () => {
       if (obtenerTotalRepetidas() < 5 || COLECCION_CARTAS.length === 0) return;
       consumirRepetidas(5);
-      guardarEstado();
-      document.getElementById("intercambio-modal").classList.add("oculto");
-
       limpiarTemporizadoresRevelado();
       abriendoSobreEnCurso = false;
       ultimoTipoSobre = "oro";
       const tiradas = generarTiradasSinRepetidas("oro");
+      guardarEstado();
       prepararModalSobreCerrado("oro", tiradas, "¡Sobre Oro de Intercambio!");
     });
 
@@ -3460,7 +3556,11 @@
           holos: [],
           repetidas: {},
           hitosReclamados: [],
-          ultimoSobreGratis: 0
+          misionesReclamadas: [],
+          sobresAbiertos: 0,
+          pityEspecial: 0,
+          ultimoSobreGratis: 0,
+          miOnce: Array(11).fill(null)
         };
         guardarEstado();
         renderizarTodo();
@@ -3480,8 +3580,7 @@
       }
 
       if (e.key === "Escape") {
-        document.getElementById("tienda-modal").classList.add("oculto");
-        document.getElementById("intercambio-modal").classList.add("oculto");
+        document.getElementById("selector-once-modal").classList.add("oculto");
       }
     });
 

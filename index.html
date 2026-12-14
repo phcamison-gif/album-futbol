@@ -151,18 +151,34 @@
       background: #1e293b;
     }
 
-    /* Estilo Holográfico en la cuadrícula del álbum */
+    /* EFECTO HOLOGRÁFICO + PURPURINA EN MINIATURAS */
     .slot-carta.es-holo {
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45), 0 0 8px rgba(56, 189, 248, 0.5);
-      outline: 2px solid rgba(244, 114, 182, 0.8);
+      box-shadow: 0 0 22px rgba(244, 114, 182, 0.55), 0 0 10px rgba(56, 189, 248, 0.5);
+      outline: 2px solid #f472b6;
+    }
+
+    .slot-carta.es-holo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.85) 1px, transparent 1.2px),
+        radial-gradient(circle, rgba(255,230,150,0.8) 1px, transparent 1.2px);
+      background-size: 14px 14px, 21px 21px;
+      background-position: 0 0, 7px 9px;
+      mix-blend-mode: overlay;
+      opacity: 0.65;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .slot-carta.es-holo::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255,0,128,0.22) 0%, rgba(0,255,255,0.22) 35%, rgba(255,255,0,0.22) 70%, rgba(128,0,255,0.22) 100%);
+      background: linear-gradient(125deg, rgba(255,0,128,0.25) 0%, rgba(0,255,255,0.25) 35%, rgba(255,230,0,0.25) 70%, rgba(140,0,255,0.25) 100%);
       mix-blend-mode: color-dodge;
+      z-index: 2;
       pointer-events: none;
     }
 
@@ -176,8 +192,8 @@
       font-weight: 900;
       padding: 2px 6px;
       letter-spacing: 0.08em;
-      z-index: 3;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      z-index: 4;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.7);
     }
 
     .slot-carta img {
@@ -370,7 +386,21 @@
 
     .carta-sobre-visual.es-holo {
       outline: 3px solid #f472b6;
-      box-shadow: 0 0 28px rgba(236, 72, 153, 0.75);
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.85);
+    }
+
+    .carta-sobre-visual.es-holo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1.2px),
+        radial-gradient(circle, rgba(255,230,150,0.85) 1px, transparent 1.2px);
+      background-size: 14px 14px, 21px 21px;
+      background-position: 0 0, 7px 9px;
+      mix-blend-mode: overlay;
+      opacity: 0.75;
+      pointer-events: none;
     }
 
     .carta-sobre-visual.es-holo::after {
@@ -412,10 +442,11 @@
     }
 
     .visor-barra-superior {
-      width: 300px;
+      width: 310px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
@@ -423,8 +454,22 @@
       background: #1e293b;
       color: #38bdf8;
       border: 1px solid #334155;
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-holo-test {
+      background: #1e293b;
+      color: #f472b6;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-holo-test.activo {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
+      border-color: transparent;
     }
 
     .btn-cerrar {
@@ -439,7 +484,7 @@
 
     .escena-3d {
       perspective: 1100px;
-      width: 300px;
+      width: 310px;
       aspect-ratio: 63 / 88;
     }
 
@@ -450,7 +495,7 @@
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85);
       cursor: pointer;
     }
 
@@ -472,32 +517,72 @@
       display: block;
     }
 
-    /* Capa Holográfica en el visor 3D */
-    .capa-holo-visor {
+    /* ============================================================
+       SISTEMA HOLOGRÁFICO REALISTA DE 3 CAPAS (ARCOÍRIS + PURPURINA + LUZ)
+       ============================================================ */
+    .foil-arcoiris,
+    .foil-purpurina,
+    .foil-reflejo {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 6px),
-                        linear-gradient(115deg, transparent 15%, rgba(255,0,128,0.4) 30%, rgba(0,255,255,0.4) 50%, rgba(255,255,0,0.4) 70%, transparent 85%);
-      background: linear-gradient(
-        115deg,
-        transparent 15%,
-        rgba(255, 0, 128, 0.25) 30%,
-        rgba(0, 255, 255, 0.25) 50%,
-        rgba(255, 255, 0, 0.25) 70%,
-        transparent 85%
-      );
-      background-size: 200% 200%;
-      mix-blend-mode: overlay;
       display: none;
     }
 
-    .carta-3d.es-holo .capa-holo-visor {
+    .carta-3d.es-holo .foil-arcoiris,
+    .carta-3d.es-holo .foil-purpurina,
+    .carta-3d.es-holo .foil-reflejo {
       display: block;
     }
 
     .carta-3d.es-holo .carta-frente {
       outline: 3px solid #f472b6;
+      box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Capa 1: Espectro prismático suave que se mueve con el ángulo */
+    .foil-arcoiris {
+      background: linear-gradient(
+        115deg,
+        transparent 10%,
+        rgba(255, 0, 128, 0.28) 28%,
+        rgba(0, 230, 255, 0.32) 45%,
+        rgba(255, 220, 0, 0.28) 62%,
+        rgba(140, 0, 255, 0.28) 78%,
+        transparent 92%
+      );
+      background-size: 240% 240%;
+      background-position: 50% 50%;
+      mix-blend-mode: color-dodge;
+      z-index: 2;
+    }
+
+    /* Capa 2: Purpurina fina multifacética (destellos de distintos tamaños) */
+    .foil-purpurina {
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0.9px, transparent 1.3px),
+        radial-gradient(circle, rgba(255, 215, 130, 0.9) 1.1px, transparent 1.5px),
+        radial-gradient(circle, rgba(130, 240, 255, 0.9) 0.8px, transparent 1.2px);
+      background-size: 16px 16px, 23px 23px, 11px 11px;
+      background-position: 0px 0px, 8px 11px, 4px 3px;
+      mix-blend-mode: screen;
+      opacity: 0.55;
+      z-index: 3;
+      /* Máscara radial para que la purpurina brille más donde da la luz */
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 35%, rgba(0,0,0,0.25) 85%);
+      mask-image: radial-gradient(circle at 50% 50%, black 35%, rgba(0,0,0,0.25) 85%);
+    }
+
+    /* Capa 3: Reflejo especular de foco blanco */
+    .foil-reflejo {
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.15) 30%,
+        transparent 65%
+      );
+      mix-blend-mode: overlay;
+      z-index: 4;
     }
 
     /* Vista frontal cuando la carta está bloqueada */
@@ -663,10 +748,11 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(56, 189, 248, 0.15) 35%, transparent 70%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3) 0%, rgba(56, 189, 248, 0.12) 35%, transparent 70%);
       mix-blend-mode: overlay;
       opacity: 0;
       transition: opacity 0.2s;
+      z-index: 5;
     }
 
     .carta-3d:hover .brillo-holo,
@@ -764,7 +850,8 @@
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
     <div class="visor-contenido">
       <div class="visor-barra-superior">
-        <button id="btn-girar-carta" class="btn-girar">🔄 Girar carta</button>
+        <button id="btn-girar-carta" class="btn-girar">🔄 Girar</button>
+        <button id="btn-toggle-holo" class="btn-holo-test">✨ Probar Holo</button>
         <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
       </div>
       
@@ -772,7 +859,11 @@
         <div id="carta-3d" class="carta-3d">
           <div class="carta-cara carta-frente">
             <img id="visor-img" src="" alt="Carta">
-            <div id="capa-holo-visor" class="capa-holo-visor"></div>
+            <!-- Las 3 capas del acabado holográfico realista -->
+            <div id="foil-arcoiris" class="foil-arcoiris"></div>
+            <div id="foil-purpurina" class="foil-purpurina"></div>
+            <div id="foil-reflejo" class="foil-reflejo"></div>
+
             <div id="visor-frente-bloqueada" class="frente-bloqueada" style="display: none;">
               <span class="bloqueada-visor-tag">CARTA NO CONSEGUIDA</span>
               <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
@@ -820,8 +911,6 @@
 
   <script>
     const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
-
-    // Guardamos objeto { "id-carta": { normal: true/false, holo: true/false } } y monedas
     const STORAGE_ESTADO_KEY = "album_futbol_estado_v2";
 
     let COLECCION_CARTAS = [];
@@ -840,7 +929,10 @@
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
     const visorBrillo = document.getElementById("visor-brillo");
-    const capaHoloVisor = document.getElementById("capa-holo-visor");
+    const foilArcoiris = document.getElementById("foil-arcoiris");
+    const foilPurpurina = document.getElementById("foil-purpurina");
+    const foilReflejo = document.getElementById("foil-reflejo");
+    const btnToggleHolo = document.getElementById("btn-toggle-holo");
 
     function guardarEstado() {
       localStorage.setItem(STORAGE_ESTADO_KEY, JSON.stringify(estadoJuego));
@@ -929,7 +1021,6 @@
 
     /* LÓGICA DE TIENDA Y SOBRES */
     function elegirCartaAleatoria(tipoSobre) {
-      // Ponderación por rareza si en el futuro añades cartas Raras/Especiales en Google Sheets
       const pesos = tipoSobre === "oro"
         ? { Base: 60, Rara: 28, Especial: 12 }
         : { Base: 85, Rara: 12, Especial: 3 };
@@ -944,7 +1035,6 @@
       });
 
       const elegida = bolsa[Math.floor(Math.random() * bolsa.length)];
-      // Probabilidad exacta del 1% (0.01) de salir en versión Holográfica
       const salioHolo = Math.random() < 0.01;
 
       return { carta: elegida, esHolo: salioHolo };
@@ -1059,14 +1149,21 @@
       aplicarTransformacion3D(0, 0);
     }
 
-    function abrirVisor3D(carta, laTengo, esHolo) {
-      cartaGirada = false;
-
+    function actualizarEstadoBotonHolo(esHolo) {
       if (esHolo) {
         carta3D.classList.add("es-holo");
+        btnToggleHolo.classList.add("activo");
+        btnToggleHolo.textContent = "✨ Holo: ON";
       } else {
         carta3D.classList.remove("es-holo");
+        btnToggleHolo.classList.remove("activo");
+        btnToggleHolo.textContent = "✨ Probar Holo";
       }
+    }
+
+    function abrirVisor3D(carta, laTengo, esHolo) {
+      cartaGirada = false;
+      actualizarEstadoBotonHolo(esHolo);
 
       const img = document.getElementById("visor-img");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
@@ -1123,6 +1220,11 @@
     document.getElementById("btn-girar-carta").addEventListener("click", alternarGiroCarta);
     carta3D.addEventListener("click", alternarGiroCarta);
 
+    btnToggleHolo.addEventListener("click", () => {
+      const nuevoEstado = !carta3D.classList.contains("es-holo");
+      actualizarEstadoBotonHolo(nuevoEstado);
+    });
+
     function manejarMovimiento3D(clientX, clientY) {
       const rect = carta3D.getBoundingClientRect();
       const x = clientX - rect.left;
@@ -1134,8 +1236,17 @@
 
       const porcX = (x / rect.width) * 100;
       const porcY = (y / rect.height) * 100;
-      visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 35%, transparent 70%)`;
-      capaHoloVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
+
+      // Actualizar reflejo normal
+      visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.4) 0%, rgba(56,189,248,0.15) 35%, transparent 70%)`;
+
+      // Actualizar las 3 capas holográficas realistas con el ángulo de la mano/ratón
+      foilArcoiris.style.backgroundPosition = `${porcX}% ${porcY}%`;
+      foilPurpurina.style.backgroundPosition = `${porcX * 0.4}px ${porcY * 0.4}px, ${8 + porcX * 0.25}px ${11 + porcY * 0.25}px, ${4 - porcX * 0.2}px ${3 - porcY * 0.2}px`;
+      const maskGrad = `radial-gradient(circle at ${porcX}% ${porcY}%, black 25%, rgba(0,0,0,0.3) 80%)`;
+      foilPurpurina.style.webkitMaskImage = maskGrad;
+      foilPurpurina.style.maskImage = maskGrad;
+      foilReflejo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.15) 28%, transparent 62%)`;
     }
 
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));

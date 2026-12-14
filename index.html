@@ -477,16 +477,18 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 6px),
+                        linear-gradient(115deg, transparent 15%, rgba(255,0,128,0.4) 30%, rgba(0,255,255,0.4) 50%, rgba(255,255,0,0.4) 70%, transparent 85%);
       background: linear-gradient(
         115deg,
         transparent 15%,
-        rgba(255, 0, 128, 0.35) 30%,
-        rgba(0, 255, 255, 0.35) 50%,
-        rgba(255, 255, 0, 0.35) 70%,
+        rgba(255, 0, 128, 0.25) 30%,
+        rgba(0, 255, 255, 0.25) 50%,
+        rgba(255, 255, 0, 0.25) 70%,
         transparent 85%
       );
       background-size: 200% 200%;
-      mix-blend-mode: color-dodge;
+      mix-blend-mode: overlay;
       display: none;
     }
 

@@ -4,83 +4,299 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Álbum de Fútbol</title>
-  <link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700&display=swap');
 
-  <header class="top-bar">
-    <div class="brand">
-      <h1>⚽ Álbum Coleccionable</h1>
-      <span id="contador-progreso" class="badge">0 / 0 cartas</span>
-    </div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
 
-    <div class="acciones-demo">
-      <button id="btn-demo-desbloquear" class="btn-secundario">🔓 Desbloquear todas (Demo)</button>
-      <button id="btn-demo-reiniciar" class="btn-peligro">🗑️ Vaciar álbum</button>
-    </div>
-  </header>
+    h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.03em;
+    }
 
-  <main class="contenedor">
-    <div id="grid-album" class="grid-album">
-      <!-- Aquí se generan las cartas automáticamente desde Google Sheets -->
-    </div>
-  </main>
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
 
-  <!-- Visor 3D Interactivo al hacer clic en una carta -->
-  <div id="visor-modal" class="modal oculto">
-    <div class="modal-fondo" id="cerrar-modal-fondo"></div>
-    <div class="visor-contenido">
-      <div class="visor-barra-superior">
-        <button id="btn-girar-carta" class="btn-girar">🔄 Girar carta</button>
-        <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
-      </div>
-      
-      <div class="escena-3d">
-        <div id="carta-3d" class="carta-3d">
-          <!-- Cara Delantera -->
-          <div class="carta-cara carta-frente">
-            <img id="visor-img" src="" alt="Carta">
-            <div id="visor-brillo" class="brillo-holo"></div>
-          </div>
+    .top-bar {
+      background: #111827;
+      border-bottom: 1px solid #1e293b;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-          <!-- Cara Trasera (Oculta detrás hasta girar la carta) -->
-          <div class="carta-cara carta-reverso">
-            <div class="reverso-marco">
-              <div class="reverso-top">
-                <span id="reverso-codigo" class="reverso-codigo">BS-001</span>
-                <span id="reverso-rareza" class="reverso-rareza">BASE</span>
-              </div>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-              <div class="reverso-centro">
-                <div class="reverso-escudo-box" id="reverso-escudo-box">
-                  <img id="reverso-escudo" src="" alt="Escudo">
-                </div>
-                <h3 id="reverso-nombre" class="reverso-nombre">JUGADOR</h3>
-                <p id="reverso-equipo" class="reverso-equipo">Equipo</p>
-              </div>
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
 
-              <div class="reverso-ficha">
-                <div class="ficha-dato">
-                  <span class="ficha-etiqueta">POSICIÓN</span>
-                  <span id="reverso-posicion" class="ficha-valor">DEL</span>
-                </div>
-                <div class="ficha-dato">
-                  <span class="ficha-etiqueta">TEMPORADA</span>
-                  <span class="ficha-valor">2026/27</span>
-                </div>
-              </div>
+    .badge {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid #334155;
+    }
 
-              <div class="reverso-pie">
-                <span id="reverso-id">id-carta</span>
-                <span>COLECCIÓN OFICIAL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    .acciones-demo {
+      display: flex;
+      gap: 8px;
+    }
 
-  <script src="app.js?v=2"></script>
-</body>
-</html>
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    button:hover { opacity: 0.9; }
+    button:active { transform: scale(0.97); }
+
+    .btn-secundario { background: #2563eb; color: white; }
+    .btn-peligro { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+
+    .contenedor {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .grid-album {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    /* Bordes totalmente rectos */
+    .slot-carta {
+      aspect-ratio: 63 / 88;
+      border-radius: 0px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .slot-carta.conseguida {
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      background: #1e293b;
+    }
+
+    .slot-carta.conseguida:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .slot-carta img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0px;
+    }
+
+    .slot-carta.bloqueada {
+      background: #131a2a;
+      border: 2px dashed #28354d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: #475569;
+    }
+
+    .slot-carta.bloqueada .slot-codigo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .slot-carta.bloqueada .slot-nombre {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Modal Visor 3D */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.oculto { display: none; }
+
+    .modal-fondo {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .visor-contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .visor-barra-superior {
+      width: 300px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-girar {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-cerrar {
+      background: #1e293b;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1rem;
+      padding: 0;
+    }
+
+    .escena-3d {
+      perspective: 1100px;
+      width: 300px;
+      aspect-ratio: 63 / 88;
+    }
+
+    .carta-3d {
+      width: 100%;
+      height: 100%;
+      border-radius: 0px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+    }
+
+    .carta-cara {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0px;
+      overflow: hidden;
+    }
+
+    .carta-frente img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Cara trasera oculta detrás hasta girar */
+    .carta-reverso {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
+      border: 8px solid #e2e8f0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reverso-marco {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      height: 100%;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    .reverso-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 8px;
+    }
+
+    .reverso-codigo {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #38bdf8;
+    }
+
+    .reverso-rareza {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .reverso-centro {
+      text-align: center;
+    }
+
+    .reverso-escudo-box {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reverso-escudo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .reverso-nombre {
+      font-size: 1.55rem;
+      font-weight

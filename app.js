@@ -1,4 +1,3 @@
-// 1. PEGA AQUÍ EL ENLACE CSV QUE TE DIO GOOGLE SHEETS
 const URL_GOOGLE_SHEETS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=0&single=true&output=csv";
 
 const STORAGE_KEY = "album_futbol_progreso_v1";
@@ -12,7 +11,6 @@ const visorModal = document.getElementById("visor-modal");
 const carta3D = document.getElementById("carta-3d");
 const visorBrillo = document.getElementById("visor-brillo");
 
-// Leer el CSV de tu Google Sheets
 function parsearCSV(textoCSV) {
   const lineas = textoCSV.trim().split("\n");
   const cabeceras = lineas[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
@@ -37,7 +35,6 @@ function parsearCSV(textoCSV) {
   }).filter(c => c.id !== "" && c.nombre !== "");
 }
 
-// Descargar datos en vivo desde Google Sheets
 async function cargarColeccionDesdeSheets() {
   gridAlbum.innerHTML = "<p style='color:#94a3b8'>Cargando colección desde Google Sheets...</p>";
   try {
@@ -97,14 +94,12 @@ function alternarGiroCarta() {
 function abrirVisor3D(carta) {
   cartaGirada = false;
 
-  // Cara delantera
   const img = document.getElementById("visor-img");
   img.src = carta.imagen;
   img.onerror = () => {
     img.src = `https://placehold.co/630x880/1e293b/38bdf8?text=${carta.codigo}+%0A+${encodeURIComponent(carta.nombre)}`;
   };
 
-  // Cara trasera
   document.getElementById("reverso-codigo").textContent = carta.codigo;
   document.getElementById("reverso-rareza").textContent = carta.rareza;
   document.getElementById("reverso-nombre").textContent = carta.nombre;
@@ -121,11 +116,6 @@ function abrirVisor3D(carta) {
   } else {
     escudoBox.style.display = "none";
   }
-
-  // Info inferior del modal
-  document.getElementById("visor-codigo").textContent = carta.codigo;
-  document.getElementById("visor-nombre").textContent = carta.nombre;
-  document.getElementById("visor-detalles").textContent = `${carta.equipo} • ${carta.posicion} • ${carta.rareza}`;
 
   aplicarTransformacion3D(0, 0);
   visorModal.classList.remove("oculto");
@@ -178,5 +168,4 @@ document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
   renderizarAlbum();
 });
 
-// Arrancar cargando desde Google Sheets
 cargarColeccionDesdeSheets();

@@ -1,8 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700&display=swap');
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, .reverso-nombre, .reverso-codigo, .slot-codigo, .tag-codigo {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
 }
 
 body {
@@ -93,9 +100,10 @@ button:active {
   gap: 20px;
 }
 
+/* Cartas en cuadrícula: bordes totalmente rectos */
 .slot-carta {
   aspect-ratio: 63 / 88;
-  border-radius: 2px;
+  border-radius: 0px;
   position: relative;
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -117,6 +125,7 @@ button:active {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 0px;
 }
 
 .slot-carta.bloqueada {
@@ -175,19 +184,34 @@ button:active {
   width: 100%;
 }
 
+.visor-barra-superior {
+  width: 280px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.btn-girar {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
 .btn-cerrar {
-  align-self: flex-end;
   background: #1e293b;
   color: white;
   width: 36px;
   height: 36px;
   border-radius: 50%;
   font-size: 1rem;
-  margin-bottom: 12px;
+  padding: 0;
 }
 
 .escena-3d {
-  perspective: 1000px;
+  perspective: 1100px;
   width: 280px;
   aspect-ratio: 63 / 88;
 }
@@ -195,19 +219,151 @@ button:active {
 .carta-3d {
   width: 100%;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 0px;
   position: relative;
-  overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.1s ease-out;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
 }
 
-.carta-3d img {
+.carta-cara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0px;
+  overflow: hidden;
+}
+
+.carta-frente img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Diseño de la parte trasera de la carta */
+.carta-reverso {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
+  border: 8px solid #e2e8f0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.reverso-marco {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  height: 100%;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.reverso-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 8px;
+}
+
+.reverso-codigo {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+}
+
+.reverso-rareza {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.reverso-centro {
+  text-align: center;
+  my: auto;
+}
+
+.reverso-escudo-box {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reverso-escudo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.reverso-nombre {
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.reverso-equipo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.reverso-ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px;
+}
+
+.ficha-dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ficha-etiqueta {
+  font-size: 0.62rem;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ficha-valor {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-top: 2px;
+}
+
+.reverso-pie {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: #64748b;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 6px;
+  letter-spacing: 0.05em;
 }
 
 .brillo-holo {

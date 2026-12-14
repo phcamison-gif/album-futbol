@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Álbum de Fútbol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <h1>⚽ Álbum Coleccionable</h1>
+      <span id="contador-progreso" class="badge">0 / 0 cartas</span>
+    </div>
+
+    <div class="acciones-demo">
+      <button id="btn-demo-desbloquear" class="btn-secundario">🔓 Desbloquear todas (Demo)</button>
+      <button id="btn-demo-reiniciar" class="btn-peligro">🗑️ Vaciar álbum</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="grid-album" class="grid-album">
+      <!-- Aquí se generan las cartas automáticamente desde Google Sheets -->
+    </div>
+  </main>
+
+  <!-- Visor 3D Interactivo al hacer clic en una carta -->
+  <div id="visor-modal" class="modal oculto">
+    <div class="modal-fondo" id="cerrar-modal-fondo"></div>
+    <div class="visor-contenido">
+      <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
+      
+      <div class="escena-3d">
+        <div id="carta-3d" class="carta-3d">
+          <img id="visor-img" src="" alt="Carta">
+          <div id="visor-brillo" class="brillo-holo"></div>
+        </div>
+      </div>
+
+      <div class="visor-info">
+        <span id="visor-codigo" class="tag-codigo">BS-001</span>
+        <h2 id="visor-nombre">Jugador</h2>
+        <p id="visor-detalles">Equipo • POS • Rareza</p>
+        <p class="pista-3d">Mueve el ratón o desliza el dedo sobre la carta para ver el efecto 3D</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

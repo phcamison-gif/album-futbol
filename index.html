@@ -548,6 +548,8 @@
 
     .slot-carta.conseguida {
       background: #161920;
+    }
+    .slot-carta.conseguida.rareza-comun {
       box-shadow: 0 4px 10px rgba(17, 19, 24, 0.18);
     }
 
@@ -671,70 +673,161 @@
     }
 
     /* ================= SISTEMA VISUAL DE LAS 6 RAREZAS ================= */
+    /* --sx / --sy: posición (0-100%) del reflejo. En rejilla se animan solos;
+       en el visor 3D siguen al puntero (--mouse-x / --mouse-y). */
+    @property --sx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+    @property --sy { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+    :root {
+      --noise-oro-1: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='3'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.62 9 0 0 0 -6.45'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+      --noise-oro-2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='11'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 0.78 0 0 0 0 0.32 9 0 0 0 -6.45'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+      --noise-holo-1: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -6.45'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+      --noise-holo-2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='9'/><feColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.92 0 0 0 0 1 9 0 0 0 -6.45'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+      --noise-dark-1: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='4'/><feColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.82 0 0 0 0 0.38 9 0 0 0 -6.85'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+      --noise-dark-2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='17'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 0.9 0 0 0 0 0.55 9 0 0 0 -6.95'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    }
+
     .capa-rareza-fx {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 2;
-      transition: background-position 0.12s ease-out;
+      --ring: 3px;
+    }
+    .grid-album.vista-compacta .capa-rareza-fx,
+    .pitch-card-frame .capa-rareza-fx { --ring: 2px; }
+    .carta-3d .capa-rareza-fx { --ring: 4px; }
+
+    @keyframes fxBarrido {
+      0%, 100% { --sx: -15%; --sy: 12%; }
+      50% { --sx: 115%; --sy: 88%; }
     }
 
-    /* 1. COMÚN: Sin brillo especial */
-    .rareza-comun {
-      outline: none;
+    /* Aro metálico compartido (plata, oro, holográfico, galaxy) */
+    .rareza-plata .capa-rareza-fx::after,
+    .rareza-oro .capa-rareza-fx::after,
+    .rareza-holografico .capa-rareza-fx::after,
+    .rareza-galaxy .capa-rareza-fx::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: var(--ring, 3px);
+      pointer-events: none;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+    /* Bisel interior (da relieve al marco) */
+    .rareza-plata .capa-rareza-fx::before,
+    .rareza-oro .capa-rareza-fx::before,
+    .rareza-holografico .capa-rareza-fx::before {
+      content: "";
+      position: absolute;
+      inset: var(--ring, 3px);
+      pointer-events: none;
     }
 
-    /* 2. PLATA: Marco plateado metálico + destello frío */
+    /* 1. COMÚN: sin efecto */
+    .rareza-comun { outline: none; }
+
+    /* 2. PLATA: acero cepillado + reflejo especular doble */
     .rareza-plata {
-      outline: 3px solid #cbd5e1;
+      outline: 3px solid #8b97a8;
       outline-offset: -3px;
-      box-shadow: 0 0 14px rgba(203, 213, 225, 0.55), inset 0 0 12px rgba(248, 250, 252, 0.35);
+      box-shadow: 0 0 12px rgba(203, 213, 225, 0.42), 0 4px 12px rgba(15, 23, 42, 0.35);
     }
     .rareza-plata .capa-rareza-fx {
       background:
-        linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.42) 45%, rgba(148, 163, 184, 0.35) 55%, transparent 78%);
-      background-size: 220% 220%;
-      mix-blend-mode: screen;
-      animation: barridoMetalico 4.2s ease-in-out infinite;
+        linear-gradient(115deg,
+          transparent calc(var(--sx) - 22%),
+          rgba(255, 255, 255, 0) calc(var(--sx) - 12%),
+          rgba(255, 255, 255, 0.3) calc(var(--sx) - 3%),
+          rgba(255, 255, 255, 0.55) var(--sx),
+          rgba(226, 232, 240, 0.26) calc(var(--sx) + 6%),
+          transparent calc(var(--sx) + 22%)),
+        linear-gradient(115deg,
+          transparent calc(var(--sx) + 17%),
+          rgba(255, 255, 255, 0.2) calc(var(--sx) + 20%),
+          transparent calc(var(--sx) + 24%)),
+        repeating-linear-gradient(100deg,
+          rgba(255, 255, 255, 0.055) 0 1px,
+          rgba(15, 23, 42, 0.045) 1px 2px,
+          transparent 2px 4px),
+        linear-gradient(160deg, rgba(203, 213, 225, 0.18), transparent 42%, rgba(71, 85, 105, 0.18));
+      animation: fxBarrido 5.2s ease-in-out infinite;
+    }
+    .rareza-plata .capa-rareza-fx::after {
+      background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 18%, #e2e8f0 36%, #64748b 54%, #cbd5e1 72%, #f1f5f9 88%, #94a3b8 100%);
+    }
+    .rareza-plata .capa-rareza-fx::before {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38), inset 0 0 14px rgba(15, 23, 42, 0.38);
     }
 
-    /* 3. ORO: Marco dorado + reflejo cálido */
+    /* 3. ORO: lámina cálida + purpurina fina */
     .rareza-oro {
-      outline: 3px solid #f59e0b;
+      outline: 3px solid #b7791f;
       outline-offset: -3px;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.5), inset 0 0 14px rgba(253, 224, 71, 0.35);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(80, 45, 0, 0.4);
     }
     .rareza-oro .capa-rareza-fx {
       background:
-        linear-gradient(120deg, transparent 18%, rgba(253, 224, 71, 0.45) 42%, rgba(245, 158, 11, 0.4) 55%, transparent 80%);
-      background-size: 220% 220%;
-      mix-blend-mode: overlay;
-      animation: barridoMetalico 3.8s ease-in-out infinite;
+        linear-gradient(118deg,
+          transparent calc(var(--sx) - 24%),
+          rgba(255, 214, 102, 0) calc(var(--sx) - 14%),
+          rgba(255, 226, 140, 0.34) calc(var(--sx) - 3%),
+          rgba(255, 247, 214, 0.6) var(--sx),
+          rgba(255, 205, 90, 0.3) calc(var(--sx) + 7%),
+          transparent calc(var(--sx) + 24%)),
+        var(--noise-oro-1),
+        var(--noise-oro-2),
+        linear-gradient(150deg, rgba(255, 193, 59, 0.16), transparent 45%, rgba(180, 100, 10, 0.17));
+      background-size: 100% 100%, 160px 160px, 137px 137px, 100% 100%;
+      background-repeat: no-repeat, repeat, repeat, no-repeat;
+      animation: fxBarrido 4.8s ease-in-out infinite;
+    }
+    .rareza-oro .capa-rareza-fx::after {
+      background: linear-gradient(135deg, #fff3c4 0%, #f5c542 16%, #b8791a 34%, #ffe08a 50%, #c98a1d 68%, #ffd966 84%, #8a5a0c 100%);
+    }
+    .rareza-oro .capa-rareza-fx::before {
+      box-shadow: inset 0 0 0 1px rgba(255, 236, 170, 0.5), inset 0 0 14px rgba(120, 70, 0, 0.36);
     }
 
-    /* 4. HOLOGRÁFICO: Marco prismático y colorido */
+    /* 4. HOLOGRÁFICO: difracción prismática + brillos de purpurina */
     .rareza-holografico {
-      outline: 3px solid #ec4899;
+      outline: 3px solid #1e1b4b;
       outline-offset: -3px;
-      box-shadow: 0 0 18px rgba(236, 72, 153, 0.48), 0 0 10px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.4), 0 0 10px rgba(56, 189, 248, 0.4);
     }
     .rareza-holografico .capa-rareza-fx {
       background:
-        linear-gradient(
-          125deg,
-          transparent 12%,
-          rgba(56, 189, 248, 0.42) 30%,
-          rgba(244, 114, 182, 0.46) 48%,
-          rgba(250, 204, 21, 0.42) 66%,
-          rgba(52, 211, 153, 0.38) 80%,
-          transparent 92%
-        );
-      background-size: 240% 240%;
-      mix-blend-mode: color-dodge;
-      animation: holoBrilloSuave 4s ease-in-out infinite;
+        conic-gradient(from 25deg at var(--sx) var(--sy),
+          rgba(56, 189, 248, 0.15), rgba(167, 139, 250, 0.15), rgba(244, 114, 182, 0.17),
+          rgba(250, 204, 21, 0.14), rgba(52, 211, 153, 0.15), rgba(56, 189, 248, 0.15)),
+        linear-gradient(125deg,
+          transparent calc(var(--sx) - 30%),
+          rgba(56, 189, 248, 0.3) calc(var(--sx) - 18%),
+          rgba(167, 139, 250, 0.34) calc(var(--sx) - 9%),
+          rgba(244, 114, 182, 0.38) var(--sx),
+          rgba(250, 204, 21, 0.32) calc(var(--sx) + 9%),
+          rgba(52, 211, 153, 0.3) calc(var(--sx) + 18%),
+          transparent calc(var(--sx) + 30%)),
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0) 0 6px, rgba(255, 255, 255, 0.09) 6px 7px),
+        var(--noise-holo-1),
+        var(--noise-holo-2);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 160px 160px, 131px 131px;
+      background-repeat: no-repeat, no-repeat, repeat, repeat, repeat;
+      mix-blend-mode: screen;
+      animation: fxBarrido 5s ease-in-out infinite;
+    }
+    .rareza-holografico .capa-rareza-fx::after {
+      background: conic-gradient(from 0deg at var(--sx) var(--sy), #38bdf8, #a78bfa, #f472b6, #facc15, #34d399, #38bdf8);
+    }
+    .rareza-holografico .capa-rareza-fx::before {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
     }
 
-    /* 5. DARK: obsidiana #090a0f + ribete dorado metálico + pan de oro sutil */
+    /* 5. DARK: obsidiana #090a0f + ribete dorado metálico + pan de oro */
     .rareza-dark {
       --dark-banda: 5px;
       outline: 3px solid #090a0f;
@@ -744,34 +837,28 @@
         0 0 5px rgba(245, 208, 97, 0.3),
         0 8px 22px rgba(0, 0, 0, 0.72);
     }
-    .slot-carta.conseguida.rareza-dark {
-      background: #090a0f;
-      box-shadow:
-        0 0 14px rgba(212, 175, 55, 0.3),
-        0 0 4px rgba(245, 208, 97, 0.28),
-        0 6px 16px rgba(0, 0, 0, 0.6);
-    }
+    .slot-carta.conseguida.rareza-dark { background: #090a0f; }
     .rareza-dark img {
       filter: contrast(1.04) saturate(0.92) brightness(0.96);
     }
     .rareza-dark .capa-rareza-fx {
       background:
         radial-gradient(ellipse at 50% 48%, transparent 58%, rgba(5, 6, 9, 0.5) 100%),
-        linear-gradient(
-          118deg,
-          transparent 36%,
-          rgba(212, 175, 55, 0.07) 43%,
-          rgba(245, 208, 97, 0.26) 49%,
-          rgba(255, 238, 178, 0.34) 50.5%,
-          rgba(245, 208, 97, 0.2) 52%,
-          rgba(212, 175, 55, 0.06) 58%,
-          transparent 64%
-        );
-      background-size: 100% 100%, 280% 280%;
-      mix-blend-mode: normal;
-      animation: destelloDarkMinimal 6.5s ease-in-out infinite;
+        linear-gradient(118deg,
+          transparent calc(var(--sx) - 26%),
+          rgba(212, 175, 55, 0.06) calc(var(--sx) - 14%),
+          rgba(245, 208, 97, 0.24) calc(var(--sx) - 3%),
+          rgba(255, 240, 185, 0.38) var(--sx),
+          rgba(245, 208, 97, 0.2) calc(var(--sx) + 4%),
+          rgba(212, 175, 55, 0.05) calc(var(--sx) + 14%),
+          transparent calc(var(--sx) + 26%)),
+        var(--noise-dark-1),
+        var(--noise-dark-2),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.05), transparent 30%, transparent 70%, rgba(212, 175, 55, 0.07));
+      background-size: 100% 100%, 100% 100%, 160px 160px, 121px 121px, 100% 100%;
+      background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+      animation: fxBarrido 7s ease-in-out infinite;
     }
-    /* Banda obsidiana interior + filete dorado interno */
     .rareza-dark .capa-rareza-fx::before {
       content: "";
       position: absolute;
@@ -782,7 +869,6 @@
         inset 0 0 12px rgba(0, 0, 0, 0.55);
       pointer-events: none;
     }
-    /* Ribete dorado metálico exterior */
     .rareza-dark .capa-rareza-fx::after {
       content: "";
       position: absolute;
@@ -799,67 +885,74 @@
     .carta-3d.rareza-dark { --dark-banda: 8px; }
     .walkout-carta-box.rareza-dark { --dark-banda: 7px; }
 
-    /* 6. GALAXY: azul noche / índigo con estrellas finas y nebulosa sutil (sin bandas arcoíris) */
+    /* 6. GALAXY: azul noche, estrellas finas, destellos en cruz y nebulosa sutil */
     .rareza-galaxy {
       outline: 3px solid #3730a3;
       outline-offset: -3px;
-      box-shadow:
-        0 0 14px rgba(79, 70, 229, 0.5),
-        0 0 7px rgba(34, 211, 238, 0.28);
-    }
-    .slot-carta.conseguida.rareza-galaxy {
-      box-shadow:
-        0 0 12px rgba(79, 70, 229, 0.45),
-        0 0 6px rgba(34, 211, 238, 0.25),
-        0 6px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 14px rgba(79, 70, 229, 0.5), 0 0 7px rgba(34, 211, 238, 0.28);
+      --ring: 2px;
     }
     .rareza-galaxy .capa-rareza-fx {
+      --ring: 2px;
       background:
         radial-gradient(circle at 18% 27%, rgba(226, 232, 240, 0.9) 0 0.7px, transparent 1.5px),
         radial-gradient(circle at 63% 71%, rgba(103, 232, 249, 0.85) 0 0.8px, transparent 1.7px),
         radial-gradient(circle at 81% 24%, rgba(196, 181, 253, 0.9) 0 1px, transparent 2px),
         radial-gradient(circle at 42% 54%, rgba(226, 232, 240, 0.6) 0 0.5px, transparent 1.2px),
+        radial-gradient(ellipse 7px 0.8px at 22% 38%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(ellipse 0.8px 7px at 22% 38%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(ellipse 8px 0.8px at 74% 17%, rgba(165, 243, 252, 0.95), transparent),
+        radial-gradient(ellipse 0.8px 8px at 74% 17%, rgba(165, 243, 252, 0.95), transparent),
+        radial-gradient(ellipse 6px 0.7px at 58% 83%, rgba(221, 214, 254, 0.95), transparent),
+        radial-gradient(ellipse 0.7px 6px at 58% 83%, rgba(221, 214, 254, 0.95), transparent),
         radial-gradient(ellipse 70% 46% at 24% 76%, rgba(124, 58, 237, 0.26), transparent 72%),
         radial-gradient(ellipse 62% 42% at 78% 22%, rgba(34, 211, 238, 0.18), transparent 72%),
+        linear-gradient(135deg,
+          transparent calc(14% + var(--sx) * 0.2),
+          rgba(129, 140, 248, 0.14) calc(30% + var(--sx) * 0.2),
+          rgba(103, 232, 249, 0.11) calc(40% + var(--sx) * 0.2),
+          rgba(196, 181, 253, 0.13) calc(50% + var(--sx) * 0.2),
+          transparent calc(66% + var(--sx) * 0.2)),
         radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(55, 48, 163, 0.42) 100%);
-      background-size: 58px 63px, 91px 77px, 127px 113px, 43px 51px, 160% 160%, 150% 150%, 100% 100%;
-      background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+      background-size:
+        58px 63px, 91px 77px, 127px 113px, 43px 51px,
+        100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+        160% 160%, 150% 150%, 100% 100%, 100% 100%;
+      background-repeat:
+        repeat, repeat, repeat, repeat,
+        no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+        no-repeat, no-repeat, no-repeat, no-repeat;
       mix-blend-mode: screen;
       opacity: 0.9;
-      animation: galaxyCosmosFlow 9s ease-in-out infinite;
+      animation: galaxyCosmosFlow 9s ease-in-out infinite, fxBarrido 16s ease-in-out infinite;
     }
-    /* Filete frío plata-cian-índigo */
     .rareza-galaxy .capa-rareza-fx::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 2px;
       background: linear-gradient(145deg, rgba(103, 232, 249, 0.85), rgba(129, 140, 248, 0.8) 40%, rgba(196, 181, 253, 0.8) 65%, rgba(226, 232, 240, 0.9));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    @keyframes barridoMetalico {
-      0%, 100% { background-position: 0% 20%; }
-      50% { background-position: 100% 80%; }
-    }
-
-    @keyframes holoBrilloSuave {
-      0%, 100% { background-position: 0% 20%; }
-      50% { background-position: 100% 80%; }
-    }
-
-    @keyframes destelloDarkMinimal {
-      0%, 100% { background-position: 0 0, 0% 0%; }
-      50% { background-position: 0 0, 100% 100%; }
     }
 
     @keyframes galaxyCosmosFlow {
-      0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 0%, 100% 100%, 0 0; }
-      50% { background-position: 14px 9px, -18px 12px, 22px -14px, -8px 10px, 100% 55%, 0% 25%, 0 0; }
+      0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0% 0%, 100% 100%, 0 0, 0 0; }
+      50% { background-position: 14px 9px, -18px 12px, 22px -14px, -8px 10px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 100% 55%, 0% 25%, 0 0, 0 0; }
+    }
+
+    /* ---- Visor 3D: los reflejos siguen al puntero (y se animan solos en reposo) ---- */
+    .carta-3d.rareza-plata:hover .capa-rareza-fx,
+    .carta-3d.rareza-plata.activa .capa-rareza-fx,
+    .carta-3d.rareza-oro:hover .capa-rareza-fx,
+    .carta-3d.rareza-oro.activa .capa-rareza-fx,
+    .carta-3d.rareza-holografico:hover .capa-rareza-fx,
+    .carta-3d.rareza-holografico.activa .capa-rareza-fx,
+    .carta-3d.rareza-dark:hover .capa-rareza-fx,
+    .carta-3d.rareza-dark.activa .capa-rareza-fx {
+      animation: none;
+      --sx: var(--mouse-x);
+      --sy: var(--mouse-y);
+    }
+    .carta-3d.rareza-galaxy:hover .capa-rareza-fx,
+    .carta-3d.rareza-galaxy.activa .capa-rareza-fx {
+      animation: galaxyCosmosFlow 9s ease-in-out infinite;
+      --sx: var(--mouse-x);
+      --sy: var(--mouse-y);
     }
 
     /* Etiquetas de rareza en cuadrícula */
@@ -1961,13 +2054,14 @@
       overflow: hidden;
       pointer-events: none;
       --fondo-escala: 2.6;
+      filter: grayscale(0.4) brightness(0.5) contrast(1.1);
     }
 
     .visor-fondo-reverso::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(10, 12, 16, 0.88) 100%);
+      background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(10, 12, 16, 0.7) 100%);
     }
 
     .fondo-reverso-carta {
@@ -1978,13 +2072,12 @@
       aspect-ratio: 63 / 88;
       transform:
         translate(-50%, -50%)
-        perspective(2400px)
-        rotateZ(-13deg)
-        rotateY(-24deg)
-        rotateX(9deg)
+        perspective(2600px)
+        rotateX(32deg)
+        rotateY(-12deg)
+        rotateZ(-80deg)
         scale(var(--fondo-escala));
-      opacity: 0.22;
-      filter: grayscale(0.55) brightness(0.5) contrast(1.05) blur(1px);
+      opacity: 0.5;
       user-select: none;
     }
 
@@ -5352,8 +5445,8 @@
     function ajustarEscalaFondoReverso() {
       const cont = document.getElementById("visor-fondo-reverso");
       if (!cont) return;
-      // La carta base mide 300x419 px; el fondo ocupa ~135% del alto de la pantalla
-      const escala = (window.innerHeight * 1.35) / 419;
+      // Carta base 300x419 px girada ~80°: su lado largo queda casi horizontal y llena la pantalla
+      const escala = Math.max((window.innerWidth * 0.95) / 419, (window.innerHeight * 0.9) / 300);
       cont.style.setProperty("--fondo-escala", escala.toFixed(3));
     }
     window.addEventListener("resize", ajustarEscalaFondoReverso);

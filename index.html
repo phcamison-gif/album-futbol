@@ -2499,6 +2499,10 @@
                     <span id="reverso-posicion" class="ficha-valor"></span>
                   </div>
                   <div class="ficha-dato">
+                    <span class="ficha-etiqueta">NACIONALIDAD</span>
+                    <span id="reverso-nacionalidad" class="ficha-valor"></span>
+                  </div>
+                  <div class="ficha-dato">
                     <span class="ficha-etiqueta">TEMPORADA</span>
                     <span id="reverso-temporada" class="ficha-valor">2026/27</span>
                   </div>
@@ -2881,14 +2885,15 @@
         const rareza = (obj["Rareza"] || "Base").trim() || "Base";
 
         return {
-          id,
-          codigo,
-          nombre: obj["Nombre"] || "",
-          posicion: (obj["Posición"] || obj["Posicion"] || "").toUpperCase(),
-          equipo: obj["Equipo"] || "Sin Equipo",
-          rareza,
-          escudo: obj["Escudo"] || "",
-          imagen: `cartas/${id}.png`
+          id: fila["ID"] || "",
+          codigo: fila["Código"] || fila["Codigo"] || "SIN-COD",
+          nombre: fila["Nombre"] || "",
+          posicion: fila["Posición"] || fila["Posicion"] || "",
+          equipo: fila["Equipo"] || "",
+          nacionalidad: fila["Nacionalidad"] || "—",
+          rareza: fila["Rareza"] || "Base",
+          escudo: fila["Escudo"] || "",
+          imagen: `cartas/${fila["ID"]}.png`
         };
       }).filter(c => c.id !== "" && c.nombre !== "");
     }
@@ -4522,6 +4527,7 @@
       document.getElementById("reverso-nombre").textContent = carta.nombre;
       document.getElementById("reverso-equipo").textContent = carta.equipo;
       document.getElementById("reverso-posicion").textContent = carta.posicion;
+      document.getElementById("reverso-nacionalidad").textContent = carta.nacionalidad;
       document.getElementById("reverso-id").textContent = carta.id;
 
       const totalCopias = reg.normal + reg.holo;

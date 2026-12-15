@@ -615,7 +615,7 @@
     }
 
     .slot-carta.bloqueada .slot-codigo {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--ink-dark);
@@ -643,7 +643,7 @@
       inset: 2px;
     }
     .grid-album.vista-compacta .slot-carta.bloqueada .slot-codigo {
-      font-size: 0.5rem;
+      font-size: 0.8rem;
       padding: 0 4px;
       margin-bottom: 2px;
     }
@@ -1976,7 +1976,7 @@
     .reverso-marco {
       border: 1.5px solid var(--border-paper);
       height: 100%;
-      padding: 14px 12px;
+      padding: 12px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2013,9 +2013,9 @@
     .reverso-centro { text-align: center; }
 
     .reverso-escudo-box {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 10px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2029,18 +2029,42 @@
 
     .reverso-nombre {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--ink-dark);
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .reverso-equipo {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-top: 4px;
+      margin-top: 3px;
+    }
+
+    .reverso-pais-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 3px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-paper);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .reverso-bandera-img {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(17, 19, 24, 0.25);
+      display: block;
     }
 
     .reverso-ficha {
@@ -2193,7 +2217,7 @@
             <span class="ico-search">
               <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
-            <input type="text" id="buscador-album" class="search-input" placeholder="Buscar futbolista, club, sección o número de cromo...">
+            <input type="text" id="buscador-album" class="search-input" placeholder="Buscar futbolista, club, país, sección o número de cromo...">
             <button id="btn-limpiar-busqueda" class="btn-clear-search" title="Borrar búsqueda">
               <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -2215,6 +2239,10 @@
 
           <select id="filtro-equipo" class="select-editorial" title="Filtrar por club">
             <option value="todos">Todos los clubes</option>
+          </select>
+
+          <select id="filtro-pais" class="select-editorial" title="Filtrar por país">
+            <option value="todos">Todos los países</option>
           </select>
 
           <select id="filtro-posicion" class="select-editorial" title="Filtrar por demarcación">
@@ -2491,16 +2519,16 @@
                   </div>
                   <h3 id="reverso-nombre" class="reverso-nombre"></h3>
                   <p id="reverso-equipo" class="reverso-equipo"></p>
+                  <div id="reverso-pais-box" class="reverso-pais-badge">
+                    <img id="reverso-bandera" class="reverso-bandera-img" src="" alt="Bandera" draggable="false">
+                    <span id="reverso-nacionalidad"></span>
+                  </div>
                 </div>
 
                 <div class="reverso-ficha">
                   <div class="ficha-dato">
                     <span class="ficha-etiqueta">DEMARCACIÓN</span>
                     <span id="reverso-posicion" class="ficha-valor"></span>
-                  </div>
-                  <div class="ficha-dato">
-                    <span class="ficha-etiqueta">NACIONALIDAD</span>
-                    <span id="reverso-nacionalidad" class="ficha-valor"></span>
                   </div>
                   <div class="ficha-dato">
                     <span class="ficha-etiqueta">TEMPORADA</span>
@@ -2727,6 +2755,7 @@
       estado: "todas",
       seccion: "todas",
       equipo: "todos",
+      pais: "todos",
       posicion: "todas"
     };
 
@@ -2839,7 +2868,7 @@
       let filaActual = [];
       let campoActual = "";
       let entreComillas = false;
-      const texto = textoCSV.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const texto = textoCSV.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
 
       for (let i = 0; i < texto.length; i++) {
         const c = texto[i];
@@ -2869,31 +2898,46 @@
       return filas;
     }
 
+    function obtenerCampoFila(objNormalizado, posiblesClaves, defecto = "") {
+      for (const clave of posiblesClaves) {
+        const val = objNormalizado[normalizarTexto(clave)];
+        if (val !== undefined && val !== "") return val;
+      }
+      return defecto;
+    }
+
     function parsearCartasCSV(textoCSV) {
       const filas = parsearTablaCSV(textoCSV);
       if (filas.length < 2) return [];
-      const cabeceras = filas[0];
+      const cabeceras = filas[0].map(h => normalizarTexto(h));
 
       return filas.slice(1).map(valores => {
         const obj = {};
         cabeceras.forEach((col, idx) => {
-          obj[col] = valores[idx] || "";
+          if (col) obj[col] = (valores[idx] || "").trim();
         });
 
-        const id = obj["ID"] || "";
-        const codigo = obj["Código"] || obj["Codigo"] || "BS-000";
-        const rareza = (obj["Rareza"] || "Base").trim() || "Base";
+        const id = obtenerCampoFila(obj, ["id"]);
+        const codigo = obtenerCampoFila(obj, ["codigo", "código"], "BS-000");
+        const nombre = obtenerCampoFila(obj, ["nombre"]);
+        const posicion = obtenerCampoFila(obj, ["posicion", "posición"]).toUpperCase();
+        const equipo = obtenerCampoFila(obj, ["equipo"], "Sin Equipo");
+        const rareza = obtenerCampoFila(obj, ["rareza", "seccion", "sección"], "Base");
+        const nacionalidad = obtenerCampoFila(obj, ["nacionalidad", "pais", "país"]);
+        const bandera = obtenerCampoFila(obj, ["bandera"]);
+        const escudo = obtenerCampoFila(obj, ["escudo"]);
 
         return {
-          id: fila["ID"] || "",
-          codigo: fila["Código"] || fila["Codigo"] || "SIN-COD",
-          nombre: fila["Nombre"] || "",
-          posicion: fila["Posición"] || fila["Posicion"] || "",
-          equipo: fila["Equipo"] || "",
-          nacionalidad: fila["Nacionalidad"] || "—",
-          rareza: fila["Rareza"] || "Base",
-          escudo: fila["Escudo"] || "",
-          imagen: `cartas/${fila["ID"]}.png`
+          id,
+          codigo,
+          nombre,
+          posicion,
+          equipo,
+          rareza,
+          nacionalidad,
+          bandera,
+          escudo,
+          imagen: `cartas/${id}.png`
         };
       }).filter(c => c.id !== "" && c.nombre !== "");
     }
@@ -3005,19 +3049,32 @@
       const gridAlbum = document.getElementById("grid-album");
       gridAlbum.innerHTML = "<p style='color:var(--ink-muted); grid-column: 1/-1;'>Cargando colección y configuración desde Google Sheets...</p>";
       try {
-        const promesas = [fetch(URL_CSV_CARTAS)];
-        const tieneUrlConfig = URL_CSV_CONFIG && URL_CSV_CONFIG.startsWith("http");
-        if (tieneUrlConfig) {
-          promesas.push(fetch(URL_CSV_CONFIG));
+        const respCartas = await fetch(URL_CSV_CARTAS, { cache: "no-store" });
+        if (!respCartas.ok) {
+          throw new Error(`HTTP ${respCartas.status} al leer la hoja de cartas`);
+        }
+        const textoCartas = await respCartas.text();
+        if (textoCartas.trim().startsWith("<!DOCTYPE") || textoCartas.trim().startsWith("<html")) {
+          throw new Error("El enlace de cartas devolvió una página HTML en lugar de CSV. Revisa que la pestaña esté publicada como CSV.");
         }
 
-        const respuestas = await Promise.all(promesas);
-        const textoCartas = await respuestas[0].text();
         COLECCION_CARTAS = parsearCartasCSV(textoCartas);
+        if (COLECCION_CARTAS.length === 0) {
+          throw new Error("No se encontraron filas válidas con ID y Nombre en el CSV.");
+        }
 
-        if (tieneUrlConfig && respuestas[1] && respuestas[1].ok) {
-          const textoConfig = await respuestas[1].text();
-          parsearConfigCSV(textoConfig);
+        if (URL_CSV_CONFIG && URL_CSV_CONFIG.startsWith("http")) {
+          try {
+            const respConfig = await fetch(URL_CSV_CONFIG, { cache: "no-store" });
+            if (respConfig.ok) {
+              const textoConfig = await respConfig.text();
+              if (!textoConfig.trim().startsWith("<!DOCTYPE")) {
+                parsearConfigCSV(textoConfig);
+              }
+            }
+          } catch (errCfg) {
+            console.warn("No se pudo cargar Config externa, usando configuración por defecto:", errCfg);
+          }
         }
 
         if (
@@ -3032,7 +3089,7 @@
         renderizarTodo();
         precargarImagenesEnSegundoPlano(COLECCION_CARTAS);
       } catch (error) {
-        gridAlbum.innerHTML = "<p style='color:var(--accent-red); grid-column: 1/-1;'>Error al conectar con Google Sheets. Comprueba tu conexión o los enlaces CSV.</p>";
+        gridAlbum.innerHTML = `<p style='color:var(--accent-red); grid-column: 1/-1; font-weight:600;'>Error al conectar con Google Sheets: ${error.message}</p>`;
         console.error(error);
       }
     }
@@ -3189,6 +3246,7 @@
     function poblarSelectoresFiltros() {
       const secciones = [...new Set(COLECCION_CARTAS.map(c => c.rareza).filter(Boolean))];
       const equipos = [...new Set(COLECCION_CARTAS.map(c => c.equipo))].sort((a, b) => a.localeCompare(b, "es"));
+      const paises = [...new Set(COLECCION_CARTAS.map(c => c.nacionalidad).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
       const ordenPos = { POR: 1, DEF: 2, MED: 3, DEL: 4 };
       const posiciones = [...new Set(COLECCION_CARTAS.map(c => c.posicion).filter(Boolean))].sort(
         (a, b) => (ordenPos[a] || 99) - (ordenPos[b] || 99)
@@ -3204,6 +3262,12 @@
       selEq.innerHTML = '<option value="todos">Todos los clubes</option>';
       equipos.forEach(eq => {
         selEq.innerHTML += `<option value="${eq}">${eq}</option>`;
+      });
+
+      const selPais = document.getElementById("filtro-pais");
+      selPais.innerHTML = '<option value="todos">Todos los países</option>';
+      paises.forEach(pais => {
+        selPais.innerHTML += `<option value="${pais}">${pais}</option>`;
       });
 
       const selPos = document.getElementById("filtro-posicion");
@@ -3236,12 +3300,14 @@
 
         if (filtros.seccion !== "todas" && carta.rareza !== filtros.seccion) return false;
         if (filtros.equipo !== "todos" && carta.equipo !== filtros.equipo) return false;
+        if (filtros.pais !== "todos" && carta.nacionalidad !== filtros.pais) return false;
         if (filtros.posicion !== "todas" && carta.posicion !== filtros.posicion) return false;
 
         if (textoBusq) {
           const coincidencia =
             normalizarTexto(carta.nombre).includes(textoBusq) ||
             normalizarTexto(carta.equipo).includes(textoBusq) ||
+            normalizarTexto(carta.nacionalidad).includes(textoBusq) ||
             normalizarTexto(carta.codigo).includes(textoBusq) ||
             normalizarTexto(carta.rareza).includes(textoBusq);
           if (!coincidencia) return false;
@@ -3258,6 +3324,7 @@
         filtros.estado !== "todas" ||
         filtros.seccion !== "todas" ||
         filtros.equipo !== "todos" ||
+        filtros.pais !== "todos" ||
         filtros.posicion !== "todas";
 
       document.getElementById("btn-reset-filtros").style.display = hayFiltrosActivos ? "inline-block" : "none";
@@ -3327,17 +3394,23 @@
       renderizarAlbum();
     });
 
+    document.getElementById("filtro-pais").addEventListener("change", (e) => {
+      filtros.pais = e.target.value;
+      renderizarAlbum();
+    });
+
     document.getElementById("filtro-posicion").addEventListener("change", (e) => {
       filtros.posicion = e.target.value;
       renderizarAlbum();
     });
 
     document.getElementById("btn-reset-filtros").addEventListener("click", () => {
-      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", posicion: "todas" };
+      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
       document.getElementById("buscador-album").value = "";
       document.getElementById("btn-limpiar-busqueda").style.display = "none";
       document.getElementById("filtro-coleccion").value = "todas";
       document.getElementById("filtro-equipo").value = "todos";
+      document.getElementById("filtro-pais").value = "todos";
       document.getElementById("filtro-posicion").value = "todas";
       document.querySelectorAll(".pill-estado").forEach(b => b.classList.toggle("activa", b.dataset.estado === "todas"));
       renderizarAlbum();
@@ -4442,10 +4515,11 @@
     }
 
     window.filtrarDesdeObjetivos = function(tipo, valor) {
-      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", posicion: "todas" };
+      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
       document.getElementById("buscador-album").value = "";
       document.getElementById("filtro-coleccion").value = "todas";
       document.getElementById("filtro-equipo").value = "todos";
+      document.getElementById("filtro-pais").value = "todos";
       document.getElementById("filtro-posicion").value = "todas";
       document.querySelectorAll(".pill-estado").forEach(b => b.classList.toggle("activa", b.dataset.estado === "todas"));
 
@@ -4527,8 +4601,26 @@
       document.getElementById("reverso-nombre").textContent = carta.nombre;
       document.getElementById("reverso-equipo").textContent = carta.equipo;
       document.getElementById("reverso-posicion").textContent = carta.posicion;
-      document.getElementById("reverso-nacionalidad").textContent = carta.nacionalidad;
       document.getElementById("reverso-id").textContent = carta.id;
+
+      const paisBox = document.getElementById("reverso-pais-box");
+      const banderaImg = document.getElementById("reverso-bandera");
+      const nacionalidadTxt = document.getElementById("reverso-nacionalidad");
+
+      if (carta.nacionalidad || carta.bandera) {
+        paisBox.style.display = "inline-flex";
+        nacionalidadTxt.textContent = carta.nacionalidad || "";
+        if (carta.bandera) {
+          banderaImg.style.display = "block";
+          banderaImg.src = carta.bandera;
+          banderaImg.alt = carta.nacionalidad || "Bandera";
+          banderaImg.onerror = () => { banderaImg.style.display = "none"; };
+        } else {
+          banderaImg.style.display = "none";
+        }
+      } else {
+        paisBox.style.display = "none";
+      }
 
       const totalCopias = reg.normal + reg.holo;
       document.getElementById("reverso-copias-pie").textContent =

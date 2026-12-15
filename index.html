@@ -734,55 +734,112 @@
       animation: holoBrilloSuave 4s ease-in-out infinite;
     }
 
-    /* 5. DARK: Acabados negros mate, minimalista con toques dorados */
+    /* 5. DARK: obsidiana #090a0f + ribete dorado metálico + pan de oro sutil */
     .rareza-dark {
-      outline: 3.5px solid #090a0f;
-      outline-offset: -3.5px;
+      --dark-banda: 5px;
+      outline: 3px solid #090a0f;
+      outline-offset: -3px;
       box-shadow:
-        inset 0 0 0 5px rgba(212, 175, 55, 0.72),
+        0 0 16px rgba(212, 175, 55, 0.34),
+        0 0 5px rgba(245, 208, 97, 0.3),
         0 8px 22px rgba(0, 0, 0, 0.72);
     }
+    .slot-carta.conseguida.rareza-dark {
+      background: #090a0f;
+      box-shadow:
+        0 0 14px rgba(212, 175, 55, 0.3),
+        0 0 4px rgba(245, 208, 97, 0.28),
+        0 6px 16px rgba(0, 0, 0, 0.6);
+    }
     .rareza-dark img {
-      filter: contrast(1.08) saturate(0.84) brightness(0.92);
+      filter: contrast(1.04) saturate(0.92) brightness(0.96);
     }
     .rareza-dark .capa-rareza-fx {
       background:
-        radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 6, 9, 0.58) 100%),
-        linear-gradient(135deg, transparent 32%, rgba(212, 175, 55, 0.28) 49%, rgba(253, 224, 71, 0.32) 51%, transparent 68%);
-      background-size: 100% 100%, 240% 240%;
+        radial-gradient(ellipse at 50% 48%, transparent 58%, rgba(5, 6, 9, 0.5) 100%),
+        linear-gradient(
+          118deg,
+          transparent 36%,
+          rgba(212, 175, 55, 0.07) 43%,
+          rgba(245, 208, 97, 0.26) 49%,
+          rgba(255, 238, 178, 0.34) 50.5%,
+          rgba(245, 208, 97, 0.2) 52%,
+          rgba(212, 175, 55, 0.06) 58%,
+          transparent 64%
+        );
+      background-size: 100% 100%, 280% 280%;
       mix-blend-mode: normal;
-      animation: destelloDarkMinimal 5.2s ease-in-out infinite;
+      animation: destelloDarkMinimal 6.5s ease-in-out infinite;
     }
+    /* Banda obsidiana interior + filete dorado interno */
+    .rareza-dark .capa-rareza-fx::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: var(--dark-banda, 5px) solid #090a0f;
+      box-shadow:
+        inset 0 0 0 1px rgba(245, 208, 97, 0.55),
+        inset 0 0 12px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    /* Ribete dorado metálico exterior */
+    .rareza-dark .capa-rareza-fx::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: calc(var(--dark-banda, 5px) * 0.4);
+      background: linear-gradient(135deg, #8f7020 0%, #d4af37 22%, #f5d061 40%, #b8922a 58%, #f5d061 78%, #8f7020 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .grid-album.vista-compacta .rareza-dark { --dark-banda: 3px; }
+    .carta-3d.rareza-dark { --dark-banda: 8px; }
+    .walkout-carta-box.rareza-dark { --dark-banda: 7px; }
 
-    /* 6. GALAXY: El brillo más espectacular (nebulosa cósmica + destellos estelares + aura) */
+    /* 6. GALAXY: azul noche / índigo con estrellas finas y nebulosa sutil (sin bandas arcoíris) */
     .rareza-galaxy {
-      outline: 3px solid #a855f7;
+      outline: 3px solid #3730a3;
       outline-offset: -3px;
       box-shadow:
-        0 0 22px rgba(168, 85, 247, 0.75),
-        0 0 12px rgba(56, 189, 248, 0.65),
-        inset 0 0 16px rgba(192, 132, 252, 0.5);
-      animation: pulsoAuraGalaxy 3.2s ease-in-out infinite alternate;
+        0 0 14px rgba(79, 70, 229, 0.5),
+        0 0 7px rgba(34, 211, 238, 0.28);
+    }
+    .slot-carta.conseguida.rareza-galaxy {
+      box-shadow:
+        0 0 12px rgba(79, 70, 229, 0.45),
+        0 0 6px rgba(34, 211, 238, 0.25),
+        0 6px 14px rgba(0, 0, 0, 0.4);
     }
     .rareza-galaxy .capa-rareza-fx {
       background:
-        radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.9) 0 1.2px, transparent 2px),
-        radial-gradient(circle at 76% 20%, rgba(125, 211, 252, 0.95) 0 1.5px, transparent 2.4px),
-        radial-gradient(circle at 64% 68%, rgba(244, 114, 182, 0.95) 0 1.3px, transparent 2.2px),
-        radial-gradient(circle at 30% 78%, rgba(253, 224, 71, 0.9) 0 1.2px, transparent 2px),
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.8px),
-        conic-gradient(
-          from 45deg at 50% 50%,
-          rgba(139, 92, 246, 0.38),
-          rgba(14, 165, 233, 0.42),
-          rgba(236, 72, 153, 0.42),
-          rgba(250, 204, 21, 0.32),
-          rgba(139, 92, 246, 0.38)
-        ),
-        linear-gradient(125deg, transparent 15%, rgba(255, 255, 255, 0.45) 50%, transparent 85%);
-      background-size: 140% 140%, 160% 160%, 150% 150%, 170% 170%, 130% 130%, 200% 200%, 250% 250%;
+        radial-gradient(circle at 18% 27%, rgba(226, 232, 240, 0.9) 0 0.7px, transparent 1.5px),
+        radial-gradient(circle at 63% 71%, rgba(103, 232, 249, 0.85) 0 0.8px, transparent 1.7px),
+        radial-gradient(circle at 81% 24%, rgba(196, 181, 253, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 54%, rgba(226, 232, 240, 0.6) 0 0.5px, transparent 1.2px),
+        radial-gradient(ellipse 70% 46% at 24% 76%, rgba(124, 58, 237, 0.26), transparent 72%),
+        radial-gradient(ellipse 62% 42% at 78% 22%, rgba(34, 211, 238, 0.18), transparent 72%),
+        radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(55, 48, 163, 0.42) 100%);
+      background-size: 58px 63px, 91px 77px, 127px 113px, 43px 51px, 160% 160%, 150% 150%, 100% 100%;
+      background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
       mix-blend-mode: screen;
-      animation: galaxyCosmosFlow 5s ease-in-out infinite;
+      opacity: 0.9;
+      animation: galaxyCosmosFlow 9s ease-in-out infinite;
+    }
+    /* Filete frío plata-cian-índigo */
+    .rareza-galaxy .capa-rareza-fx::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      background: linear-gradient(145deg, rgba(103, 232, 249, 0.85), rgba(129, 140, 248, 0.8) 40%, rgba(196, 181, 253, 0.8) 65%, rgba(226, 232, 240, 0.9));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     @keyframes barridoMetalico {
@@ -800,18 +857,9 @@
       50% { background-position: 0 0, 100% 100%; }
     }
 
-    @keyframes pulsoAuraGalaxy {
-      0% {
-        box-shadow: 0 0 16px rgba(168, 85, 247, 0.65), 0 0 8px rgba(56, 189, 248, 0.55);
-      }
-      100% {
-        box-shadow: 0 0 26px rgba(192, 132, 252, 0.95), 0 0 16px rgba(244, 114, 182, 0.75);
-      }
-    }
-
     @keyframes galaxyCosmosFlow {
-      0%, 100% { background-position: 10% 10%, 80% 20%, 60% 70%, 20% 80%, 50% 50%, 0% 50%, 0% 0%; }
-      50% { background-position: 30% 40%, 60% 50%, 40% 40%, 50% 60%, 70% 30%, 100% 50%, 100% 100%; }
+      0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 0%, 100% 100%, 0 0; }
+      50% { background-position: 14px 9px, -18px 12px, 22px -14px, -8px 10px, 100% 55%, 0% 25%, 0 0; }
     }
 
     /* Etiquetas de rareza en cuadrícula */
@@ -832,7 +880,7 @@
     .badge-r-oro { background: linear-gradient(135deg, #b45309, #f59e0b); color: #ffffff; }
     .badge-r-holografico { background: linear-gradient(135deg, #0284c7, #db2777); color: #ffffff; }
     .badge-r-dark { background: #090a0f; color: #facc15; border-color: #d4af37; }
-    .badge-r-galaxy { background: linear-gradient(135deg, #4c1d95, #9333ea, #0284c7); color: #ffffff; border-color: #e9d5ff; }
+    .badge-r-galaxy { background: linear-gradient(135deg, #1e1b4b, #4338ca, #0e7490); color: #ffffff; border-color: #a5b4fc; }
 
     .badge-repetidas-grid {
       position: absolute;
@@ -1905,6 +1953,48 @@
       max-width: 560px;
     }
 
+    /* Fondo fijo: reverso de la carta como papel pintado (no se mueve con el ratón) */
+    .visor-fondo-reverso {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      --fondo-escala: 2.6;
+    }
+
+    .visor-fondo-reverso::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(10, 12, 16, 0.88) 100%);
+    }
+
+    .fondo-reverso-carta {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      aspect-ratio: 63 / 88;
+      transform:
+        translate(-50%, -50%)
+        perspective(2400px)
+        rotateZ(-13deg)
+        rotateY(-24deg)
+        rotateX(9deg)
+        scale(var(--fondo-escala));
+      opacity: 0.22;
+      filter: grayscale(0.55) brightness(0.5) contrast(1.05) blur(1px);
+      user-select: none;
+    }
+
+    .fondo-reverso-carta .carta-cara.carta-reverso {
+      position: relative;
+      transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+
     .visor-barra-superior {
       width: 300px;
       display: flex;
@@ -1984,6 +2074,10 @@
     }
 
     .carta-3d {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      --tilt-x: 0;
+      --tilt-y: 0;
       width: 100%;
       height: 100%;
       position: relative;
@@ -2010,20 +2104,70 @@
       display: block;
     }
 
-    .brillo-luz {
+    /* Capa 1: destello especular (barniz) que sigue la inclinación */
+    .brillo-especular {
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.32) 0%, transparent 65%);
-      mix-blend-mode: overlay;
-      opacity: 0;
-      transition: opacity 0.2s;
       z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse 58% 44% at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(255, 255, 255, 0.6) 0%,
+          rgba(255, 255, 255, 0.16) 46%,
+          transparent 74%
+        ),
+        linear-gradient(
+          calc(112deg + var(--tilt-y, 0) * 18deg),
+          transparent calc(var(--mouse-x, 50%) - 24%),
+          rgba(255, 255, 255, 0.5) var(--mouse-x, 50%),
+          transparent calc(var(--mouse-x, 50%) + 24%)
+        );
+      mix-blend-mode: soft-light;
+      opacity: 0.3;
+      transition: opacity 0.25s ease;
     }
 
-    .carta-3d:hover .brillo-luz,
-    .carta-3d.activa .brillo-luz {
+    /* Capa 2: reflejo de borde (solo el aro exterior, no toca la ilustración) */
+    .brillo-borde {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      padding: 3px;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 255, 255, 0.35) 22%,
+          transparent 48%
+        ),
+        linear-gradient(
+          calc(120deg + var(--tilt-y, 0) * 35deg),
+          transparent 35%,
+          rgba(255, 255, 255, 0.4) 50%,
+          transparent 65%
+        );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      mix-blend-mode: screen;
+      opacity: 0.35;
+      transition: opacity 0.25s ease;
+    }
+
+    .carta-3d:hover .brillo-especular,
+    .carta-3d.activa .brillo-especular {
       opacity: 1;
+    }
+    .carta-3d:hover .brillo-borde,
+    .carta-3d.activa .brillo-borde {
+      opacity: 0.9;
+    }
+    .carta-3d.sin-version .brillo-especular,
+    .carta-3d.sin-version .brillo-borde {
+      display: none;
     }
 
     .frente-bloqueada {
@@ -2078,7 +2222,7 @@
     .carta-3d.rareza-oro .carta-reverso { border-color: #d97706; }
     .carta-3d.rareza-holografico .carta-reverso { border-image: linear-gradient(135deg, #0284c7, #db2777, #eab308) 1; }
     .carta-3d.rareza-dark .carta-reverso { background: #12141a; color: #f8fafc; border-color: #d4af37; }
-    .carta-3d.rareza-galaxy .carta-reverso { border-image: linear-gradient(135deg, #6d28d9, #0284c7, #ec4899) 1; }
+    .carta-3d.rareza-galaxy .carta-reverso { border-image: linear-gradient(135deg, #1e1b4b, #4338ca, #22d3ee) 1; }
 
     .reverso-marco {
       border: 1.5px solid var(--border-paper);
@@ -2610,6 +2754,9 @@
   <!-- MODAL: VISOR 3D INTERACTIVO CON SELECTOR DE RAREZAS -->
   <div id="visor-modal" class="modal oculto">
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
+    <div class="visor-fondo-reverso" id="visor-fondo-reverso" aria-hidden="true">
+      <div class="fondo-reverso-carta" id="fondo-reverso-carta"></div>
+    </div>
     <div class="visor-contenido">
       <div class="visor-barra-superior">
         <button id="btn-girar-carta" class="btn-outline">Girar cromo</button>
@@ -2634,7 +2781,8 @@
                 <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
                 <div id="bloqueada-visor-nombre" class="bloqueada-visor-nombre"></div>
               </div>
-              <div id="visor-brillo" class="brillo-luz"></div>
+              <div id="visor-brillo" class="brillo-especular"></div>
+              <div id="visor-borde" class="brillo-borde"></div>
             </div>
 
             <div class="carta-cara carta-reverso">
@@ -4188,11 +4336,11 @@
         escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #090a0f, #1e2028)");
         escena.style.setProperty("--wk-tag-color", "#facc15");
       } else if (rarezaKey === "galaxy") {
-        escena.style.setProperty("--wk-glow", "rgba(168, 85, 247, 0.45)");
-        escena.style.setProperty("--wk-ray-1", "rgba(168, 85, 247, 0.3)");
-        escena.style.setProperty("--wk-ray-2", "rgba(56, 189, 248, 0.3)");
-        escena.style.setProperty("--wk-ray-3", "rgba(236, 72, 153, 0.3)");
-        escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #4c1d95, #9333ea, #0284c7)");
+        escena.style.setProperty("--wk-glow", "rgba(79, 70, 229, 0.45)");
+        escena.style.setProperty("--wk-ray-1", "rgba(79, 70, 229, 0.28)");
+        escena.style.setProperty("--wk-ray-2", "rgba(34, 211, 238, 0.22)");
+        escena.style.setProperty("--wk-ray-3", "rgba(226, 232, 240, 0.18)");
+        escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #1e1b4b, #4338ca, #0e7490)");
         escena.style.setProperty("--wk-tag-color", "#ffffff");
       } else {
         escena.style.setProperty("--wk-glow", "rgba(236, 72, 153, 0.32)");
@@ -5028,8 +5176,7 @@
     // ================= VISOR 3D CON SELECTOR DE VERSIONES (6 RAREZAS) =================
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
-    const capaRarezaVisor = document.getElementById("capa-rareza-visor");
-    const visorBrillo = document.getElementById("visor-brillo");
+    const escena3D = document.querySelector(".escena-3d");
 
     function aplicarTransformacion3D(rotarX = 0, rotarY = 0) {
       const baseGiroY = cartaGirada ? 180 : 0;
@@ -5063,6 +5210,7 @@
       if (tieneEstaVersion) {
         carta3D.classList.add(`rareza-${rarezaKey}`);
       }
+      carta3D.classList.toggle("sin-version", !tieneEstaVersion);
 
       const img = document.getElementById("visor-img");
       const codigoFrente = document.getElementById("visor-codigo-frente");
@@ -5093,6 +5241,8 @@
       document.getElementById("reverso-rareza").textContent = `${carta.seccion.toUpperCase()} · ${rInfo.nombre.toUpperCase()}`;
       document.getElementById("reverso-copias-pie").textContent =
         tieneEstaVersion ? `COPIAS ${rInfo.nombre.toUpperCase()}: ${copiasEstaRareza}` : `FALTA ${rInfo.nombre.toUpperCase()}`;
+
+      actualizarFondoReverso();
     }
 
     function abrirVisor3D(indice, rarezaInicialForzada = null) {
@@ -5142,6 +5292,8 @@
 
       actualizarVistaRarezaEnVisor(carta, reg, rarezaInicial);
       aplicarTransformacion3D(0, 0);
+      reiniciarBrillos3D();
+      ajustarEscalaFondoReverso();
       visorModal.classList.remove("oculto");
     }
 
@@ -5163,25 +5315,51 @@
     document.getElementById("btn-visor-anterior").addEventListener("click", () => abrirVisor3D(indiceVisorActual - 1));
     document.getElementById("btn-visor-siguiente").addEventListener("click", () => abrirVisor3D(indiceVisorActual + 1));
 
+    function reiniciarBrillos3D() {
+      carta3D.style.setProperty("--mouse-x", "50%");
+      carta3D.style.setProperty("--mouse-y", "50%");
+      carta3D.style.setProperty("--tilt-x", "0");
+      carta3D.style.setProperty("--tilt-y", "0");
+    }
+
     function manejarMovimiento3D(clientX, clientY) {
-      const rect = carta3D.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const rotarY = ((x - rect.width / 2) / (rect.width / 2)) * 18;
-      const rotarX = ((rect.height / 2 - y) / (rect.height / 2)) * 18;
+      // Se mide sobre la escena (no rota) para que el cálculo sea estable
+      const rect = escena3D.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+      const rotarY = nx * 18;
+      const rotarX = -ny * 18;
 
       aplicarTransformacion3D(rotarX, rotarY);
 
-      const porcX = (x / rect.width) * 100;
-      const porcY = (y / rect.height) * 100;
-      visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.38) 0%, transparent 65%)`;
-      if (capaRarezaVisor) {
-        capaRarezaVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
-      }
+      carta3D.style.setProperty("--mouse-x", `${(((nx + 1) / 2) * 100).toFixed(1)}%`);
+      carta3D.style.setProperty("--mouse-y", `${(((ny + 1) / 2) * 100).toFixed(1)}%`);
+      carta3D.style.setProperty("--tilt-x", (rotarX / 18).toFixed(3));
+      carta3D.style.setProperty("--tilt-y", (rotarY / 18).toFixed(3));
     }
 
+    // Fondo fijo del visor: clon estático del reverso (sin ids duplicados)
+    function actualizarFondoReverso() {
+      const origen = document.querySelector("#carta-3d .carta-reverso");
+      const destino = document.getElementById("fondo-reverso-carta");
+      if (!origen || !destino) return;
+      const clon = origen.cloneNode(true);
+      clon.removeAttribute("id");
+      clon.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+      destino.replaceChildren(clon);
+    }
+
+    function ajustarEscalaFondoReverso() {
+      const cont = document.getElementById("visor-fondo-reverso");
+      if (!cont) return;
+      // La carta base mide 300x419 px; el fondo ocupa ~135% del alto de la pantalla
+      const escala = (window.innerHeight * 1.35) / 419;
+      cont.style.setProperty("--fondo-escala", escala.toFixed(3));
+    }
+    window.addEventListener("resize", ajustarEscalaFondoReverso);
+
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
-    carta3D.addEventListener("mouseleave", () => aplicarTransformacion3D(0, 0));
+    carta3D.addEventListener("mouseleave", () => { aplicarTransformacion3D(0, 0); reiniciarBrillos3D(); });
     carta3D.addEventListener("touchmove", (e) => {
       e.preventDefault();
       carta3D.classList.add("activa");
@@ -5190,6 +5368,7 @@
     carta3D.addEventListener("touchend", () => {
       carta3D.classList.remove("activa");
       aplicarTransformacion3D(0, 0);
+      reiniciarBrillos3D();
     });
 
     document.addEventListener("keydown", (e) => {

@@ -549,6 +549,50 @@
       pointer-events: none;
     }
 
+    /* Brillo diferenciado por sección especial */
+    .carta-brillo-seccion {
+      --seccion-color: transparent;
+      --seccion-glow: transparent;
+      --seccion-gradiente: none;
+      outline: 2px solid var(--seccion-color);
+      outline-offset: -2px;
+      box-shadow: 0 6px 18px var(--seccion-glow);
+    }
+
+    .carta-brillo-seccion .seccion-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--seccion-gradiente);
+      background-size: 220% 220%;
+      mix-blend-mode: screen;
+      animation: barridoBrilloSeccion 3.8s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes barridoBrilloSeccion {
+      0%, 100% { background-position: 0% 25%; }
+      50% { background-position: 100% 75%; }
+    }
+
+    .carta-brillo-seccion[data-seccion="leyendas"] {
+      --seccion-color: #f59e0b;
+      --seccion-glow: rgba(245, 158, 11, 0.45);
+      --seccion-gradiente: linear-gradient(115deg, transparent 18%, rgba(251, 191, 36, 0.42) 48%, rgba(254, 240, 138, 0.24) 62%, transparent 82%);
+    }
+
+    .carta-brillo-seccion[data-seccion="momentos"] {
+      --seccion-color: #38bdf8;
+      --seccion-glow: rgba(56, 189, 248, 0.42);
+      --seccion-gradiente: linear-gradient(135deg, transparent 15%, rgba(56, 189, 248, 0.38) 45%, rgba(129, 140, 248, 0.32) 68%, transparent 85%);
+    }
+
+    .carta-brillo-seccion[data-seccion="campeones"] {
+      --seccion-color: #eab308;
+      --seccion-glow: rgba(234, 179, 8, 0.48);
+      --seccion-gradiente: linear-gradient(120deg, transparent 15%, rgba(250, 204, 21, 0.38) 38%, rgba(244, 114, 182, 0.24) 60%, transparent 82%);
+    }
+
     /* Código leído desde Google Sheets estampado arriba a la derecha */
     .codigo-estampado {
       position: absolute;
@@ -682,6 +726,7 @@
       background-size: 220% 220%;
       mix-blend-mode: color-dodge;
       animation: holoBrilloSuave 4.5s ease-in-out infinite;
+      z-index: 2;
     }
 
     @keyframes holoBrilloSuave {
@@ -699,7 +744,7 @@
       font-weight: 800;
       padding: 2px 6px;
       letter-spacing: 0.06em;
-      z-index: 2;
+      z-index: 3;
     }
 
     .badge-repetidas-grid {
@@ -712,7 +757,7 @@
       font-size: 0.68rem;
       font-weight: 800;
       padding: 1px 6px;
-      z-index: 2;
+      z-index: 3;
     }
 
     /* ================= SECCIÓN 2: TIENDA DE SOBRES ================= */
@@ -2696,6 +2741,60 @@
       { id: "canje_10", titulo: "Rey del mercado", desc: "Realiza 10 intercambios en la sección Repetidas", meta: 10, recompensa: 700, tipo: "canjes" }
     ];
 
+    // ================= BRILLO DIFERENCIADO POR SECCIÓN ESPECIAL =================
+    const PALETA_BRILLOS_SECCION = [
+      { color: "#facc15", glow: "rgba(250, 204, 21, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(250, 204, 21, 0.36) 50%, transparent 80%)" },
+      { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(56, 189, 248, 0.36) 50%, transparent 80%)" },
+      { color: "#c084fc", glow: "rgba(192, 132, 252, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(192, 132, 252, 0.36) 50%, transparent 80%)" },
+      { color: "#34d399", glow: "rgba(52, 211, 153, 0.40)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(52, 211, 153, 0.34) 50%, transparent 80%)" },
+      { color: "#fb7185", glow: "rgba(251, 113, 133, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(251, 113, 133, 0.36) 50%, transparent 80%)" }
+    ];
+
+    const SECCIONES_CON_ESTILO_CSS = ["leyendas", "momentos", "campeones"];
+
+    function normalizarSeccion(valor = "") {
+      return valor
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "base";
+    }
+
+    function aplicarBrilloSeccion(elemento, rareza, activa = true) {
+      if (!elemento) return;
+      const clave = normalizarSeccion(rareza);
+
+      elemento.classList.remove("carta-brillo-seccion");
+      elemento.style.removeProperty("--seccion-color");
+      elemento.style.removeProperty("--seccion-glow");
+      elemento.style.removeProperty("--seccion-gradiente");
+
+      if (!activa || clave === "base") {
+        delete elemento.dataset.seccion;
+        return;
+      }
+
+      elemento.dataset.seccion = clave;
+      elemento.classList.add("carta-brillo-seccion");
+
+      if (SECCIONES_CON_ESTILO_CSS.includes(clave)) {
+        return;
+      }
+
+      let hash = 0;
+      for (let i = 0; i < clave.length; i++) {
+        hash = clave.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const tema = PALETA_BRILLOS_SECCION[Math.abs(hash) % PALETA_BRILLOS_SECCION.length];
+
+      elemento.style.setProperty("--seccion-color", tema.color);
+      elemento.style.setProperty("--seccion-glow", tema.glow);
+      elemento.style.setProperty("--seccion-gradiente", tema.gradiente);
+    }
+
     // ================= SONIDO SINTETIZADO PARA WALKOUT (WEB AUDIO API) =================
     let audioCtx = null;
 
@@ -3272,7 +3371,7 @@
       const seccionesActivas = [...new Set(COLECCION_CARTAS.map(c => c.rareza).filter(Boolean))];
       const nota = document.getElementById("nota-editorial-tienda");
       if (seccionesActivas.length > 0) {
-        nota.innerHTML = `<strong>Secciones activas en esta colección:</strong> ${seccionesActivas.map(s => `<strong>${s}</strong>`).join(", ")}. Cada cromo cuenta además con una variante especial <strong>Holográfica</strong> que activa una presentación en pantalla completa al abrir el sobre.`;
+        nota.innerHTML = `<strong>Secciones activas en esta colección:</strong> ${seccionesActivas.map(s => `<strong>${s}</strong>`).join(", ")}. Cada sección especial tiene su propio brillo y cada cromo cuenta con una variante <strong>Holográfica</strong> con presentación en pantalla completa al abrir el sobre.`;
       }
 
       actualizarBarraSuperior();
@@ -3422,6 +3521,7 @@
         const desbloqueada = reg.normal > 0 || reg.holo > 0;
         const esHolo = reg.holo > 0;
         const totalCopias = reg.normal + reg.holo;
+        const esSeccionEspecial = desbloqueada && !esSeccionBase(carta.rareza);
 
         const slot = document.createElement("div");
         slot.className = `slot-carta ${desbloqueada ? "conseguida" : "bloqueada"} ${esHolo ? "es-holo" : ""}`;
@@ -3430,9 +3530,11 @@
           slot.innerHTML = `
             <img src="${carta.imagen}" alt="${carta.nombre}" loading="lazy" draggable="false" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(carta)}'">
             <span class="codigo-estampado">${carta.codigo}</span>
+            ${esSeccionEspecial ? '<div class="seccion-foil"></div>' : ''}
             ${esHolo ? '<div class="holo-foil-grid"></div><span class="badge-holo-grid">HOLO</span>' : ''}
             ${totalCopias > 1 ? `<span class="badge-repetidas-grid tabular">×${totalCopias}</span>` : ''}
           `;
+          aplicarBrilloSeccion(slot, carta.rareza, esSeccionEspecial);
         } else {
           slot.innerHTML = `
             <div class="slot-codigo">${carta.codigo}</div>
@@ -3942,19 +4044,21 @@
         cont.innerHTML = `
           <div class="walkout-tag-holo">${item.estadoResultado === "nueva-holo" ? "★ NUEVO HOLOGRÁFICO ★" : "HOLOGRÁFICO REPETIDO"}</div>
           <div class="walkout-carta-stage">
-            <div class="walkout-carta-box">
+            <div id="walkout-carta-box-activa" class="walkout-carta-box">
               <img src="${c.imagen}" alt="${c.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(c)}'">
               <span class="codigo-estampado">${c.codigo}</span>
+              ${!esSeccionBase(c.rareza) ? '<div class="seccion-foil"></div>' : ''}
               <div class="holo-foil-grid"></div>
               <div class="walkout-haz-carta"></div>
             </div>
           </div>
           <h2 class="walkout-nombre-jugador">${c.nombre}</h2>
-          <div class="walkout-subinfo-jugador">${c.codigo} · ${c.equipo} · ${c.posicion}</div>
+          <div class="walkout-subinfo-jugador">${c.codigo} · ${c.equipo} · ${c.posicion} · ${c.rareza}</div>
           <button id="btn-siguiente-walkout" class="btn-gold" style="margin-top:6px; padding:11px 22px; font-size:0.86rem;">
             ${indice + 1 < listaHolos.length ? "Siguiente presentación →" : "Ver todos los cromos"}
           </button>
         `;
+        aplicarBrilloSeccion(document.getElementById("walkout-carta-box-activa"), c.rareza, !esSeccionBase(c.rareza));
         document.getElementById("btn-siguiente-walkout").addEventListener("click", () => {
           limpiarTemporizadores();
           ejecutarSecuenciaWalkout(listaHolos, indice + 1);
@@ -3981,6 +4085,7 @@
         else repCount++;
 
         const c = item.carta;
+        const esEspecial = !esSeccionBase(c.rareza);
         const cardWrap = document.createElement("div");
         cardWrap.className = "carta-sobre-item";
 
@@ -4008,14 +4113,17 @@
               <span style="font-size:0.65rem; font-weight:800; letter-spacing:0.12em; color:#9ca3af;">COLECCIÓN 26/27</span>
               <span style="font-size:0.75rem; font-weight:700; color:#e5e7eb; margin-top:8px;">Pulsa para girar</span>
             </div>
-            <div class="sobre-cara sobre-frente ${item.esHolo ? "es-holo-frente" : ""}">
+            <div class="sobre-cara sobre-frente ${item.esHolo ? "es-holo-frente" : ""}" id="frente-sobre-${idx}">
               <img src="${c.imagen}" alt="${c.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(c)}'">
               <span class="codigo-estampado">${c.codigo}</span>
+              ${esEspecial ? '<div class="seccion-foil"></div>' : ''}
               ${item.esHolo ? '<div class="holo-foil-grid"></div>' : ''}
             </div>
           </div>
           <span class="estado-carta-sobre ${claseBadge} ${yaRevelada ? "visible" : ""}" id="badge-sobre-${idx}">${textoBadge}</span>
         `;
+
+        aplicarBrilloSeccion(cardWrap.querySelector(`#frente-sobre-${idx}`), c.rareza, esEspecial);
 
         cardWrap.querySelector(".carta-sobre-flip").addEventListener("click", () => {
           revelarCartaIndividualSobre(idx);
@@ -4702,6 +4810,7 @@
       const img = document.getElementById("visor-img");
       const codigoFrente = document.getElementById("visor-codigo-frente");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
+      const frenteCara = document.querySelector("#carta-3d .carta-frente");
 
       codigoFrente.textContent = carta.codigo;
 
@@ -4714,12 +4823,14 @@
           img.onerror = null;
           img.src = obtenerPlaceholderUrl(carta);
         };
+        aplicarBrilloSeccion(frenteCara, carta.rareza, !esSeccionBase(carta.rareza));
       } else {
         img.style.display = "none";
         codigoFrente.style.display = "none";
         vistaBloqueada.style.display = "flex";
         document.getElementById("bloqueada-visor-codigo").textContent = carta.codigo;
         document.getElementById("bloqueada-visor-nombre").textContent = carta.nombre;
+        aplicarBrilloSeccion(frenteCara, carta.rareza, false);
       }
 
       document.getElementById("reverso-codigo").textContent = carta.codigo;

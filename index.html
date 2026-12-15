@@ -1219,6 +1219,15 @@
       padding: 4px;
     }
 
+    .progreso-bandera {
+      width: 34px;
+      height: 24px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid var(--border-paper);
+      flex-shrink: 0;
+    }
+
     .barra-progreso-bg {
       width: 100%;
       height: 8px;
@@ -2403,12 +2412,12 @@
     <section id="vista-objetivos" class="vista-panel">
       <div class="editorial-heading">
         <div>
-          <h2>Objetivos y Progreso por Clubes y Secciones</h2>
-          <p>Completa retos de colección para ganar monedas y revisa el avance automático de cada sección y equipo.</p>
+          <h2>Objetivos, Logros y Progreso</h2>
+          <p>Completa retos de colección, países, clubes o secciones para ganar monedas y revisa tu avance automático.</p>
         </div>
       </div>
 
-      <h3 class="subtitulo-seccion">Retos Reclamables</h3>
+      <h3 class="subtitulo-seccion">Retos y Logros Reclamables</h3>
       <div id="grid-misiones" class="misiones-grid"></div>
 
       <div id="contenedor-progreso-clubes"></div>
@@ -2563,6 +2572,7 @@
         cooldownSobreGratisHoras: 4,
         monedasPorCartaEquipo: 15,
         monedasPorCartaSeccion: 25,
+        monedasPorCartaPais: 20,
         bonusHoloPorCartaEquipo: 20,
         sobreAutomaticoPorSeccion: true,
         precioSobreAutomatico: 350,
@@ -2667,12 +2677,23 @@
       { id: "cartas_5", titulo: "Primeros fichajes", desc: "Consigue 5 cromos distintos en el álbum", meta: 5, recompensa: 100, tipo: "desbloqueadas" },
       { id: "cartas_15", titulo: "Plantilla competitiva", desc: "Consigue 15 cromos distintos en el álbum", meta: 15, recompensa: 200, tipo: "desbloqueadas" },
       { id: "cartas_30", titulo: "Coleccionista veterano", desc: "Consigue 30 cromos distintos en el álbum", meta: 30, recompensa: 350, tipo: "desbloqueadas" },
+      { id: "cartas_50", titulo: "Archivo de élite", desc: "Consigue 50 cromos distintos en el álbum", meta: 50, recompensa: 500, tipo: "desbloqueadas" },
+      { id: "cartas_100", titulo: "Centenario del álbum", desc: "Consigue 100 cromos distintos en el álbum", meta: 100, recompensa: 900, tipo: "desbloqueadas" },
       { id: "holo_1", titulo: "Destello inicial", desc: "Consigue tu primer cromo Holográfico", meta: 1, recompensa: 250, tipo: "holos" },
       { id: "holo_3", titulo: "Brillo de élite", desc: "Consigue 3 cromos Holográficos distintos", meta: 3, recompensa: 500, tipo: "holos" },
+      { id: "holo_5", titulo: "Vitrina prismática", desc: "Consigue 5 cromos Holográficos distintos", meta: 5, recompensa: 750, tipo: "holos" },
+      { id: "holo_10", titulo: "Galaxia holográfica", desc: "Consigue 10 cromos Holográficos distintos", meta: 10, recompensa: 1200, tipo: "holos" },
       { id: "sobres_5", titulo: "Apertura constante", desc: "Abre un total de 5 sobres", meta: 5, recompensa: 150, tipo: "sobres" },
       { id: "sobres_15", titulo: "Buscador incansable", desc: "Abre un total de 15 sobres", meta: 15, recompensa: 300, tipo: "sobres" },
+      { id: "sobres_30", titulo: "Maratón de sobres", desc: "Abre un total de 30 sobres", meta: 30, recompensa: 550, tipo: "sobres" },
+      { id: "pais_1", titulo: "Pasaporte completo", desc: "Completa al 100% todos los cromos de un país", meta: 1, recompensa: 300, tipo: "paises_completos" },
+      { id: "club_1", titulo: "Dueño del vestuario", desc: "Completa al 100% todos los cromos de un club", meta: 1, recompensa: 350, tipo: "clubes_completos" },
       { id: "once_11", titulo: "Once inicial listo", desc: "Completa los 11 puestos de tu alineación titular", meta: 11, recompensa: 200, tipo: "once" },
-      { id: "canje_1", titulo: "Primer traspaso", desc: "Realiza 1 intercambio en la sección Repetidas", meta: 1, recompensa: 150, tipo: "canjes" }
+      { id: "once_quimica_75", titulo: "Vestuario engrasado", desc: "Alcanza 75 o más de química en Mi Once", meta: 75, recompensa: 250, tipo: "once_quimica" },
+      { id: "once_rating_85", titulo: "Equipo de Champions", desc: "Alcanza 85 o más de valoración media en Mi Once", meta: 85, recompensa: 350, tipo: "once_rating" },
+      { id: "canje_1", titulo: "Primer traspaso", desc: "Realiza 1 intercambio en la sección Repetidas", meta: 1, recompensa: 150, tipo: "canjes" },
+      { id: "canje_3", titulo: "Director deportivo", desc: "Realiza 3 intercambios en la sección Repetidas", meta: 3, recompensa: 300, tipo: "canjes" },
+      { id: "canje_10", titulo: "Rey del mercado", desc: "Realiza 10 intercambios en la sección Repetidas", meta: 10, recompensa: 700, tipo: "canjes" }
     ];
 
     // ================= SONIDO SINTETIZADO PARA WALKOUT (WEB AUDIO API) =================
@@ -2853,6 +2874,67 @@
       return { base, especiales, holo, total: base + especiales + holo };
     }
 
+    function calcularMetricasOnce() {
+      const mapaCartas = {};
+      COLECCION_CARTAS.forEach(c => { mapaCartas[c.id] = c; });
+
+      let alineados = 0;
+      let quimica = 0;
+      let holosEnOnce = 0;
+      const clubesPorSlot = {};
+
+      SLOTS_ONCE_DEF.forEach(def => {
+        const idJugador = estadoJuego.miOnce[def.slot];
+        const carta = idJugador && cartaEstaDesbloqueada(idJugador) ? mapaCartas[idJugador] : null;
+        if (!carta) return;
+
+        alineados++;
+        if (cartaTieneHolo(carta.id)) holosEnOnce++;
+        if (carta.posicion === def.pos) quimica += 6;
+        clubesPorSlot[def.slot] = carta.equipo;
+      });
+
+      const enlaces = [
+        ["POR", "DEF2"], ["POR", "DEF3"],
+        ["DEF1", "DEF2"], ["DEF2", "DEF3"], ["DEF3", "DEF4"],
+        ["DEF1", "MED1"], ["DEF2", "MED2"], ["DEF3", "MED2"], ["DEF4", "MED3"],
+        ["MED1", "MED2"], ["MED2", "MED3"],
+        ["MED1", "DEL1"], ["MED2", "DEL2"], ["MED3", "DEL3"],
+        ["DEL1", "DEL2"], ["DEL2", "DEL3"]
+      ];
+
+      enlaces.forEach(([a, b]) => {
+        if (clubesPorSlot[a] && clubesPorSlot[a] === clubesPorSlot[b]) {
+          quimica += 3;
+        }
+      });
+
+      quimica = Math.min(100, quimica);
+      const valoracion = alineados === 0
+        ? 0
+        : Math.min(99, Math.round(68 + (alineados / 11) * 14 + (quimica / 100) * 10 + holosEnOnce * 1.2));
+
+      return { alineados, quimica, holosEnOnce, valoracion };
+    }
+
+    function contarGruposCompletos(campo) {
+      const grupos = {};
+      COLECCION_CARTAS.forEach(c => {
+        const valor = (c[campo] || "").trim();
+        if (!valor) return;
+        if (!grupos[valor]) grupos[valor] = [];
+        grupos[valor].push(c.id);
+      });
+
+      let completos = 0;
+      Object.values(grupos).forEach(ids => {
+        if (ids.length > 0 && ids.every(id => cartaEstaDesbloqueada(id))) {
+          completos++;
+        }
+      });
+      return completos;
+    }
+
     // ================= PARSEO CSV DE CARTAS Y CONFIG =================
     function normalizarTexto(txt) {
       return (txt || "")
@@ -2984,6 +3066,7 @@
           else if (k.includes("cooldown")) CONFIG_JUEGO.generales.cooldownSobreGratisHoras = Number(val) || 4;
           else if (k.includes("carta equipo")) CONFIG_JUEGO.generales.monedasPorCartaEquipo = Number(val) || 15;
           else if (k.includes("carta seccion")) CONFIG_JUEGO.generales.monedasPorCartaSeccion = Number(val) || 25;
+          else if (k.includes("carta pais") || k.includes("carta país")) CONFIG_JUEGO.generales.monedasPorCartaPais = Number(val) || 20;
           else if (k.includes("bonus holo")) CONFIG_JUEGO.generales.bonusHoloPorCartaEquipo = Number(val) || 0;
           else if (k.includes("sobre automatico por seccion")) CONFIG_JUEGO.generales.sobreAutomaticoPorSeccion = val.toUpperCase() === "SI";
           else if (k.includes("precio sobre automatico")) CONFIG_JUEGO.generales.precioSobreAutomatico = Number(val) || 350;
@@ -3439,8 +3522,20 @@
       if (mision.tipo === "sobres") {
         return estadoJuego.stats.sobresAbiertos || 0;
       }
+      if (mision.tipo === "paises_completos") {
+        return contarGruposCompletos("nacionalidad");
+      }
+      if (mision.tipo === "clubes_completos") {
+        return contarGruposCompletos("equipo");
+      }
       if (mision.tipo === "once") {
         return Object.values(estadoJuego.miOnce).filter(Boolean).length;
+      }
+      if (mision.tipo === "once_quimica") {
+        return calcularMetricasOnce().quimica;
+      }
+      if (mision.tipo === "once_rating") {
+        return calcularMetricasOnce().valoracion;
       }
       if (mision.tipo === "canjes") {
         return estadoJuego.stats.canjesRealizados || 0;
@@ -3513,6 +3608,7 @@
       const g = CONFIG_JUEGO.generales;
       const gruposEquipos = {};
       const gruposSecciones = {};
+      const gruposPaises = {};
 
       COLECCION_CARTAS.forEach(c => {
         if (!gruposEquipos[c.equipo]) gruposEquipos[c.equipo] = [];
@@ -3520,6 +3616,22 @@
 
         if (!gruposSecciones[c.rareza]) gruposSecciones[c.rareza] = [];
         gruposSecciones[c.rareza].push(c.id);
+
+        const pais = (c.nacionalidad || "").trim();
+        if (pais) {
+          if (!gruposPaises[pais]) gruposPaises[pais] = [];
+          gruposPaises[pais].push(c.id);
+        }
+      });
+
+      Object.entries(gruposPaises).forEach(([pais, ids]) => {
+        const clave = `pais:${pais}`;
+        const premio = ids.length * (g.monedasPorCartaPais || 20);
+        if (!estadoJuego.hitosReclamados.includes(clave) && ids.length > 0 && ids.every(id => cartaEstaDesbloqueada(id))) {
+          estadoJuego.hitosReclamados.push(clave);
+          estadoJuego.monedas += premio;
+          hitosGanados.push(`País completado (${pais}): +${premio} monedas`);
+        }
       });
 
       Object.entries(gruposEquipos).forEach(([equipo, ids]) => {
@@ -4204,11 +4316,6 @@
       const mapaCartas = {};
       COLECCION_CARTAS.forEach(c => { mapaCartas[c.id] = c; });
 
-      let alineados = 0;
-      let quimica = 0;
-      let holosEnOnce = 0;
-      const clubesPorSlot = {};
-
       SLOTS_ONCE_DEF.forEach(def => {
         const slotEl = document.querySelector(`.pitch-slot[data-slot="${def.slot}"]`);
         if (!slotEl) return;
@@ -4226,12 +4333,8 @@
             <div class="pitch-slot-label">${def.pos}</div>
           `;
         } else {
-          alineados++;
           const esHolo = cartaTieneHolo(carta.id);
-          if (esHolo) holosEnOnce++;
           const posCorrecta = carta.posicion === def.pos;
-          if (posCorrecta) quimica += 6;
-          clubesPorSlot[def.slot] = carta.equipo;
 
           slotEl.innerHTML = `
             <div class="pitch-card-frame ocupado ${esHolo ? "es-holo" : ""}">
@@ -4245,25 +4348,7 @@
         }
       });
 
-      const enlaces = [
-        ["POR", "DEF2"], ["POR", "DEF3"],
-        ["DEF1", "DEF2"], ["DEF2", "DEF3"], ["DEF3", "DEF4"],
-        ["DEF1", "MED1"], ["DEF2", "MED2"], ["DEF3", "MED2"], ["DEF4", "MED3"],
-        ["MED1", "MED2"], ["MED2", "MED3"],
-        ["MED1", "DEL1"], ["MED2", "DEL2"], ["MED3", "DEL3"],
-        ["DEL1", "DEL2"], ["DEL2", "DEL3"]
-      ];
-
-      enlaces.forEach(([a, b]) => {
-        if (clubesPorSlot[a] && clubesPorSlot[a] === clubesPorSlot[b]) {
-          quimica += 3;
-        }
-      });
-
-      quimica = Math.min(100, quimica);
-      const valoracion = alineados === 0
-        ? 0
-        : Math.min(99, Math.round(68 + (alineados / 11) * 14 + (quimica / 100) * 10 + holosEnOnce * 1.2));
+      const { alineados, quimica, holosEnOnce, valoracion } = calcularMetricasOnce();
 
       document.getElementById("once-count").textContent = `${alineados} / 11`;
       document.getElementById("once-quimica").textContent = `${quimica} / 100`;
@@ -4397,7 +4482,7 @@
 
       MISIONES_CATALOGO.forEach(m => {
         const actual = Math.min(m.meta, obtenerProgresoMision(m));
-        const pct = Math.round((actual / m.meta) * 100);
+        const pct = m.meta > 0 ? Math.min(100, Math.round((actual / m.meta) * 100)) : 0;
         const reclamada = estadoJuego.misionesReclamadas.includes(m.id);
         const listaParaReclamar = !reclamada && actual >= m.meta;
 
@@ -4444,8 +4529,10 @@
 
       const contClubes = document.getElementById("contenedor-progreso-clubes");
       const g = CONFIG_JUEGO.generales;
+      const monedasPais = g.monedasPorCartaPais || 20;
       const porSeccion = {};
       const porEquipo = {};
+      const porPais = {};
 
       COLECCION_CARTAS.forEach(c => {
         const desb = cartaEstaDesbloqueada(c.id);
@@ -4460,6 +4547,14 @@
         porEquipo[c.equipo].total++;
         if (desb) porEquipo[c.equipo].desb++;
         if (holo) porEquipo[c.equipo].holos++;
+
+        const pais = (c.nacionalidad || "").trim();
+        if (pais) {
+          if (!porPais[pais]) porPais[pais] = { total: 0, desb: 0, holos: 0, bandera: c.bandera };
+          porPais[pais].total++;
+          if (desb) porPais[pais].desb++;
+          if (holo) porPais[pais].holos++;
+        }
       });
 
       let html = `<h3 class="subtitulo-seccion">Progreso por Sección (${g.monedasPorCartaSeccion} monedas / cromo al completar)</h3><div class="progreso-grid tabular">`;
@@ -4477,6 +4572,33 @@
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-muted);">
               <span>Bonus: <strong style="color:#b45309;">+${premioSec} 💰</strong> · Holos: ${datos.holos}/${datos.total}</span>
               <button class="btn-outline" style="padding:4px 10px; font-size:0.74rem;" onclick="filtrarDesdeObjetivos('seccion', '${sec.replace(/'/g, "\\'")}')">Ver en álbum</button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div><h3 class="subtitulo-seccion">Progreso por País (${monedasPais} monedas / cromo al completar)</h3><div class="progreso-grid tabular">`;
+      Object.entries(porPais).sort((a, b) => a[0].localeCompare(b[0], "es")).forEach(([pais, datos]) => {
+        const pct = datos.total ? Math.round((datos.desb / datos.total) * 100) : 0;
+        const completo = datos.desb === datos.total && datos.total > 0;
+        const premioPais = datos.total * monedasPais;
+        html += `
+          <div class="progreso-card ${completo ? "completado" : ""}">
+            <div class="progreso-card-header">
+              ${datos.bandera ? `<img src="${datos.bandera}" class="progreso-bandera" alt="${pais}" onerror="this.style.display='none'">` : ""}
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:0.98rem;">${pais}</strong>
+                  <span style="font-size:0.8rem; color:${completo ? "var(--accent-green)" : "var(--ink-dark)"}; font-weight:800;">${datos.desb}/${datos.total} (${pct}%)</span>
+                </div>
+                <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:2px;">
+                  Bonus país: <strong style="color:#b45309;">+${premioPais} 💰</strong> · Holos: ${datos.holos}/${datos.total}
+                </div>
+              </div>
+            </div>
+            <div class="barra-progreso-bg"><div class="barra-progreso-fill" style="width:${pct}%"></div></div>
+            <div style="text-align:right;">
+              <button class="btn-outline" style="padding:4px 10px; font-size:0.74rem;" onclick="filtrarDesdeObjetivos('pais', '${pais.replace(/'/g, "\\'")}')">Ver en álbum</button>
             </div>
           </div>
         `;
@@ -4529,6 +4651,9 @@
       } else if (tipo === "equipo") {
         filtros.equipo = valor;
         document.getElementById("filtro-equipo").value = valor;
+      } else if (tipo === "pais") {
+        filtros.pais = valor;
+        document.getElementById("filtro-pais").value = valor;
       }
       cambiarVista("album");
     };

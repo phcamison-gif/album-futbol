@@ -72,7 +72,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s, filter 0.15s;
     }
 
     button:active:not(:disabled) {
@@ -139,7 +139,17 @@
       border-color: var(--ink-dark);
     }
 
-    /* ================= CABECERA EDITORIAL + MENÚ DE 5 SECCIONES ================= */
+    .btn-custom-pack {
+      background: var(--pack-color, #111318);
+      color: var(--pack-text, #ffffff);
+      border-color: var(--pack-border, #111318);
+      font-weight: 800;
+    }
+    .btn-custom-pack:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    /* ================= CABECERA EDITORIAL + MENÚ ================= */
     .site-header {
       background: var(--ink-dark);
       color: #ffffff;
@@ -215,8 +225,8 @@
       color: #ffffff;
     }
 
-    .counter-pill.holo strong {
-      color: #f472b6;
+    .counter-pill.galaxy strong {
+      color: #c084fc;
     }
 
     .header-right-tools {
@@ -390,7 +400,7 @@
 
     .search-box {
       position: relative;
-      flex: 1 1 260px;
+      flex: 1 1 240px;
       display: flex;
       align-items: center;
     }
@@ -438,8 +448,8 @@
       background: #ffffff;
       color: var(--ink-muted);
       border: 1.5px solid var(--border-paper);
-      padding: 6px 11px;
-      font-size: 0.76rem;
+      padding: 6px 10px;
+      font-size: 0.75rem;
     }
 
     .pill-estado.activa {
@@ -450,7 +460,7 @@
 
     .toolbar-selects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
     }
 
@@ -532,7 +542,7 @@
 
     .slot-carta:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(17, 19, 24, 0.25);
+      box-shadow: 0 12px 24px rgba(17, 19, 24, 0.28);
       z-index: 2;
     }
 
@@ -549,51 +559,7 @@
       pointer-events: none;
     }
 
-    /* Brillo diferenciado por sección especial */
-    .carta-brillo-seccion {
-      --seccion-color: transparent;
-      --seccion-glow: transparent;
-      --seccion-gradiente: none;
-      outline: 2px solid var(--seccion-color);
-      outline-offset: -2px;
-      box-shadow: 0 6px 18px var(--seccion-glow);
-    }
-
-    .carta-brillo-seccion .seccion-foil {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: var(--seccion-gradiente);
-      background-size: 220% 220%;
-      mix-blend-mode: screen;
-      animation: barridoBrilloSeccion 3.8s ease-in-out infinite;
-      z-index: 1;
-    }
-
-    @keyframes barridoBrilloSeccion {
-      0%, 100% { background-position: 0% 25%; }
-      50% { background-position: 100% 75%; }
-    }
-
-    .carta-brillo-seccion[data-seccion="leyendas"] {
-      --seccion-color: #f59e0b;
-      --seccion-glow: rgba(245, 158, 11, 0.45);
-      --seccion-gradiente: linear-gradient(115deg, transparent 18%, rgba(251, 191, 36, 0.42) 48%, rgba(254, 240, 138, 0.24) 62%, transparent 82%);
-    }
-
-    .carta-brillo-seccion[data-seccion="momentos"] {
-      --seccion-color: #38bdf8;
-      --seccion-glow: rgba(56, 189, 248, 0.42);
-      --seccion-gradiente: linear-gradient(135deg, transparent 15%, rgba(56, 189, 248, 0.38) 45%, rgba(129, 140, 248, 0.32) 68%, transparent 85%);
-    }
-
-    .carta-brillo-seccion[data-seccion="campeones"] {
-      --seccion-color: #eab308;
-      --seccion-glow: rgba(234, 179, 8, 0.48);
-      --seccion-gradiente: linear-gradient(120deg, transparent 15%, rgba(250, 204, 21, 0.38) 38%, rgba(244, 114, 182, 0.24) 60%, transparent 82%);
-    }
-
-    /* Código leído desde Google Sheets estampado arriba a la derecha */
+    /* Código estampado arriba a la derecha */
     .codigo-estampado {
       position: absolute;
       top: 4.5%;
@@ -603,12 +569,12 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #ffffff;
-      background: rgba(17, 19, 24, 0.78);
+      background: rgba(17, 19, 24, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 1px 5px;
       line-height: 1.1;
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
     }
 
     .grid-album.vista-compacta .codigo-estampado {
@@ -699,34 +665,129 @@
       overflow: hidden;
     }
     .grid-album.vista-compacta .badge-repetidas-grid,
-    .grid-album.vista-compacta .badge-holo-grid {
-      font-size: 0.56rem;
+    .grid-album.vista-compacta .badge-rareza-grid {
+      font-size: 0.54rem;
       padding: 1px 4px;
     }
 
-    /* Efecto Holográfico */
-    .slot-carta.es-holo {
-      outline: 2px solid #db2777;
-      outline-offset: -2px;
-      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.28);
-    }
-
-    .holo-foil-grid {
+    /* ================= SISTEMA VISUAL DE LAS 6 RAREZAS ================= */
+    .capa-rareza-fx {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(
-        125deg,
-        transparent 15%,
-        rgba(56, 189, 248, 0.32) 32%,
-        rgba(244, 114, 182, 0.36) 48%,
-        rgba(250, 204, 21, 0.3) 64%,
-        transparent 82%
-      );
-      background-size: 220% 220%;
-      mix-blend-mode: color-dodge;
-      animation: holoBrilloSuave 4.5s ease-in-out infinite;
       z-index: 2;
+      transition: background-position 0.12s ease-out;
+    }
+
+    /* 1. COMÚN: Sin brillo especial */
+    .rareza-comun {
+      outline: none;
+    }
+
+    /* 2. PLATA: Marco plateado metálico + destello frío */
+    .rareza-plata {
+      outline: 3px solid #cbd5e1;
+      outline-offset: -3px;
+      box-shadow: 0 0 14px rgba(203, 213, 225, 0.55), inset 0 0 12px rgba(248, 250, 252, 0.35);
+    }
+    .rareza-plata .capa-rareza-fx {
+      background:
+        linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.42) 45%, rgba(148, 163, 184, 0.35) 55%, transparent 78%);
+      background-size: 220% 220%;
+      mix-blend-mode: screen;
+      animation: barridoMetalico 4.2s ease-in-out infinite;
+    }
+
+    /* 3. ORO: Marco dorado + reflejo cálido */
+    .rareza-oro {
+      outline: 3px solid #f59e0b;
+      outline-offset: -3px;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.5), inset 0 0 14px rgba(253, 224, 71, 0.35);
+    }
+    .rareza-oro .capa-rareza-fx {
+      background:
+        linear-gradient(120deg, transparent 18%, rgba(253, 224, 71, 0.45) 42%, rgba(245, 158, 11, 0.4) 55%, transparent 80%);
+      background-size: 220% 220%;
+      mix-blend-mode: overlay;
+      animation: barridoMetalico 3.8s ease-in-out infinite;
+    }
+
+    /* 4. HOLOGRÁFICO: Marco prismático y colorido */
+    .rareza-holografico {
+      outline: 3px solid #ec4899;
+      outline-offset: -3px;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.48), 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+    .rareza-holografico .capa-rareza-fx {
+      background:
+        linear-gradient(
+          125deg,
+          transparent 12%,
+          rgba(56, 189, 248, 0.42) 30%,
+          rgba(244, 114, 182, 0.46) 48%,
+          rgba(250, 204, 21, 0.42) 66%,
+          rgba(52, 211, 153, 0.38) 80%,
+          transparent 92%
+        );
+      background-size: 240% 240%;
+      mix-blend-mode: color-dodge;
+      animation: holoBrilloSuave 4s ease-in-out infinite;
+    }
+
+    /* 5. DARK: Acabados negros mate, minimalista con toques dorados */
+    .rareza-dark {
+      outline: 3.5px solid #090a0f;
+      outline-offset: -3.5px;
+      box-shadow:
+        inset 0 0 0 5px rgba(212, 175, 55, 0.72),
+        0 8px 22px rgba(0, 0, 0, 0.72);
+    }
+    .rareza-dark img {
+      filter: contrast(1.08) saturate(0.84) brightness(0.92);
+    }
+    .rareza-dark .capa-rareza-fx {
+      background:
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 6, 9, 0.58) 100%),
+        linear-gradient(135deg, transparent 32%, rgba(212, 175, 55, 0.28) 49%, rgba(253, 224, 71, 0.32) 51%, transparent 68%);
+      background-size: 100% 100%, 240% 240%;
+      mix-blend-mode: normal;
+      animation: destelloDarkMinimal 5.2s ease-in-out infinite;
+    }
+
+    /* 6. GALAXY: El brillo más espectacular (nebulosa cósmica + destellos estelares + aura) */
+    .rareza-galaxy {
+      outline: 3px solid #a855f7;
+      outline-offset: -3px;
+      box-shadow:
+        0 0 22px rgba(168, 85, 247, 0.75),
+        0 0 12px rgba(56, 189, 248, 0.65),
+        inset 0 0 16px rgba(192, 132, 252, 0.5);
+      animation: pulsoAuraGalaxy 3.2s ease-in-out infinite alternate;
+    }
+    .rareza-galaxy .capa-rareza-fx {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.9) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 76% 20%, rgba(125, 211, 252, 0.95) 0 1.5px, transparent 2.4px),
+        radial-gradient(circle at 64% 68%, rgba(244, 114, 182, 0.95) 0 1.3px, transparent 2.2px),
+        radial-gradient(circle at 30% 78%, rgba(253, 224, 71, 0.9) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.8px),
+        conic-gradient(
+          from 45deg at 50% 50%,
+          rgba(139, 92, 246, 0.38),
+          rgba(14, 165, 233, 0.42),
+          rgba(236, 72, 153, 0.42),
+          rgba(250, 204, 21, 0.32),
+          rgba(139, 92, 246, 0.38)
+        ),
+        linear-gradient(125deg, transparent 15%, rgba(255, 255, 255, 0.45) 50%, transparent 85%);
+      background-size: 140% 140%, 160% 160%, 150% 150%, 170% 170%, 130% 130%, 200% 200%, 250% 250%;
+      mix-blend-mode: screen;
+      animation: galaxyCosmosFlow 5s ease-in-out infinite;
+    }
+
+    @keyframes barridoMetalico {
+      0%, 100% { background-position: 0% 20%; }
+      50% { background-position: 100% 80%; }
     }
 
     @keyframes holoBrilloSuave {
@@ -734,18 +795,44 @@
       50% { background-position: 100% 80%; }
     }
 
-    .badge-holo-grid {
+    @keyframes destelloDarkMinimal {
+      0%, 100% { background-position: 0 0, 0% 0%; }
+      50% { background-position: 0 0, 100% 100%; }
+    }
+
+    @keyframes pulsoAuraGalaxy {
+      0% {
+        box-shadow: 0 0 16px rgba(168, 85, 247, 0.65), 0 0 8px rgba(56, 189, 248, 0.55);
+      }
+      100% {
+        box-shadow: 0 0 26px rgba(192, 132, 252, 0.95), 0 0 16px rgba(244, 114, 182, 0.75);
+      }
+    }
+
+    @keyframes galaxyCosmosFlow {
+      0%, 100% { background-position: 10% 10%, 80% 20%, 60% 70%, 20% 80%, 50% 50%, 0% 50%, 0% 0%; }
+      50% { background-position: 30% 40%, 60% 50%, 40% 40%, 50% 60%, 70% 30%, 100% 50%, 100% 100%; }
+    }
+
+    /* Etiquetas de rareza en cuadrícula */
+    .badge-rareza-grid {
       position: absolute;
       top: 6px;
       left: 6px;
-      background: linear-gradient(135deg, #0284c7, #db2777);
       color: #ffffff;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       padding: 2px 6px;
       letter-spacing: 0.06em;
-      z-index: 3;
+      text-transform: uppercase;
+      z-index: 4;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
+    .badge-r-plata { background: linear-gradient(135deg, #64748b, #cbd5e1); color: #0f172a; }
+    .badge-r-oro { background: linear-gradient(135deg, #b45309, #f59e0b); color: #ffffff; }
+    .badge-r-holografico { background: linear-gradient(135deg, #0284c7, #db2777); color: #ffffff; }
+    .badge-r-dark { background: #090a0f; color: #facc15; border-color: #d4af37; }
+    .badge-r-galaxy { background: linear-gradient(135deg, #4c1d95, #9333ea, #0284c7); color: #ffffff; border-color: #e9d5ff; }
 
     .badge-repetidas-grid {
       position: absolute;
@@ -757,7 +844,20 @@
       font-size: 0.68rem;
       font-weight: 800;
       padding: 1px 6px;
-      z-index: 3;
+      z-index: 4;
+    }
+
+    .badge-variantes-grid {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(17, 19, 24, 0.85);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      z-index: 4;
     }
 
     /* ================= SECCIÓN 2: TIENDA DE SOBRES ================= */
@@ -770,7 +870,7 @@
 
     .sobre-escaparate {
       background: var(--bg-paper);
-      border: 1.5px solid var(--border-paper);
+      border: 2px solid var(--pack-border, var(--border-paper));
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
@@ -779,21 +879,7 @@
       justify-content: space-between;
       gap: 18px;
       box-shadow: 0 3px 10px rgba(17, 19, 24, 0.05);
-    }
-
-    .sobre-escaparate.oro {
-      border-color: #d97706;
-      background: linear-gradient(180deg, #fffbeb 0%, var(--bg-paper) 100%);
-    }
-
-    .sobre-escaparate.gratis {
-      border-color: var(--accent-green);
-      background: linear-gradient(180deg, #ecfdf5 0%, var(--bg-paper) 100%);
-    }
-
-    .sobre-escaparate.especial {
-      border-color: var(--accent-indigo);
-      background: linear-gradient(180deg, #eef2ff 0%, var(--bg-paper) 100%);
+      position: relative;
     }
 
     .sobre-fisico {
@@ -805,8 +891,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 16px 10px;
-      background: linear-gradient(150deg, #1e2430 0%, #111318 100%);
-      border: 1.5px solid #111318;
+      background: linear-gradient(150deg, var(--pack-color, #1e2430) 0%, #0b0d12 100%);
+      border: 2px solid var(--pack-border, #111318);
       box-shadow: 0 12px 24px rgba(17, 19, 24, 0.28);
       color: #ffffff;
     }
@@ -818,47 +904,33 @@
       left: 0;
       right: 0;
       height: 11px;
-      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 5px);
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 2px, transparent 2px 5px);
     }
-    .sobre-fisico::before { top: 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
-    .sobre-fisico::after { bottom: 0; border-top: 1px solid rgba(255,255,255,0.2); }
-
-    .sobre-fisico.gratis {
-      background: linear-gradient(150deg, #157347 0%, #0b3d26 100%);
-      border-color: #0b3d26;
-    }
-
-    .sobre-fisico.oro {
-      background: linear-gradient(150deg, #d97706 0%, #78350f 100%);
-      border-color: #78350f;
-    }
-
-    .sobre-fisico.especial {
-      background: linear-gradient(150deg, #4338ca 0%, #1e1b4b 100%);
-      border-color: #1e1b4b;
-    }
+    .sobre-fisico::before { top: 0; border-bottom: 1px solid rgba(255,255,255,0.22); }
+    .sobre-fisico::after { bottom: 0; border-top: 1px solid rgba(255,255,255,0.22); }
 
     .sobre-fisico-top {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.8;
+      opacity: 0.85;
       margin-top: 4px;
     }
 
     .sobre-fisico-nombre {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1.08;
       word-break: break-word;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
 
     .sobre-fisico-badge {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 2px 8px;
       font-size: 0.66rem;
       font-weight: 800;
@@ -872,25 +944,38 @@
       padding-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.78rem;
+      gap: 7px;
+      font-size: 0.76rem;
       color: var(--ink-muted);
     }
 
     .sobre-ficha-datos li {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 5px 8px;
+      border: 1px solid rgba(207, 200, 186, 0.7);
+    }
+
+    .sobre-ficha-datos li.fila-linea {
+      flex-direction: row;
       justify-content: space-between;
-      gap: 8px;
-      text-align: right;
+      align-items: center;
     }
 
     .sobre-ficha-datos li span:first-child {
-      text-align: left;
-      flex-shrink: 0;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
     }
 
     .sobre-ficha-datos li strong {
       color: var(--ink-dark);
+      font-size: 0.76rem;
     }
 
     .nota-editorial {
@@ -902,24 +987,25 @@
       padding: 12px 16px;
       font-size: 0.8rem;
       color: var(--ink-muted);
+      line-height: 1.5;
     }
 
     /* ================= SECCIÓN 3: REPETIDAS E INTERCAMBIO ================= */
     .rep-kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
       margin-bottom: 20px;
     }
 
     .rep-kpi-card {
       background: var(--bg-paper);
       border: 1.5px solid var(--border-paper);
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     .rep-kpi-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -928,7 +1014,7 @@
 
     .rep-kpi-num {
       font-family: 'Oswald', sans-serif;
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--ink-dark);
       line-height: 1.1;
@@ -937,7 +1023,7 @@
 
     .canjes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 14px;
       margin-bottom: 26px;
     }
@@ -952,19 +1038,11 @@
       gap: 14px;
     }
 
-    .canje-card.elite {
-      border-color: #db2777;
-    }
-
-    .canje-card.especial {
-      border-color: var(--accent-indigo);
-    }
-
     .canje-coste {
       display: inline-block;
       background: var(--ink-dark);
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 3px 8px;
       letter-spacing: 0.05em;
@@ -981,7 +1059,7 @@
 
     .lista-repetidas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 10px;
     }
 
@@ -1100,11 +1178,6 @@
       border-style: solid;
       border-color: #ffffff;
       background: #111318;
-    }
-
-    .pitch-card-frame.es-holo {
-      border-color: #f472b6;
-      box-shadow: 0 0 16px rgba(244, 114, 182, 0.65);
     }
 
     .pitch-card-frame img {
@@ -1291,7 +1364,7 @@
       background: var(--accent-green);
     }
 
-    /* ================= MODALES (APERTURA, VISOR 3D, PICKER) ================= */
+    /* ================= MODALES ================= */
     .modal {
       position: fixed;
       inset: 0;
@@ -1344,12 +1417,12 @@
       padding: 0;
     }
 
-    /* ================= APERTURA DE SOBRE Y WALKOUT ESPECTACULAR ================= */
+    /* ================= APERTURA DE SOBRE Y WALKOUT ================= */
     .apertura-contenedor {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1000px;
+      max-width: 1020px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1360,8 +1433,8 @@
     .sobre-cerrado-visual {
       width: 225px;
       aspect-ratio: 63 / 88;
-      background: linear-gradient(150deg, #1f2430, #111318);
-      border: 3px solid #ffffff;
+      background: linear-gradient(150deg, var(--pack-color, #1f2430), #0b0d12);
+      border: 3px solid var(--pack-border, #ffffff);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1369,23 +1442,8 @@
       padding: 20px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       animation: flotarSobre 2s ease-in-out infinite;
-    }
-
-    .sobre-cerrado-visual.oro {
-      border-color: #facc15;
-      background: linear-gradient(150deg, #b45309, #451a03);
-    }
-
-    .sobre-cerrado-visual.gratis {
-      border-color: #34d399;
-      background: linear-gradient(150deg, #157347, #052e16);
-    }
-
-    .sobre-cerrado-visual.especial {
-      border-color: #818cf8;
-      background: linear-gradient(150deg, #4338ca, #1e1b4b);
     }
 
     .sobre-cerrado-visual.rasgando {
@@ -1404,7 +1462,6 @@
       100% { transform: scale(1.38); opacity: 0; }
     }
 
-    /* Escenario Walkout Cinematográfico */
     .escena-walkout {
       position: fixed;
       inset: 0;
@@ -1417,7 +1474,7 @@
       overflow: hidden;
       padding: 24px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(219, 39, 119, 0.28) 0%, rgba(2, 132, 199, 0.2) 32%, rgba(7, 9, 14, 0.97) 75%),
+        radial-gradient(circle at 50% 42%, var(--wk-glow, rgba(219, 39, 119, 0.28)) 0%, rgba(7, 9, 14, 0.97) 75%),
         #07090e;
       z-index: 10;
     }
@@ -1441,9 +1498,9 @@
       width: 130vw;
       height: 85vh;
       background:
-        conic-gradient(from 162deg at 30% 0%, transparent 0deg, rgba(56, 189, 248, 0.16) 14deg, transparent 28deg),
+        conic-gradient(from 162deg at 30% 0%, transparent 0deg, rgba(255, 255, 255, 0.14) 14deg, transparent 28deg),
         conic-gradient(from 175deg at 50% 0%, transparent 0deg, rgba(255, 255, 255, 0.18) 12deg, transparent 24deg),
-        conic-gradient(from 188deg at 70% 0%, transparent 0deg, rgba(244, 114, 182, 0.16) 14deg, transparent 28deg);
+        conic-gradient(from 188deg at 70% 0%, transparent 0deg, rgba(255, 255, 255, 0.14) 14deg, transparent 28deg);
       pointer-events: none;
       animation: balanceoFocos 4s ease-in-out infinite alternate;
     }
@@ -1460,17 +1517,17 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        rgba(56, 189, 248, 0.24) 15deg,
+        var(--wk-ray-1, rgba(56, 189, 248, 0.24)) 15deg,
         transparent 30deg,
-        rgba(244, 114, 182, 0.28) 45deg,
+        var(--wk-ray-2, rgba(244, 114, 182, 0.28)) 45deg,
         transparent 60deg,
-        rgba(250, 204, 21, 0.24) 75deg,
+        var(--wk-ray-3, rgba(250, 204, 21, 0.24)) 75deg,
         transparent 90deg,
-        rgba(56, 189, 248, 0.24) 105deg,
+        var(--wk-ray-1, rgba(56, 189, 248, 0.24)) 105deg,
         transparent 120deg,
-        rgba(244, 114, 182, 0.28) 135deg,
+        var(--wk-ray-2, rgba(244, 114, 182, 0.28)) 135deg,
         transparent 150deg,
-        rgba(250, 204, 21, 0.24) 165deg,
+        var(--wk-ray-3, rgba(250, 204, 21, 0.24)) 165deg,
         transparent 180deg
       );
       border-radius: 50%;
@@ -1495,7 +1552,7 @@
     .walkout-flash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, #ffffff 0%, rgba(244, 114, 182, 0.85) 45%, transparent 80%);
+      background: radial-gradient(circle at center, #ffffff 0%, var(--wk-glow, rgba(244, 114, 182, 0.85)) 45%, transparent 80%);
       opacity: 0;
       pointer-events: none;
       z-index: 6;
@@ -1515,8 +1572,8 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      border: 3px solid rgba(244, 114, 182, 0.85);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.8), inset 0 0 20px rgba(250, 204, 21, 0.6);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 30px var(--wk-glow, rgba(56, 189, 248, 0.8));
       pointer-events: none;
       z-index: 3;
       animation: expandirOnda 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1585,23 +1642,16 @@
       100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px) brightness(1); }
     }
 
-    .walkout-tag-holo {
-      background: linear-gradient(135deg, #0284c7, #db2777, #eab308);
-      background-size: 200% 200%;
-      animation: gradienteBanner 2.5s ease infinite;
-      color: #ffffff;
+    .walkout-tag-rareza {
+      background: var(--wk-tag-bg, linear-gradient(135deg, #0284c7, #db2777, #eab308));
+      color: var(--wk-tag-color, #ffffff);
       padding: 7px 22px;
       font-weight: 800;
       font-size: 0.9rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 28px rgba(219, 39, 119, 0.65);
-    }
-
-    @keyframes gradienteBanner {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+      box-shadow: 0 0 28px var(--wk-glow, rgba(219, 39, 119, 0.65));
     }
 
     .walkout-sub-etiqueta {
@@ -1620,8 +1670,7 @@
       color: #ffffff;
       text-transform: uppercase;
       text-shadow:
-        0 0 25px rgba(56, 189, 248, 0.8),
-        0 0 55px rgba(219, 39, 119, 0.6),
+        0 0 25px var(--wk-glow, rgba(56, 189, 248, 0.8)),
         0 6px 18px rgba(0, 0, 0, 0.9);
     }
 
@@ -1640,7 +1689,7 @@
       position: absolute;
       inset: -12px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(56, 189, 248, 0.25) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 72%);
       animation: pulsoHalo 1.2s ease-in-out infinite alternate;
     }
 
@@ -1667,11 +1716,7 @@
       width: 245px;
       aspect-ratio: 63 / 88;
       position: relative;
-      outline: 2.5px solid #ffffff;
-      box-shadow:
-        0 0 35px rgba(56, 189, 248, 0.8),
-        0 0 70px rgba(219, 39, 119, 0.75),
-        0 25px 50px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
       animation: entradaCartaWalkout 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards, flotarCartaHeroe 3s ease-in-out 0.85s infinite;
     }
 
@@ -1705,30 +1750,13 @@
       display: block;
     }
 
-    .walkout-haz-carta {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
-      background-size: 250% 250%;
-      mix-blend-mode: overlay;
-      animation: barridoLuzCarta 2.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes barridoLuzCarta {
-      0% { background-position: -120% 0%; }
-      100% { background-position: 220% 0%; }
-    }
-
     .walkout-nombre-jugador {
       font-family: 'Oswald', sans-serif;
       font-size: clamp(2.1rem, 6vw, 3rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: linear-gradient(180deg, #ffffff 30%, #f9a8d4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
       filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
       animation: golpeEntradaWalkout 0.5s ease-out 0.18s both;
     }
@@ -1807,17 +1835,14 @@
       text-align: center;
     }
 
-    .sobre-dorso.es-holo-dorso {
-      border-color: #f472b6;
+    .sobre-dorso.dorso-especial {
+      border-color: #c084fc;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.45);
     }
 
     .sobre-frente {
       transform: rotateY(180deg);
       background: #161920;
-    }
-
-    .sobre-frente.es-holo-frente {
-      outline: 2px solid #f472b6;
     }
 
     .sobre-frente img {
@@ -1828,11 +1853,12 @@
     }
 
     .estado-carta-sobre {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 3px 8px;
       opacity: 0;
       transition: opacity 0.25s;
+      text-transform: uppercase;
     }
 
     .estado-carta-sobre.visible {
@@ -1840,7 +1866,7 @@
     }
 
     .estado-nueva { background: #157347; color: #ffffff; }
-    .estado-holo { background: linear-gradient(135deg, #0284c7, #db2777); color: #ffffff; }
+    .estado-especial { background: linear-gradient(135deg, #4c1d95, #db2777); color: #ffffff; }
     .estado-repetida { background: #1f2430; color: #facc15; border: 1px solid #facc15; }
 
     .banner-hitos-sobre {
@@ -1868,13 +1894,15 @@
       margin-top: 10px;
     }
 
-    /* Visor 3D */
+    /* ================= VISOR 3D INTERACTIVO CON SELECTOR DE RAREZAS ================= */
     .visor-contenido {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
+      max-width: 560px;
     }
 
     .visor-barra-superior {
@@ -1882,9 +1910,55 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
+
+    /* Selector de las 6 versiones de la carta */
+    .visor-selector-rarezas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .btn-rareza-visor {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(22, 25, 32, 0.9);
+      color: #e5e7eb;
+    }
+
+    .btn-rareza-visor.activa {
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-rareza-visor.faltante {
+      opacity: 0.55;
+      border-style: dashed;
+      color: #9ca3af;
+    }
+
+    .btn-rareza-visor.faltante.activa {
+      opacity: 0.9;
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    .btn-rareza-visor[data-rareza="plata"].poseida { border-color: #cbd5e1; color: #f8fafc; }
+    .btn-rareza-visor[data-rareza="oro"].poseida { border-color: #f59e0b; color: #fde047; }
+    .btn-rareza-visor[data-rareza="holografico"].poseida { border-color: #ec4899; color: #f9a8d4; }
+    .btn-rareza-visor[data-rareza="dark"].poseida { border-color: #d4af37; background: #090a0f; color: #facc15; }
+    .btn-rareza-visor[data-rareza="galaxy"].poseida { border-color: #c084fc; background: linear-gradient(135deg, #3b0764, #1e1b4b); color: #e9d5ff; }
 
     .visor-navegacion-wrap {
       display: flex;
@@ -1919,10 +1993,6 @@
       cursor: pointer;
     }
 
-    .carta-3d.es-holo-visor {
-      box-shadow: 0 0 32px rgba(244, 114, 182, 0.55);
-    }
-
     .carta-cara {
       position: absolute;
       inset: 0;
@@ -1940,27 +2010,6 @@
       display: block;
     }
 
-    .capa-holo-visor {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        120deg,
-        transparent 12%,
-        rgba(56, 189, 248, 0.38) 30%,
-        rgba(244, 114, 182, 0.4) 50%,
-        rgba(250, 204, 21, 0.35) 70%,
-        transparent 88%
-      );
-      background-size: 220% 220%;
-      mix-blend-mode: color-dodge;
-      display: none;
-    }
-
-    .carta-3d.es-holo-visor .capa-holo-visor {
-      display: block;
-    }
-
     .brillo-luz {
       position: absolute;
       inset: 0;
@@ -1969,6 +2018,7 @@
       mix-blend-mode: overlay;
       opacity: 0;
       transition: opacity 0.2s;
+      z-index: 3;
     }
 
     .carta-3d:hover .brillo-luz,
@@ -1996,7 +2046,8 @@
       font-weight: 800;
       padding: 4px 10px;
       letter-spacing: 0.1em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
     }
 
     .bloqueada-visor-codigo {
@@ -2023,9 +2074,11 @@
       flex-direction: column;
     }
 
-    .carta-3d.es-holo-visor .carta-reverso {
-      border-image: linear-gradient(135deg, #0284c7, #db2777, #eab308) 1;
-    }
+    .carta-3d.rareza-plata .carta-reverso { border-color: #94a3b8; }
+    .carta-3d.rareza-oro .carta-reverso { border-color: #d97706; }
+    .carta-3d.rareza-holografico .carta-reverso { border-image: linear-gradient(135deg, #0284c7, #db2777, #eab308) 1; }
+    .carta-3d.rareza-dark .carta-reverso { background: #12141a; color: #f8fafc; border-color: #d4af37; }
+    .carta-3d.rareza-galaxy .carta-reverso { border-image: linear-gradient(135deg, #6d28d9, #0284c7, #ec4899) 1; }
 
     .reverso-marco {
       border: 1.5px solid var(--border-paper);
@@ -2036,12 +2089,17 @@
       justify-content: space-between;
     }
 
+    .carta-3d.rareza-dark .reverso-marco {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
     .reverso-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid var(--ink-dark);
+      border-bottom: 1.5px solid currentColor;
       padding-bottom: 8px;
+      gap: 6px;
     }
 
     .reverso-codigo {
@@ -2055,21 +2113,17 @@
       background: var(--ink-dark);
       color: #ffffff;
       padding: 2px 8px;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
-    }
-
-    .reverso-rareza.holo-tag {
-      background: linear-gradient(135deg, #0284c7, #db2777);
     }
 
     .reverso-centro { text-align: center; }
 
     .reverso-escudo-box {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 8px;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2083,18 +2137,17 @@
 
     .reverso-nombre {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--ink-dark);
       line-height: 1.08;
     }
 
     .reverso-equipo {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 3px;
+      opacity: 0.78;
+      margin-top: 2px;
     }
 
     .reverso-pais-badge {
@@ -2102,20 +2155,19 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      margin-top: 8px;
-      padding: 3px 10px;
-      background: #ffffff;
+      margin-top: 6px;
+      padding: 2px 9px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-paper);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--ink-dark);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .reverso-bandera-img {
-      width: 20px;
-      height: 14px;
+      width: 18px;
+      height: 13px;
       object-fit: cover;
       border: 1px solid rgba(17, 19, 24, 0.25);
       display: block;
@@ -2125,9 +2177,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: #eae5db;
-      border: 1px solid var(--border-paper);
-      padding: 8px;
+      background: rgba(128, 128, 128, 0.14);
+      border: 1px solid rgba(128, 128, 128, 0.28);
+      padding: 7px;
     }
 
     .ficha-dato {
@@ -2137,15 +2189,14 @@
     }
 
     .ficha-etiqueta {
-      font-size: 0.62rem;
-      color: var(--ink-muted);
+      font-size: 0.6rem;
+      opacity: 0.75;
       font-weight: 700;
     }
 
     .ficha-valor {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      color: var(--ink-dark);
       margin-top: 2px;
     }
 
@@ -2153,9 +2204,9 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.62rem;
-      color: var(--ink-muted);
+      opacity: 0.8;
       font-weight: 700;
-      border-top: 1px solid var(--border-paper);
+      border-top: 1px solid rgba(128, 128, 128, 0.3);
       padding-top: 6px;
     }
 
@@ -2200,18 +2251,19 @@
 </head>
 <body>
 
-  <!-- CABECERA EDITORIAL Y BARRA DE MENÚ DE 5 APARTADOS -->
+  <!-- CABECERA EDITORIAL Y BARRA DE MENÚ -->
   <header class="site-header">
     <div class="header-top-row">
       <div class="brand-group">
         <div class="brand-flag">26/27</div>
         <div>
           <div class="brand-title font-sport">Álbum de Cromos</div>
-          <div class="brand-meta">Colección Oficial · Dinámica</div>
+          <div class="brand-meta">Colección Multi-Rareza</div>
         </div>
         <div class="header-counters tabular">
-          <span class="counter-pill">Pegados <strong id="contador-progreso">0 / 0</strong></span>
-          <span class="counter-pill holo">Holográficos <strong id="contador-holos">0</strong></span>
+          <span class="counter-pill">Cromos <strong id="contador-progreso">0 / 0</strong></span>
+          <span class="counter-pill">Variantes <strong id="contador-variantes">0 / 0</strong></span>
+          <span class="counter-pill galaxy">Galaxy <strong id="contador-galaxy">0</strong></span>
         </div>
       </div>
 
@@ -2271,7 +2323,7 @@
             <span class="ico-search">
               <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
-            <input type="text" id="buscador-album" class="search-input" placeholder="Buscar futbolista, club, país, sección o número de cromo...">
+            <input type="text" id="buscador-album" class="search-input" placeholder="Buscar jugador, escudo, club, país o código...">
             <button id="btn-limpiar-busqueda" class="btn-clear-search" title="Borrar búsqueda">
               <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -2281,12 +2333,22 @@
             <button class="pill-estado activa" data-estado="todas">Todas</button>
             <button class="pill-estado" data-estado="conseguidas">Conseguidas</button>
             <button class="pill-estado" data-estado="faltantes">Faltantes</button>
-            <button class="pill-estado" data-estado="holos">Holográficas</button>
+            <button class="pill-estado" data-estado="completas6">6/6 Rarezas</button>
             <button class="pill-estado" data-estado="repetidas">Repetidas</button>
           </div>
         </div>
 
         <div class="toolbar-selects">
+          <select id="filtro-rareza-vista" class="select-editorial" title="Colección por Rareza">
+            <option value="mejor">Vista: Mejor rareza conseguida</option>
+            <option value="comun">Colección: Común</option>
+            <option value="plata">Colección: Plata</option>
+            <option value="oro">Colección: Oro</option>
+            <option value="holografico">Colección: Holográfico</option>
+            <option value="dark">Colección: Dark</option>
+            <option value="galaxy">Colección: Galaxy</option>
+          </select>
+
           <select id="filtro-coleccion" class="select-editorial" title="Filtrar por sección">
             <option value="todas">Todas las secciones</option>
           </select>
@@ -2329,14 +2391,14 @@
       <div class="editorial-heading">
         <div>
           <h2>Quiosco y Tienda de Sobres</h2>
-          <p id="subtitulo-tienda">Compra sobres con tus monedas o reclama el sobre gratuito. Nunca salen dos jugadores repetidos en el mismo sobre.</p>
+          <p id="subtitulo-tienda">Cada sobre sortea primero la sección de la carta y después su rareza (Común, Plata, Oro, Holográfico, Dark o Galaxy).</p>
         </div>
       </div>
 
       <div id="sobres-tienda-grid" class="sobres-tienda-grid"></div>
 
       <div id="nota-editorial-tienda" class="nota-editorial">
-        <strong>Información de colección:</strong> Cargando secciones activas...
+        <strong>Información de colección:</strong> Cargando secciones y rarezas activas...
       </div>
     </section>
 
@@ -2345,26 +2407,38 @@
       <div class="editorial-heading">
         <div>
           <h2>Montón de Repetidas e Intercambio</h2>
-          <p>Canjea tus cromos repetidos por fichajes garantizados o véndelos por monedas según su rareza.</p>
+          <p>Canjea tus repetidas por nuevas rarezas garantizadas o véndelas por monedas según su sección y rareza.</p>
         </div>
       </div>
 
       <div class="rep-kpis tabular">
         <div class="rep-kpi-card">
-          <div class="rep-kpi-label">Repetidas Totales</div>
+          <div class="rep-kpi-label">Total Repetidas</div>
           <div class="rep-kpi-num" id="kpi-rep-totales">0</div>
         </div>
         <div class="rep-kpi-card">
-          <div class="rep-kpi-label">Repetidas Base</div>
-          <div class="rep-kpi-num" id="kpi-rep-base">0</div>
+          <div class="rep-kpi-label">Común</div>
+          <div class="rep-kpi-num" id="kpi-rep-comun">0</div>
         </div>
         <div class="rep-kpi-card">
-          <div class="rep-kpi-label">Repetidas Especiales</div>
-          <div class="rep-kpi-num" id="kpi-rep-especiales" style="color: var(--accent-indigo);">0</div>
+          <div class="rep-kpi-label">Plata</div>
+          <div class="rep-kpi-num" id="kpi-rep-plata" style="color: #475569;">0</div>
         </div>
         <div class="rep-kpi-card">
-          <div class="rep-kpi-label">Repetidas Holográficas</div>
+          <div class="rep-kpi-label">Oro</div>
+          <div class="rep-kpi-num" id="kpi-rep-oro" style="color: #b45309;">0</div>
+        </div>
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-label">Holográfico</div>
           <div class="rep-kpi-num" id="kpi-rep-holo" style="color: #db2777;">0</div>
+        </div>
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-label">Dark</div>
+          <div class="rep-kpi-num" id="kpi-rep-dark" style="color: #111318;">0</div>
+        </div>
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-label">Galaxy</div>
+          <div class="rep-kpi-num" id="kpi-rep-galaxy" style="color: #7c3aed;">0</div>
         </div>
       </div>
 
@@ -2379,7 +2453,7 @@
       <div class="editorial-heading">
         <div>
           <h2>Mi Once Titular (4-3-3)</h2>
-          <p>Pulsa en cada puesto del campo para alinear los futbolistas que ya hayas desbloqueado.</p>
+          <p>Alinea tus futbolistas desbloqueados; el campo lucirá automáticamente la versión más rara que tengas de cada uno.</p>
         </div>
         <div style="display: flex; gap: 8px;">
           <button id="btn-autocompletar-once" class="btn-dark">Autocompletar XI</button>
@@ -2437,8 +2511,8 @@
           </div>
 
           <div class="once-metric-row">
-            <span>Holográficos en XI</span>
-            <strong id="once-holos" style="color: #db2777;">0</strong>
+            <span>Especiales en XI (Oro+)</span>
+            <strong id="once-especiales" style="color: #7c3aed;">0</strong>
           </div>
 
           <div class="once-metric-row" style="border: none;">
@@ -2447,7 +2521,7 @@
           </div>
 
           <p style="font-size: 0.77rem; color: var(--ink-muted); line-height: 1.45;">
-            Alinea cada futbolista en su demarcación natural (+6 química) y conecta compañeros del mismo club (+3 por enlace) para subir la valoración.
+            Alinea cada futbolista en su demarcación natural (+6 química) y conecta compañeros del mismo club (+3 por enlace). Las rarezas Plata, Oro, Holográfico, Dark y Galaxy suman extra a la valoración media.
           </p>
         </aside>
       </div>
@@ -2458,7 +2532,7 @@
       <div class="editorial-heading">
         <div>
           <h2>Objetivos, Logros y Progreso</h2>
-          <p>Completa retos de colección, países, clubes o secciones para ganar monedas y revisa tu avance automático.</p>
+          <p>Completa retos de colección, rarezas, países, clubes o secciones para ganar monedas y revisa tu avance.</p>
         </div>
       </div>
 
@@ -2502,9 +2576,9 @@
     <div class="apertura-contenedor">
       <div id="fase-sobre-cerrado" style="text-align: center;">
         <div id="sobre-cerrado-visual" class="sobre-cerrado-visual">
-          <span style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; opacity: 0.75; margin-bottom: 10px;">COLECCIÓN 26/27</span>
+          <span id="etiqueta-sobre-cerrado" style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; opacity: 0.85; margin-bottom: 10px;">COLECCIÓN 26/27</span>
           <h3 id="titulo-sobre-cerrado" style="font-size: 1.85rem; font-weight: 700; text-transform: uppercase;">Sobre Básico</h3>
-          <p style="font-size: 0.78rem; opacity: 0.85; margin-top: 12px;">Pulsa para rasgar el sobre</p>
+          <p style="font-size: 0.78rem; opacity: 0.88; margin-top: 12px;">Pulsa para rasgar el sobre</p>
         </div>
       </div>
 
@@ -2533,15 +2607,18 @@
     </div>
   </div>
 
-  <!-- MODAL: VISOR 3D INTERACTIVO -->
+  <!-- MODAL: VISOR 3D INTERACTIVO CON SELECTOR DE RAREZAS -->
   <div id="visor-modal" class="modal oculto">
     <div class="modal-fondo" id="cerrar-modal-fondo"></div>
     <div class="visor-contenido">
       <div class="visor-barra-superior">
         <button id="btn-girar-carta" class="btn-outline">Girar cromo</button>
-        <button id="btn-alternar-version-visor" class="btn-outline" style="color: #db2777; display: none;">Ver Base</button>
+        <span id="visor-estado-version" style="font-size: 0.74rem; font-weight: 800; color: #e5e7eb; text-transform: uppercase; letter-spacing: 0.05em;"></span>
         <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
       </div>
+
+      <!-- SELECTOR DE LAS 6 RAREZAS DE ESTA CARTA -->
+      <div id="visor-selector-rarezas" class="visor-selector-rarezas"></div>
 
       <div class="visor-navegacion-wrap">
         <button id="btn-visor-anterior" class="btn-flecha-visor" title="Anterior (←)">‹</button>
@@ -2551,9 +2628,9 @@
             <div class="carta-cara carta-frente">
               <img id="visor-img" src="" alt="Cromo" draggable="false">
               <span id="visor-codigo-frente" class="codigo-estampado"></span>
-              <div id="capa-holo-visor" class="capa-holo-visor"></div>
+              <div id="capa-rareza-visor" class="capa-rareza-fx"></div>
               <div id="visor-frente-bloqueada" class="frente-bloqueada" style="display: none;">
-                <span class="bloqueada-visor-tag">CROMO FALTANTE</span>
+                <span id="bloqueada-visor-tag" class="bloqueada-visor-tag">VERSIÓN FALTANTE</span>
                 <div id="bloqueada-visor-codigo" class="bloqueada-visor-codigo"></div>
                 <div id="bloqueada-visor-nombre" class="bloqueada-visor-nombre"></div>
               </div>
@@ -2585,8 +2662,8 @@
                     <span id="reverso-posicion" class="ficha-valor"></span>
                   </div>
                   <div class="ficha-dato">
-                    <span class="ficha-etiqueta">TEMPORADA</span>
-                    <span id="reverso-temporada" class="ficha-valor">2026/27</span>
+                    <span class="ficha-etiqueta">COLECCIÓN</span>
+                    <span id="reverso-coleccion-txt" class="ficha-valor">6 RAREZAS</span>
                   </div>
                 </div>
 
@@ -2609,7 +2686,38 @@
     const URL_CSV_CARTAS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=663890509&single=true&output=csv";
     const URL_CSV_CONFIG = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2LW4okOMZ7j5RY5AntOd6BGCeHnCff8pQJ0tbeKQ5kpFgdPVFSrkNNLPLY_SC7mMRF1QU1aWAI2MU/pub?gid=1764223676&single=true&output=csv";
 
-    const STORAGE_KEY = "album_futbol_estado_v2";
+    const STORAGE_KEY = "album_futbol_estado_v3_multirareza";
+
+    // ================= DEFINICIÓN DE LAS 6 RAREZAS (DE MAYOR A MENOR PROB.) =================
+    const RAREZAS_ORDEN = [
+      { key: "comun", nombre: "Común", walkout: false, ratingBonus: 0, multVentaDefecto: 1 },
+      { key: "plata", nombre: "Plata", walkout: false, ratingBonus: 0.4, multVentaDefecto: 1.5 },
+      { key: "oro", nombre: "Oro", walkout: false, ratingBonus: 0.9, multVentaDefecto: 2.5 },
+      { key: "holografico", nombre: "Holográfico", walkout: true, ratingBonus: 1.5, multVentaDefecto: 5 },
+      { key: "dark", nombre: "Dark", walkout: true, ratingBonus: 2.2, multVentaDefecto: 8 },
+      { key: "galaxy", nombre: "Galaxy", walkout: true, ratingBonus: 3.0, multVentaDefecto: 15 }
+    ];
+
+    const RAREZA_MAPA = Object.fromEntries(RAREZAS_ORDEN.map(r => [r.key, r]));
+
+    function normalizarKeyRareza(txt) {
+      const lim = (txt || "comun")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+      if (lim.includes("plata") || lim === "silver") return "plata";
+      if (lim.includes("oro") || lim === "gold") return "oro";
+      if (lim.includes("holo")) return "holografico";
+      if (lim.includes("dark") || lim.includes("negro")) return "dark";
+      if (lim.includes("galaxy") || lim.includes("galax")) return "galaxy";
+      return "comun";
+    }
+
+    function crearRegistroCartaVacio() {
+      return { comun: 0, plata: 0, oro: 0, holografico: 0, dark: 0, galaxy: 0 };
+    }
 
     let CONFIG_JUEGO = {
       generales: {
@@ -2618,88 +2726,150 @@
         monedasPorCartaEquipo: 15,
         monedasPorCartaSeccion: 25,
         monedasPorCartaPais: 20,
-        bonusHoloPorCartaEquipo: 20,
+        bonusGalaxyPorCartaEquipo: 30,
         sobreAutomaticoPorSeccion: true,
         precioSobreAutomatico: 350,
         cartasSobreAutomatico: 3,
-        probHoloSobreAutomatico: 0.03
+        probRarezasSobreAutomatico: { comun: 55, plata: 25, oro: 12, holografico: 5, dark: 2, galaxy: 1 }
       },
-      rarezas: {
-        Base: { ventaNormal: 20, ventaHolo: 150 },
-        Leyendas: { ventaNormal: 100, ventaHolo: 450 },
-        Momentos: { ventaNormal: 80, ventaHolo: 350 }
+      seccionesVenta: {
+        Base: 20,
+        Escudo: 35,
+        Leyendas: 80,
+        Momentos: 70
+      },
+      multiplicadoresRareza: {
+        comun: 1,
+        plata: 1.5,
+        oro: 2.5,
+        holografico: 5,
+        dark: 8,
+        galaxy: 15
       },
       sobres: [
         {
           id: "gratis",
+          etiquetaTop: "CORTESÍA 4H",
           nombre: "Sobre Diario",
           precio: 0,
           cantidadCartas: 3,
           esGratis: true,
-          soloRareza: "",
-          probHolo: 0.01,
-          probabilidades: { Base: 95, Leyendas: 3, Momentos: 2 },
-          descripcion: "3 cartas de cortesía recargables."
+          color: "#157347",
+          soloSeccion: "",
+          probSecciones: { Base: 85, Escudo: 15 },
+          probRarezas: { comun: 72, plata: 18, oro: 7, holografico: 2, dark: 0.8, galaxy: 0.2 },
+          descripcion: "3 cromos gratuitos recargables."
         },
         {
           id: "basico",
+          etiquetaTop: "EDICIÓN 26/27",
           nombre: "Sobre Básico",
           precio: 100,
           cantidadCartas: 3,
           esGratis: false,
-          soloRareza: "",
-          probHolo: 0.01,
-          probabilidades: { Base: 90, Leyendas: 5, Momentos: 5 },
-          descripcion: "El sobre clásico para ir llenando el álbum."
+          color: "#1e293b",
+          soloSeccion: "",
+          probSecciones: { Base: 80, Escudo: 20 },
+          probRarezas: { comun: 65, plata: 20, oro: 10, holografico: 3.5, dark: 1.2, galaxy: 0.3 },
+          descripcion: "El sobre clásico para ir llenando todas tus colecciones."
         },
         {
           id: "oro",
+          etiquetaTop: "EDICIÓN PREMIUM",
           nombre: "Sobre Oro",
           precio: 250,
           cantidadCartas: 5,
           esGratis: false,
-          soloRareza: "",
-          probHolo: 0.03,
-          probabilidades: { Base: 65, Leyendas: 20, Momentos: 15 },
-          descripcion: "5 cromos con alta probabilidad de secciones especiales y ×3 Holográfica."
+          color: "#d97706",
+          soloSeccion: "",
+          probSecciones: { Base: 60, Escudo: 40 },
+          probRarezas: { comun: 35, plata: 30, oro: 20, holografico: 9, dark: 4.5, galaxy: 1.5 },
+          descripcion: "5 cromos con alta tasa de Oro, Holográfico, Dark y Galaxy."
+        },
+        {
+          id: "galaxy",
+          etiquetaTop: "ULTRA RAREZA",
+          nombre: "Sobre Galaxy",
+          precio: 600,
+          cantidadCartas: 3,
+          esGratis: false,
+          color: "#6d28d9",
+          soloSeccion: "",
+          probSecciones: { Base: 50, Escudo: 50 },
+          probRarezas: { comun: 0, plata: 25, oro: 35, holografico: 22, dark: 12, galaxy: 6 },
+          descripcion: "Sin cartas Comunes. Máxima probabilidad de Dark y Galaxy."
         }
       ],
       intercambios: [
         {
-          id: "canje-base",
-          titulo: "Carta Base Nueva",
+          id: "canje-comun",
+          titulo: "Carta Nueva (Común)",
           coste: 3,
-          consumeRareza: "Base",
+          consumeSeccion: "CUALQUIERA",
+          consumeRareza: "comun",
           premioTipo: "CARTA_NUEVA",
-          detallePremio: "Base",
-          descripcion: "Garantiza 1 cromo Base que todavía no tienes pegado en el álbum."
+          detallePremio: "comun",
+          descripcion: "Garantiza 1 cromo nuevo en versión Común que aún no tienes."
         },
         {
-          id: "canje-oro",
+          id: "canje-plata",
+          titulo: "Carta Plata Nueva",
+          coste: 4,
+          consumeSeccion: "CUALQUIERA",
+          consumeRareza: "comun",
+          premioTipo: "CARTA_NUEVA",
+          detallePremio: "plata",
+          descripcion: "Cambia 4 repetidas Comunes por 1 cromo Plata nuevo."
+        },
+        {
+          id: "canje-sobre-oro",
           titulo: "Sobre Oro Completo",
           coste: 5,
+          consumeSeccion: "CUALQUIERA",
           consumeRareza: "CUALQUIERA",
           premioTipo: "SOBRE",
           detallePremio: "oro",
-          descripcion: "Cambia 5 repetidas por un Sobre Oro completo."
+          descripcion: "Cambia 5 repetidas por un Sobre Oro de 5 cromos."
         },
         {
-          id: "canje-especial",
-          titulo: "Carta Especial Nueva",
-          coste: 6,
-          consumeRareza: "NO_BASE",
+          id: "canje-oro",
+          titulo: "Carta Oro Nueva",
+          coste: 5,
+          consumeSeccion: "CUALQUIERA",
+          consumeRareza: "plata",
           premioTipo: "CARTA_NUEVA",
-          detallePremio: "NO_BASE",
-          descripcion: "Garantiza 1 cromo nuevo de cualquier sección especial."
+          detallePremio: "oro",
+          descripcion: "Cambia 5 repetidas Plata por 1 cromo Oro nuevo."
         },
         {
           id: "canje-holo",
-          titulo: "Holográfica Nueva",
+          titulo: "Holográfico Nuevo",
+          coste: 6,
+          consumeSeccion: "CUALQUIERA",
+          consumeRareza: "oro",
+          premioTipo: "CARTA_NUEVA",
+          detallePremio: "holografico",
+          descripcion: "Cambia 6 repetidas Oro por 1 cromo Holográfico nuevo."
+        },
+        {
+          id: "canje-dark",
+          titulo: "Carta Dark Nueva",
+          coste: 8,
+          consumeSeccion: "CUALQUIERA",
+          consumeRareza: "holografico",
+          premioTipo: "CARTA_NUEVA",
+          detallePremio: "dark",
+          descripcion: "Cambia 8 repetidas Holográficas por 1 exclusiva edición Dark nueva."
+        },
+        {
+          id: "canje-galaxy",
+          titulo: "Carta Galaxy Nueva",
           coste: 10,
+          consumeSeccion: "CUALQUIERA",
           consumeRareza: "CUALQUIERA",
-          premioTipo: "CARTA_NUEVA_HOLO",
-          detallePremio: "CUALQUIERA",
-          descripcion: "Garantiza 1 variante Holográfica nueva que aún no hayas conseguido."
+          premioTipo: "CARTA_NUEVA",
+          detallePremio: "galaxy",
+          descripcion: "Garantiza 1 variante Galaxy nueva que todavía te falte."
         }
       ]
     };
@@ -2720,82 +2890,53 @@
 
     const MISIONES_CATALOGO = [
       { id: "cartas_5", titulo: "Primeros fichajes", desc: "Consigue 5 cromos distintos en el álbum", meta: 5, recompensa: 100, tipo: "desbloqueadas" },
-      { id: "cartas_15", titulo: "Plantilla competitiva", desc: "Consigue 15 cromos distintos en el álbum", meta: 15, recompensa: 200, tipo: "desbloqueadas" },
-      { id: "cartas_30", titulo: "Coleccionista veterano", desc: "Consigue 30 cromos distintos en el álbum", meta: 30, recompensa: 350, tipo: "desbloqueadas" },
-      { id: "cartas_50", titulo: "Archivo de élite", desc: "Consigue 50 cromos distintos en el álbum", meta: 50, recompensa: 500, tipo: "desbloqueadas" },
-      { id: "cartas_100", titulo: "Centenario del álbum", desc: "Consigue 100 cromos distintos en el álbum", meta: 100, recompensa: 900, tipo: "desbloqueadas" },
-      { id: "holo_1", titulo: "Destello inicial", desc: "Consigue tu primer cromo Holográfico", meta: 1, recompensa: 250, tipo: "holos" },
-      { id: "holo_3", titulo: "Brillo de élite", desc: "Consigue 3 cromos Holográficos distintos", meta: 3, recompensa: 500, tipo: "holos" },
-      { id: "holo_5", titulo: "Vitrina prismática", desc: "Consigue 5 cromos Holográficos distintos", meta: 5, recompensa: 750, tipo: "holos" },
-      { id: "holo_10", titulo: "Galaxia holográfica", desc: "Consigue 10 cromos Holográficos distintos", meta: 10, recompensa: 1200, tipo: "holos" },
-      { id: "sobres_5", titulo: "Apertura constante", desc: "Abre un total de 5 sobres", meta: 5, recompensa: 150, tipo: "sobres" },
-      { id: "sobres_15", titulo: "Buscador incansable", desc: "Abre un total de 15 sobres", meta: 15, recompensa: 300, tipo: "sobres" },
+      { id: "cartas_20", titulo: "Plantilla competitiva", desc: "Consigue 20 cromos distintos en el álbum", meta: 20, recompensa: 250, tipo: "desbloqueadas" },
+      { id: "cartas_50", titulo: "Archivo de élite", desc: "Consigue 50 cromos distintos en el álbum", meta: 50, recompensa: 550, tipo: "desbloqueadas" },
+      { id: "plata_5", titulo: "Colección Plata", desc: "Consigue 5 cromos en versión Plata", meta: 5, recompensa: 180, tipo: "rareza_plata" },
+      { id: "oro_5", titulo: "Fiebre del Oro", desc: "Consigue 5 cromos en versión Oro", meta: 5, recompensa: 300, tipo: "rareza_oro" },
+      { id: "holo_3", titulo: "Brillo prismático", desc: "Consigue 3 cromos en versión Holográfico", meta: 3, recompensa: 450, tipo: "rareza_holografico" },
+      { id: "dark_2", titulo: "Edición Nocturna", desc: "Consigue 2 cromos en versión Dark", meta: 2, recompensa: 650, tipo: "rareza_dark" },
+      { id: "galaxy_1", titulo: "Polvo de estrellas", desc: "Consigue tu primer cromo Galaxy", meta: 1, recompensa: 800, tipo: "rareza_galaxy" },
+      { id: "galaxy_3", titulo: "Constelación", desc: "Consigue 3 cromos Galaxy distintos", meta: 3, recompensa: 1500, tipo: "rareza_galaxy" },
+      { id: "sobres_10", titulo: "Apertura constante", desc: "Abre un total de 10 sobres", meta: 10, recompensa: 200, tipo: "sobres" },
       { id: "sobres_30", titulo: "Maratón de sobres", desc: "Abre un total de 30 sobres", meta: 30, recompensa: 550, tipo: "sobres" },
       { id: "pais_1", titulo: "Pasaporte completo", desc: "Completa al 100% todos los cromos de un país", meta: 1, recompensa: 300, tipo: "paises_completos" },
       { id: "club_1", titulo: "Dueño del vestuario", desc: "Completa al 100% todos los cromos de un club", meta: 1, recompensa: 350, tipo: "clubes_completos" },
       { id: "once_11", titulo: "Once inicial listo", desc: "Completa los 11 puestos de tu alineación titular", meta: 11, recompensa: 200, tipo: "once" },
       { id: "once_quimica_75", titulo: "Vestuario engrasado", desc: "Alcanza 75 o más de química en Mi Once", meta: 75, recompensa: 250, tipo: "once_quimica" },
-      { id: "once_rating_85", titulo: "Equipo de Champions", desc: "Alcanza 85 o más de valoración media en Mi Once", meta: 85, recompensa: 350, tipo: "once_rating" },
-      { id: "canje_1", titulo: "Primer traspaso", desc: "Realiza 1 intercambio en la sección Repetidas", meta: 1, recompensa: 150, tipo: "canjes" },
-      { id: "canje_3", titulo: "Director deportivo", desc: "Realiza 3 intercambios en la sección Repetidas", meta: 3, recompensa: 300, tipo: "canjes" },
-      { id: "canje_10", titulo: "Rey del mercado", desc: "Realiza 10 intercambios en la sección Repetidas", meta: 10, recompensa: 700, tipo: "canjes" }
+      { id: "canje_3", titulo: "Director deportivo", desc: "Realiza 3 intercambios en la sección Repetidas", meta: 3, recompensa: 300, tipo: "canjes" }
     ];
 
-    // ================= BRILLO DIFERENCIADO POR SECCIÓN ESPECIAL =================
-    const PALETA_BRILLOS_SECCION = [
-      { color: "#facc15", glow: "rgba(250, 204, 21, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(250, 204, 21, 0.36) 50%, transparent 80%)" },
-      { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(56, 189, 248, 0.36) 50%, transparent 80%)" },
-      { color: "#c084fc", glow: "rgba(192, 132, 252, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(192, 132, 252, 0.36) 50%, transparent 80%)" },
-      { color: "#34d399", glow: "rgba(52, 211, 153, 0.40)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(52, 211, 153, 0.34) 50%, transparent 80%)" },
-      { color: "#fb7185", glow: "rgba(251, 113, 133, 0.42)", gradiente: "linear-gradient(125deg, transparent 20%, rgba(251, 113, 133, 0.36) 50%, transparent 80%)" }
-    ];
-
-    const SECCIONES_CON_ESTILO_CSS = ["leyendas", "momentos", "campeones"];
-
-    function normalizarSeccion(valor = "") {
-      return valor
-        .toString()
-        .trim()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "base";
+    // ================= UTILIDADES DE COLORES PARA SOBRES =================
+    function resolverColorSobre(valorColor) {
+      const raw = (valorColor || "").trim();
+      const mapaNombres = {
+        verde: "#157347",
+        esmeralda: "#059669",
+        oro: "#d97706",
+        dorado: "#d97706",
+        rojo: "#c81e2b",
+        azul: "#1d4ed8",
+        cian: "#0284c7",
+        morado: "#6d28d9",
+        violeta: "#7c3aed",
+        galaxy: "#6d28d9",
+        rosa: "#db2777",
+        negro: "#111318",
+        oscuro: "#1e293b",
+        gris: "#475569"
+      };
+      if (!raw) return "#1e293b";
+      if (raw.startsWith("#") || raw.startsWith("rgb")) return raw;
+      return mapaNombres[normalizarTexto(raw)] || "#1e293b";
     }
 
-    function aplicarBrilloSeccion(elemento, rareza, activa = true) {
-      if (!elemento) return;
-      const clave = normalizarSeccion(rareza);
-
-      elemento.classList.remove("carta-brillo-seccion");
-      elemento.style.removeProperty("--seccion-color");
-      elemento.style.removeProperty("--seccion-glow");
-      elemento.style.removeProperty("--seccion-gradiente");
-
-      if (!activa || clave === "base") {
-        delete elemento.dataset.seccion;
-        return;
-      }
-
-      elemento.dataset.seccion = clave;
-      elemento.classList.add("carta-brillo-seccion");
-
-      if (SECCIONES_CON_ESTILO_CSS.includes(clave)) {
-        return;
-      }
-
-      let hash = 0;
-      for (let i = 0; i < clave.length; i++) {
-        hash = clave.charCodeAt(i) + ((hash << 5) - hash);
-      }
-      const tema = PALETA_BRILLOS_SECCION[Math.abs(hash) % PALETA_BRILLOS_SECCION.length];
-
-      elemento.style.setProperty("--seccion-color", tema.color);
-      elemento.style.setProperty("--seccion-glow", tema.glow);
-      elemento.style.setProperty("--seccion-gradiente", tema.gradiente);
+    function obtenerEstiloInlineSobre(colorRaw) {
+      const hex = resolverColorSobre(colorRaw);
+      return `--pack-color: ${hex}; --pack-border: ${hex}; --pack-text: #ffffff;`;
     }
 
-    // ================= SONIDO SINTETIZADO PARA WALKOUT (WEB AUDIO API) =================
+    // ================= SONIDO SINTETIZADO PARA WALKOUT =================
     let audioCtx = null;
 
     function asegurarAudioContext() {
@@ -2862,7 +3003,7 @@
     let cartasFiltradasActuales = [];
     let indiceVisorActual = 0;
     let cartaGirada = false;
-    let visorMostrandoHolo = false;
+    let rarezaVisorActiva = "comun";
     let vistaActual = "album";
     let slotPickerActivo = null;
 
@@ -2873,6 +3014,7 @@
     let filtros = {
       busqueda: "",
       estado: "todas",
+      rarezaVista: "mejor",
       seccion: "todas",
       equipo: "todos",
       pais: "todos",
@@ -2888,14 +3030,31 @@
       };
     }
 
+    function migrarColeccionSiEsNecesario(col) {
+      const resultado = {};
+      if (!col || typeof col !== "object") return resultado;
+      Object.entries(col).forEach(([id, reg]) => {
+        if (!reg || typeof reg !== "object") return;
+        if ("comun" in reg || "plata" in reg || "galaxy" in reg) {
+          resultado[id] = Object.assign(crearRegistroCartaVacio(), reg);
+        } else {
+          const nuevo = crearRegistroCartaVacio();
+          nuevo.comun = Number(reg.normal) || 0;
+          nuevo.holografico = Number(reg.holo) || 0;
+          resultado[id] = nuevo;
+        }
+      });
+      return resultado;
+    }
+
     function cargarEstadoInicial() {
-      const guardado = localStorage.getItem(STORAGE_KEY);
+      const guardado = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("album_futbol_estado_v2");
       if (guardado) {
         try {
           const parsed = JSON.parse(guardado);
           return {
             monedas: typeof parsed.monedas === "number" ? parsed.monedas : CONFIG_JUEGO.generales.monedasIniciales,
-            coleccion: parsed.coleccion || {},
+            coleccion: migrarColeccionSiEsNecesario(parsed.coleccion),
             ultimoSobreGratis: parsed.ultimoSobreGratis || 0,
             hitosReclamados: Array.isArray(parsed.hitosReclamados) ? parsed.hitosReclamados : [],
             misionesReclamadas: Array.isArray(parsed.misionesReclamadas) ? parsed.misionesReclamadas : [],
@@ -2927,50 +3086,71 @@
 
     function obtenerRegistroCarta(id) {
       if (!estadoJuego.coleccion[id]) {
-        estadoJuego.coleccion[id] = { normal: 0, holo: 0 };
+        estadoJuego.coleccion[id] = crearRegistroCartaVacio();
       }
       return estadoJuego.coleccion[id];
     }
 
     function cartaEstaDesbloqueada(id) {
       const reg = estadoJuego.coleccion[id];
-      return Boolean(reg && (reg.normal > 0 || reg.holo > 0));
+      if (!reg) return false;
+      return RAREZAS_ORDEN.some(r => (reg[r.key] || 0) > 0);
     }
 
-    function cartaTieneHolo(id) {
+    function cartaTieneRareza(id, rarezaKey) {
       const reg = estadoJuego.coleccion[id];
-      return Boolean(reg && reg.holo > 0);
+      return Boolean(reg && (reg[rarezaKey] || 0) > 0);
     }
 
-    function esSeccionBase(rareza) {
-      return (rareza || "Base").trim().toLowerCase() === "base";
+    function contarRarezasDesbloqueadasCarta(id) {
+      const reg = estadoJuego.coleccion[id];
+      if (!reg) return 0;
+      return RAREZAS_ORDEN.reduce((acc, r) => acc + ((reg[r.key] || 0) > 0 ? 1 : 0), 0);
     }
 
-    function obtenerPrecioVentaRepetida(carta, esHolo = false) {
-      const rarezaCarta = (carta.rareza || "Base").trim().toLowerCase();
-      const entrada = Object.entries(CONFIG_JUEGO.rarezas || {})
-        .find(([k]) => k.trim().toLowerCase() === rarezaCarta);
-      if (!entrada) return esHolo ? 150 : 20;
-      return esHolo ? entrada[1].ventaHolo : entrada[1].ventaNormal;
+    function obtenerMejorRarezaCarta(id) {
+      const reg = estadoJuego.coleccion[id];
+      if (!reg) return null;
+      for (let i = RAREZAS_ORDEN.length - 1; i >= 0; i--) {
+        const key = RAREZAS_ORDEN[i].key;
+        if ((reg[key] || 0) > 0) return key;
+      }
+      return null;
+    }
+
+    function obtenerTotalCopiasCarta(id) {
+      const reg = estadoJuego.coleccion[id];
+      if (!reg) return 0;
+      return RAREZAS_ORDEN.reduce((acc, r) => acc + (reg[r.key] || 0), 0);
+    }
+
+    function esSeccionBase(seccion) {
+      return (seccion || "Base").trim().toLowerCase() === "base";
+    }
+
+    function obtenerPrecioVentaRepetida(carta, rarezaKey) {
+      const sec = (carta.seccion || "Base").trim().toLowerCase();
+      const entradaSec = Object.entries(CONFIG_JUEGO.seccionesVenta || {})
+        .find(([k]) => k.trim().toLowerCase() === sec);
+      const baseSeccion = entradaSec ? Number(entradaSec[1]) : 25;
+      const mult = Number(CONFIG_JUEGO.multiplicadoresRareza[rarezaKey]) || (RAREZA_MAPA[rarezaKey]?.multVentaDefecto || 1);
+      return Math.max(5, Math.round(baseSeccion * mult));
     }
 
     function contarRepetidasDetalle() {
-      let base = 0;
-      let especiales = 0;
-      let holo = 0;
+      const conteo = { comun: 0, plata: 0, oro: 0, holografico: 0, dark: 0, galaxy: 0, total: 0 };
       const mapaCartas = {};
       COLECCION_CARTAS.forEach(c => { mapaCartas[c.id] = c; });
 
       Object.entries(estadoJuego.coleccion).forEach(([id, reg]) => {
-        const c = mapaCartas[id];
-        if (!c) return;
-        const repN = Math.max(0, (reg.normal || 0) - 1);
-        const repH = Math.max(0, (reg.holo || 0) - 1);
-        if (esSeccionBase(c.rareza)) base += repN;
-        else especiales += repN;
-        holo += repH;
+        if (!mapaCartas[id]) return;
+        RAREZAS_ORDEN.forEach(r => {
+          const rep = Math.max(0, (reg[r.key] || 0) - 1);
+          conteo[r.key] += rep;
+          conteo.total += rep;
+        });
       });
-      return { base, especiales, holo, total: base + especiales + holo };
+      return conteo;
     }
 
     function calcularMetricasOnce() {
@@ -2979,7 +3159,8 @@
 
       let alineados = 0;
       let quimica = 0;
-      let holosEnOnce = 0;
+      let especialesEnOnce = 0;
+      let bonusRarezas = 0;
       const clubesPorSlot = {};
 
       SLOTS_ONCE_DEF.forEach(def => {
@@ -2988,7 +3169,10 @@
         if (!carta) return;
 
         alineados++;
-        if (cartaTieneHolo(carta.id)) holosEnOnce++;
+        const mejor = obtenerMejorRarezaCarta(carta.id) || "comun";
+        if (["oro", "holografico", "dark", "galaxy"].includes(mejor)) especialesEnOnce++;
+        bonusRarezas += RAREZA_MAPA[mejor]?.ratingBonus || 0;
+
         if (carta.posicion === def.pos) quimica += 6;
         clubesPorSlot[def.slot] = carta.equipo;
       });
@@ -3011,9 +3195,9 @@
       quimica = Math.min(100, quimica);
       const valoracion = alineados === 0
         ? 0
-        : Math.min(99, Math.round(68 + (alineados / 11) * 14 + (quimica / 100) * 10 + holosEnOnce * 1.2));
+        : Math.min(99, Math.round(68 + (alineados / 11) * 13 + (quimica / 100) * 9 + bonusRarezas * 0.45));
 
-      return { alineados, quimica, holosEnOnce, valoracion };
+      return { alineados, quimica, especialesEnOnce, valoracion };
     }
 
     function contarGruposCompletos(campo) {
@@ -3103,7 +3287,7 @@
         const nombre = obtenerCampoFila(obj, ["nombre"]);
         const posicion = obtenerCampoFila(obj, ["posicion", "posición"]).toUpperCase();
         const equipo = obtenerCampoFila(obj, ["equipo"], "Sin Equipo");
-        const rareza = obtenerCampoFila(obj, ["rareza", "seccion", "sección"], "Base");
+        const seccion = obtenerCampoFila(obj, ["seccion", "sección", "rareza"], "Base");
         const nacionalidad = obtenerCampoFila(obj, ["nacionalidad", "pais", "país"]);
         const bandera = obtenerCampoFila(obj, ["bandera"]);
         const escudo = obtenerCampoFila(obj, ["escudo"]);
@@ -3114,7 +3298,7 @@
           nombre,
           posicion,
           equipo,
-          rareza,
+          seccion,
           nacionalidad,
           bandera,
           escudo,
@@ -3123,29 +3307,34 @@
       }).filter(c => c.id !== "" && c.nombre !== "");
     }
 
-    function parsearPorcentaje(valor, defecto = 0.01) {
-      if (valor === undefined || valor === null || valor === "") return defecto;
-      const num = parseFloat(String(valor).replace("%", "").replace(",", "."));
-      return isNaN(num) ? defecto : num / 100;
-    }
-
-    function parsearMapaProbabilidades(texto) {
+    function parsearMapaPesos(texto, defectoObj) {
       const mapa = {};
-      if (!texto) return { Base: 100 };
+      if (!texto) return Object.assign({}, defectoObj);
       texto.split(/[,;]+/).forEach(par => {
         const [clave, val] = par.split(":");
         if (clave && val !== undefined) {
-          mapa[clave.trim()] = parseFloat(val.trim().replace(",", ".")) || 0;
+          mapa[clave.trim()] = parseFloat(val.trim().replace("%", "").replace(",", ".")) || 0;
         }
       });
-      return Object.keys(mapa).length > 0 ? mapa : { Base: 100 };
+      return Object.keys(mapa).length > 0 ? mapa : Object.assign({}, defectoObj);
+    }
+
+    function parsearMapaRarezasPesos(texto) {
+      const bruto = parsearMapaPesos(texto, { comun: 70, plata: 18, oro: 8, holografico: 2.5, dark: 1.2, galaxy: 0.3 });
+      const normalizado = {};
+      Object.entries(bruto).forEach(([k, v]) => {
+        const rk = normalizarKeyRareza(k);
+        normalizado[rk] = (normalizado[rk] || 0) + v;
+      });
+      return normalizado;
     }
 
     function parsearConfigCSV(textoCSV) {
       const filas = parsearTablaCSV(textoCSV);
       let bloqueActual = "";
 
-      const rarezas = {};
+      const multiplicadores = {};
+      const seccionesVenta = {};
       const sobres = [];
       const intercambios = [];
 
@@ -3155,6 +3344,7 @@
 
         if (colA === "GENERALES") { bloqueActual = "GENERALES"; return; }
         if (colA === "TABLA_RAREZAS") { bloqueActual = "RAREZAS"; return; }
+        if (colA === "TABLA_SECCIONES") { bloqueActual = "SECCIONES"; return; }
         if (colA === "TABLA_SOBRES") { bloqueActual = "SOBRES"; return; }
         if (colA === "TABLA_INTERCAMBIOS") { bloqueActual = "INTERCAMBIOS"; return; }
 
@@ -3166,48 +3356,91 @@
           else if (k.includes("carta equipo")) CONFIG_JUEGO.generales.monedasPorCartaEquipo = Number(val) || 15;
           else if (k.includes("carta seccion")) CONFIG_JUEGO.generales.monedasPorCartaSeccion = Number(val) || 25;
           else if (k.includes("carta pais") || k.includes("carta país")) CONFIG_JUEGO.generales.monedasPorCartaPais = Number(val) || 20;
-          else if (k.includes("bonus holo")) CONFIG_JUEGO.generales.bonusHoloPorCartaEquipo = Number(val) || 0;
+          else if (k.includes("bonus galaxy") || k.includes("bonus holo")) CONFIG_JUEGO.generales.bonusGalaxyPorCartaEquipo = Number(val) || 0;
           else if (k.includes("sobre automatico por seccion")) CONFIG_JUEGO.generales.sobreAutomaticoPorSeccion = val.toUpperCase() === "SI";
           else if (k.includes("precio sobre automatico")) CONFIG_JUEGO.generales.precioSobreAutomatico = Number(val) || 350;
           else if (k.includes("cartas sobre automatico")) CONFIG_JUEGO.generales.cartasSobreAutomatico = Number(val) || 3;
-          else if (k.includes("prob holo sobre automatico")) CONFIG_JUEGO.generales.probHoloSobreAutomatico = parsearPorcentaje(val, 0.03);
+          else if (k.includes("prob rarezas sobre automatico")) {
+            CONFIG_JUEGO.generales.probRarezasSobreAutomatico = parsearMapaRarezasPesos(val);
+          }
         }
 
         if (bloqueActual === "RAREZAS") {
-          rarezas[colA] = {
-            ventaNormal: Number(fila[1]) || 20,
-            ventaHolo: Number(fila[2]) || 150
-          };
+          const rk = normalizarKeyRareza(colA);
+          multiplicadores[rk] = parseFloat(String(fila[1] || "1").replace(",", ".")) || 1;
+        }
+
+        if (bloqueActual === "SECCIONES") {
+          seccionesVenta[colA] = Number(fila[1]) || 25;
         }
 
         if (bloqueActual === "SOBRES") {
-          sobres.push({
-            id: colA,
-            nombre: fila[1] || colA,
-            precio: Number(fila[2]) || 0,
-            cantidadCartas: Number(fila[3]) || 3,
-            esGratis: (fila[4] || "").toUpperCase() === "SI",
-            soloRareza: (fila[5] || "").trim(),
-            probHolo: parsearPorcentaje(fila[6], 0.01),
-            probabilidades: parsearMapaProbabilidades(fila[7]),
-            descripcion: fila[8] || ""
-          });
+          // Soporta formato nuevo de 11 columnas o antiguo de 9 columnas
+          const tieneColumnaEtiqueta = fila.length >= 10;
+          if (tieneColumnaEtiqueta) {
+            sobres.push({
+              id: colA,
+              etiquetaTop: (fila[1] || "EDICIÓN 26/27").trim(),
+              nombre: (fila[2] || colA).trim(),
+              precio: Number(fila[3]) || 0,
+              cantidadCartas: Number(fila[4]) || 3,
+              esGratis: (fila[5] || "").toUpperCase() === "SI",
+              color: (fila[6] || "#1e293b").trim(),
+              soloSeccion: (fila[7] || "").trim(),
+              probSecciones: parsearMapaPesos(fila[8], { Base: 100 }),
+              probRarezas: parsearMapaRarezasPesos(fila[9]),
+              descripcion: (fila[10] || "").trim()
+            });
+          } else {
+            sobres.push({
+              id: colA,
+              etiquetaTop: "EDICIÓN 26/27",
+              nombre: (fila[1] || colA).trim(),
+              precio: Number(fila[2]) || 0,
+              cantidadCartas: Number(fila[3]) || 3,
+              esGratis: (fila[4] || "").toUpperCase() === "SI",
+              color: "#1e293b",
+              soloSeccion: (fila[5] || "").trim(),
+              probSecciones: parsearMapaPesos(fila[7], { Base: 100 }),
+              probRarezas: { comun: 70, plata: 18, oro: 8, holografico: 2.5, dark: 1.2, galaxy: 0.3 },
+              descripcion: (fila[8] || "").trim()
+            });
+          }
         }
 
         if (bloqueActual === "INTERCAMBIOS") {
-          intercambios.push({
-            id: colA,
-            titulo: fila[1] || colA,
-            coste: Number(fila[2]) || 3,
-            consumeRareza: (fila[3] || "CUALQUIERA").trim(),
-            premioTipo: (fila[4] || "CARTA_NUEVA").trim(),
-            detallePremio: (fila[5] || "Base").trim(),
-            descripcion: fila[6] || ""
-          });
+          if (fila.length >= 8) {
+            intercambios.push({
+              id: colA,
+              titulo: (fila[1] || colA).trim(),
+              coste: Number(fila[2]) || 3,
+              consumeSeccion: (fila[3] || "CUALQUIERA").trim(),
+              consumeRareza: (fila[4] || "CUALQUIERA").trim(),
+              premioTipo: (fila[5] || "CARTA_NUEVA").trim(),
+              detallePremio: (fila[6] || "comun").trim(),
+              descripcion: (fila[7] || "").trim()
+            });
+          } else {
+            intercambios.push({
+              id: colA,
+              titulo: (fila[1] || colA).trim(),
+              coste: Number(fila[2]) || 3,
+              consumeSeccion: (fila[3] || "CUALQUIERA").trim(),
+              consumeRareza: "CUALQUIERA",
+              premioTipo: (fila[4] || "CARTA_NUEVA").trim(),
+              detallePremio: (fila[5] || "comun").trim(),
+              descripcion: (fila[6] || "").trim()
+            });
+          }
         }
       });
 
-      if (Object.keys(rarezas).length > 0) CONFIG_JUEGO.rarezas = rarezas;
+      if (Object.keys(multiplicadores).length > 0) {
+        CONFIG_JUEGO.multiplicadoresRareza = Object.assign(CONFIG_JUEGO.multiplicadoresRareza, multiplicadores);
+      }
+      if (Object.keys(seccionesVenta).length > 0) {
+        CONFIG_JUEGO.seccionesVenta = Object.assign(CONFIG_JUEGO.seccionesVenta, seccionesVenta);
+      }
       if (sobres.length > 0) CONFIG_JUEGO.sobres = sobres;
       if (intercambios.length > 0) CONFIG_JUEGO.intercambios = intercambios;
     }
@@ -3232,12 +3465,10 @@
       gridAlbum.innerHTML = "<p style='color:var(--ink-muted); grid-column: 1/-1;'>Cargando colección y configuración desde Google Sheets...</p>";
       try {
         const respCartas = await fetch(URL_CSV_CARTAS, { cache: "no-store" });
-        if (!respCartas.ok) {
-          throw new Error(`HTTP ${respCartas.status} al leer la hoja de cartas`);
-        }
+        if (!respCartas.ok) throw new Error(`HTTP ${respCartas.status} al leer la hoja de cartas`);
         const textoCartas = await respCartas.text();
         if (textoCartas.trim().startsWith("<!DOCTYPE") || textoCartas.trim().startsWith("<html")) {
-          throw new Error("El enlace de cartas devolvió una página HTML en lugar de CSV. Revisa que la pestaña esté publicada como CSV.");
+          throw new Error("El enlace de cartas devolvió HTML en lugar de CSV.");
         }
 
         COLECCION_CARTAS = parsearCartasCSV(textoCartas);
@@ -3255,14 +3486,11 @@
               }
             }
           } catch (errCfg) {
-            console.warn("No se pudo cargar Config externa, usando configuración por defecto:", errCfg);
+            console.warn("Usando configuración por defecto:", errCfg);
           }
         }
 
-        if (
-          !localStorage.getItem(STORAGE_KEY) &&
-          estadoJuego.stats.sobresAbiertos === 0
-        ) {
+        if (!localStorage.getItem(STORAGE_KEY) && !localStorage.getItem("album_futbol_estado_v2") && estadoJuego.stats.sobresAbiertos === 0) {
           estadoJuego.monedas = CONFIG_JUEGO.generales.monedasIniciales;
         }
 
@@ -3289,21 +3517,23 @@
     function obtenerCatalogoSobres() {
       const lista = [...CONFIG_JUEGO.sobres];
       if (CONFIG_JUEGO.generales.sobreAutomaticoPorSeccion) {
-        const secciones = [...new Set(COLECCION_CARTAS.map(c => c.rareza))]
-          .filter(r => r && !esSeccionBase(r));
+        const secciones = [...new Set(COLECCION_CARTAS.map(c => c.seccion))]
+          .filter(s => s && !esSeccionBase(s));
 
         secciones.forEach(sec => {
-          const yaExiste = lista.some(s => (s.soloRareza || "").toLowerCase() === sec.toLowerCase());
+          const yaExiste = lista.some(s => (s.soloSeccion || "").toLowerCase() === sec.toLowerCase());
           if (!yaExiste) {
             lista.push({
               id: `auto-${sec.toLowerCase().replace(/\s+/g, "-")}`,
+              etiquetaTop: `SECCIÓN ${sec.toUpperCase()}`,
               nombre: `Sobre ${sec}`,
               precio: CONFIG_JUEGO.generales.precioSobreAutomatico,
               cantidadCartas: CONFIG_JUEGO.generales.cartasSobreAutomatico,
               esGratis: false,
-              soloRareza: sec,
-              probHolo: CONFIG_JUEGO.generales.probHoloSobreAutomatico,
-              probabilidades: { [sec]: 100 },
+              color: "#4338ca",
+              soloSeccion: sec,
+              probSecciones: { [sec]: 100 },
+              probRarezas: CONFIG_JUEGO.generales.probRarezasSobreAutomatico,
               descripcion: `${CONFIG_JUEGO.generales.cartasSobreAutomatico} cromos exclusivos de la sección ${sec}.`
             });
           }
@@ -3312,18 +3542,21 @@
       return lista;
     }
 
-    function obtenerClaseVisualSobre(sobre) {
-      if (sobre.esGratis) return "gratis";
-      if (sobre.id.toLowerCase().includes("oro")) return "oro";
-      if (sobre.soloRareza && !esSeccionBase(sobre.soloRareza)) return "especial";
-      return "";
-    }
-
-    function formatearTextoProbabilidades(sobre) {
-      if (sobre.soloRareza) return `100% ${sobre.soloRareza}`;
-      const entradas = Object.entries(sobre.probabilidades || {}).filter(([, v]) => v > 0);
+    function formatearTextoSeccionesSobre(sobre) {
+      if (sobre.soloSeccion) return `100% ${sobre.soloSeccion}`;
+      const entradas = Object.entries(sobre.probSecciones || {}).filter(([, v]) => v > 0);
       if (entradas.length === 0) return "Variado";
       return entradas.map(([k, v]) => `${k} ${v}%`).join(" · ");
+    }
+
+    function formatearTextoRarezasSobre(sobre) {
+      const probs = sobre.probRarezas || {};
+      const partes = [];
+      RAREZAS_ORDEN.forEach(r => {
+        const val = Number(probs[r.key]) || 0;
+        if (val > 0) partes.push(`${r.nombre} ${val}%`);
+      });
+      return partes.length > 0 ? partes.join(" · ") : "Estándar";
     }
 
     function renderizarTienda() {
@@ -3332,34 +3565,33 @@
       const horasCooldown = CONFIG_JUEGO.generales.cooldownSobreGratisHoras;
 
       document.getElementById("subtitulo-tienda").textContent =
-        `Compra sobres con tus monedas o reclama el sobre gratuito cada ${horasCooldown} horas. Nunca salen dos jugadores repetidos en el mismo sobre.`;
+        `Compra sobres con tus monedas o reclama el sobre gratuito cada ${horasCooldown} horas. Cada carta sortea primero su sección y después su rareza.`;
 
       grid.innerHTML = "";
 
       catalogo.forEach(sobre => {
-        const claseVisual = obtenerClaseVisualSobre(sobre);
-        const probHoloPct = Math.round(sobre.probHolo * 1000) / 10;
-        const tituloColor = claseVisual === "oro" ? "color:#b45309;" : claseVisual === "especial" ? "color:var(--accent-indigo);" : "";
-        const btnClase = sobre.esGratis ? "btn-green" : claseVisual === "oro" ? "btn-gold" : claseVisual === "especial" ? "btn-indigo" : "btn-dark";
+        const estiloColor = obtenerEstiloInlineSobre(sobre.color);
+        const colorHex = resolverColorSobre(sobre.color);
 
         const card = document.createElement("div");
-        card.className = `sobre-escaparate ${claseVisual}`;
+        card.className = "sobre-escaparate";
+        card.style = estiloColor;
         card.innerHTML = `
-          <div class="sobre-fisico ${claseVisual}">
-            <span class="sobre-fisico-top">${sobre.esGratis ? `Cortesía ${horasCooldown}H` : sobre.soloRareza ? sobre.soloRareza : "Edición 26/27"}</span>
+          <div class="sobre-fisico" style="${estiloColor}">
+            <span class="sobre-fisico-top">${sobre.etiquetaTop || "EDICIÓN 26/27"}</span>
             <div class="sobre-fisico-nombre">${sobre.nombre.replace(/\s+/, "<br>")}</div>
             <span class="sobre-fisico-badge">${sobre.cantidadCartas} CROMOS</span>
           </div>
           <div style="width: 100%;">
-            <h3 style="font-size: 1.5rem; font-weight: 700; text-transform: uppercase; ${tituloColor}">${sobre.nombre}</h3>
+            <h3 style="font-size: 1.55rem; font-weight: 700; text-transform: uppercase; color: ${colorHex};">${sobre.nombre}</h3>
             <p style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 3px;">${sobre.descripcion || ""}</p>
             <ul class="sobre-ficha-datos tabular" style="margin-top: 12px;">
-              <li><span>Contenido</span><strong>${sobre.cantidadCartas} cromos</strong></li>
-              <li><span>Secciones</span><strong>${formatearTextoProbabilidades(sobre)}</strong></li>
-              <li><span>Prob. Holográfica</span><strong style="${probHoloPct > 1 ? "color:#db2777;" : ""}">${probHoloPct}% por carta</strong></li>
+              <li class="fila-linea"><span>Contenido</span><strong>${sobre.cantidadCartas} cromos</strong></li>
+              <li><span>Prob. Secciones</span><strong>${formatearTextoSeccionesSobre(sobre)}</strong></li>
+              <li><span>Prob. Rarezas</span><strong>${formatearTextoRarezasSobre(sobre)}</strong></li>
             </ul>
           </div>
-          <button data-comprar-sobre="${sobre.id}" class="${btnClase}" style="width: 100%; padding: 11px;">
+          <button data-comprar-sobre="${sobre.id}" class="btn-custom-pack" style="${estiloColor} width: 100%; padding: 11px;">
             ${sobre.esGratis ? "Reclamar Gratis" : `Comprar por ${sobre.precio} monedas`}
           </button>
         `;
@@ -3368,11 +3600,10 @@
         grid.appendChild(card);
       });
 
-      const seccionesActivas = [...new Set(COLECCION_CARTAS.map(c => c.rareza).filter(Boolean))];
+      const seccionesActivas = [...new Set(COLECCION_CARTAS.map(c => c.seccion).filter(Boolean))];
       const nota = document.getElementById("nota-editorial-tienda");
-      if (seccionesActivas.length > 0) {
-        nota.innerHTML = `<strong>Secciones activas en esta colección:</strong> ${seccionesActivas.map(s => `<strong>${s}</strong>`).join(", ")}. Cada sección especial tiene su propio brillo y cada cromo cuenta con una variante <strong>Holográfica</strong> con presentación en pantalla completa al abrir el sobre.`;
-      }
+      nota.innerHTML = `<strong>Secciones detectadas:</strong> ${seccionesActivas.map(s => `<strong>${s}</strong>`).join(", ") || "Base"}.<br>
+      <strong>6 Rarezas disponibles en cada carta (de mayor a menor probabilidad):</strong> Común → Plata → Oro → Holográfico → Dark → Galaxy.`;
 
       actualizarBarraSuperior();
     }
@@ -3426,7 +3657,7 @@
 
     // ================= FILTROS Y RENDERIZADO DEL ÁLBUM =================
     function poblarSelectoresFiltros() {
-      const secciones = [...new Set(COLECCION_CARTAS.map(c => c.rareza).filter(Boolean))];
+      const secciones = [...new Set(COLECCION_CARTAS.map(c => c.seccion).filter(Boolean))];
       const equipos = [...new Set(COLECCION_CARTAS.map(c => c.equipo))].sort((a, b) => a.localeCompare(b, "es"));
       const paises = [...new Set(COLECCION_CARTAS.map(c => c.nacionalidad).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
       const ordenPos = { POR: 1, DEF: 2, MED: 3, DEL: 4 };
@@ -3468,19 +3699,21 @@
       gridAlbum.innerHTML = "";
 
       const textoBusq = normalizarTexto(filtros.busqueda);
+      const vistaRareza = filtros.rarezaVista; // "mejor" o una rareza concreta
 
       cartasFiltradasActuales = COLECCION_CARTAS.filter(carta => {
         const reg = obtenerRegistroCarta(carta.id);
-        const desbloqueada = reg.normal > 0 || reg.holo > 0;
-        const esHolo = reg.holo > 0;
-        const repetidasCarta = Math.max(0, reg.normal - 1) + Math.max(0, reg.holo - 1);
+        const tieneAlguna = cartaEstaDesbloqueada(carta.id);
+        const tieneLaDeVista = vistaRareza === "mejor" ? tieneAlguna : (reg[vistaRareza] || 0) > 0;
+        const numVariantes = contarRarezasDesbloqueadasCarta(carta.id);
+        const repetidasTotalesCarta = RAREZAS_ORDEN.reduce((acc, r) => acc + Math.max(0, (reg[r.key] || 0) - 1), 0);
 
-        if (filtros.estado === "conseguidas" && !desbloqueada) return false;
-        if (filtros.estado === "faltantes" && desbloqueada) return false;
-        if (filtros.estado === "holos" && !esHolo) return false;
-        if (filtros.estado === "repetidas" && repetidasCarta === 0) return false;
+        if (filtros.estado === "conseguidas" && !tieneLaDeVista) return false;
+        if (filtros.estado === "faltantes" && tieneLaDeVista) return false;
+        if (filtros.estado === "completas6" && numVariantes < 6) return false;
+        if (filtros.estado === "repetidas" && repetidasTotalesCarta === 0) return false;
 
-        if (filtros.seccion !== "todas" && carta.rareza !== filtros.seccion) return false;
+        if (filtros.seccion !== "todas" && carta.seccion !== filtros.seccion) return false;
         if (filtros.equipo !== "todos" && carta.equipo !== filtros.equipo) return false;
         if (filtros.pais !== "todos" && carta.nacionalidad !== filtros.pais) return false;
         if (filtros.posicion !== "todas" && carta.posicion !== filtros.posicion) return false;
@@ -3491,19 +3724,24 @@
             normalizarTexto(carta.equipo).includes(textoBusq) ||
             normalizarTexto(carta.nacionalidad).includes(textoBusq) ||
             normalizarTexto(carta.codigo).includes(textoBusq) ||
-            normalizarTexto(carta.rareza).includes(textoBusq);
+            normalizarTexto(carta.seccion).includes(textoBusq);
           if (!coincidencia) return false;
         }
 
         return true;
       });
 
+      const nombreVistaTxt = vistaRareza === "mejor"
+        ? "Mejor rareza"
+        : `Colección ${RAREZA_MAPA[vistaRareza]?.nombre || vistaRareza}`;
+
       document.getElementById("texto-resultados-filtro").textContent =
-        `Mostrando ${cartasFiltradasActuales.length} de ${COLECCION_CARTAS.length} cromos`;
+        `Mostrando ${cartasFiltradasActuales.length} de ${COLECCION_CARTAS.length} cromos (${nombreVistaTxt})`;
 
       const hayFiltrosActivos =
         filtros.busqueda !== "" ||
         filtros.estado !== "todas" ||
+        filtros.rarezaVista !== "mejor" ||
         filtros.seccion !== "todas" ||
         filtros.equipo !== "todos" ||
         filtros.pais !== "todos" ||
@@ -3518,31 +3756,38 @@
 
       cartasFiltradasActuales.forEach((carta, idx) => {
         const reg = obtenerRegistroCarta(carta.id);
-        const desbloqueada = reg.normal > 0 || reg.holo > 0;
-        const esHolo = reg.holo > 0;
-        const totalCopias = reg.normal + reg.holo;
-        const esSeccionEspecial = desbloqueada && !esSeccionBase(carta.rareza);
+        const rarezaMostrada = vistaRareza === "mejor" ? obtenerMejorRarezaCarta(carta.id) : ((reg[vistaRareza] || 0) > 0 ? vistaRareza : null);
+        const desbloqueada = Boolean(rarezaMostrada);
+        const totalCopias = obtenerTotalCopiasCarta(carta.id);
+        const variantesConseguidas = contarRarezasDesbloqueadasCarta(carta.id);
 
         const slot = document.createElement("div");
-        slot.className = `slot-carta ${desbloqueada ? "conseguida" : "bloqueada"} ${esHolo ? "es-holo" : ""}`;
+        slot.className = `slot-carta ${desbloqueada ? `conseguida rareza-${rarezaMostrada}` : "bloqueada"}`;
 
         if (desbloqueada) {
+          const infoRareza = RAREZA_MAPA[rarezaMostrada];
+          const badgeRarezaHtml = rarezaMostrada !== "comun"
+            ? `<span class="badge-rareza-grid badge-r-${rarezaMostrada}">${infoRareza.nombre}</span>`
+            : "";
+
           slot.innerHTML = `
             <img src="${carta.imagen}" alt="${carta.nombre}" loading="lazy" draggable="false" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(carta)}'">
             <span class="codigo-estampado">${carta.codigo}</span>
-            ${esSeccionEspecial ? '<div class="seccion-foil"></div>' : ''}
-            ${esHolo ? '<div class="holo-foil-grid"></div><span class="badge-holo-grid">HOLO</span>' : ''}
+            <div class="capa-rareza-fx"></div>
+            ${badgeRarezaHtml}
+            <span class="badge-variantes-grid tabular">${variantesConseguidas}/6</span>
             ${totalCopias > 1 ? `<span class="badge-repetidas-grid tabular">×${totalCopias}</span>` : ''}
           `;
-          aplicarBrilloSeccion(slot, carta.rareza, esSeccionEspecial);
         } else {
+          const sufijoFaltante = vistaRareza !== "mejor" ? `<div style="font-size:0.62rem; color:var(--accent-red); font-weight:800; margin-top:4px; text-transform:uppercase;">Falta ${RAREZA_MAPA[vistaRareza].nombre}</div>` : "";
           slot.innerHTML = `
             <div class="slot-codigo">${carta.codigo}</div>
             <div class="slot-nombre">${carta.nombre}</div>
+            ${sufijoFaltante}
           `;
         }
 
-        slot.addEventListener("click", () => abrirVisor3D(idx));
+        slot.addEventListener("click", () => abrirVisor3D(idx, vistaRareza !== "mejor" ? vistaRareza : null));
         gridAlbum.appendChild(slot);
       });
     }
@@ -3569,6 +3814,11 @@
       });
     });
 
+    document.getElementById("filtro-rareza-vista").addEventListener("change", (e) => {
+      filtros.rarezaVista = e.target.value;
+      renderizarAlbum();
+    });
+
     document.getElementById("filtro-coleccion").addEventListener("change", (e) => {
       filtros.seccion = e.target.value;
       renderizarAlbum();
@@ -3590,9 +3840,10 @@
     });
 
     document.getElementById("btn-reset-filtros").addEventListener("click", () => {
-      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
+      filtros = { busqueda: "", estado: "todas", rarezaVista: "mejor", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
       document.getElementById("buscador-album").value = "";
       document.getElementById("btn-limpiar-busqueda").style.display = "none";
+      document.getElementById("filtro-rareza-vista").value = "mejor";
       document.getElementById("filtro-coleccion").value = "todas";
       document.getElementById("filtro-equipo").value = "todos";
       document.getElementById("filtro-pais").value = "todos";
@@ -3618,8 +3869,9 @@
       if (mision.tipo === "desbloqueadas") {
         return COLECCION_CARTAS.filter(c => cartaEstaDesbloqueada(c.id)).length;
       }
-      if (mision.tipo === "holos") {
-        return COLECCION_CARTAS.filter(c => cartaTieneHolo(c.id)).length;
+      if (mision.tipo.startsWith("rareza_")) {
+        const rk = mision.tipo.replace("rareza_", "");
+        return COLECCION_CARTAS.filter(c => cartaTieneRareza(c.id, rk)).length;
       }
       if (mision.tipo === "sobres") {
         return estadoJuego.stats.sobresAbiertos || 0;
@@ -3636,9 +3888,6 @@
       if (mision.tipo === "once_quimica") {
         return calcularMetricasOnce().quimica;
       }
-      if (mision.tipo === "once_rating") {
-        return calcularMetricasOnce().valoracion;
-      }
       if (mision.tipo === "canjes") {
         return estadoJuego.stats.canjesRealizados || 0;
       }
@@ -3654,14 +3903,18 @@
 
     function actualizarBarraSuperior() {
       let totalDesbloqueadas = 0;
-      let totalHolos = 0;
+      let totalVariantes = 0;
+      let totalGalaxy = 0;
+
       COLECCION_CARTAS.forEach(c => {
         if (cartaEstaDesbloqueada(c.id)) totalDesbloqueadas++;
-        if (cartaTieneHolo(c.id)) totalHolos++;
+        totalVariantes += contarRarezasDesbloqueadasCarta(c.id);
+        if (cartaTieneRareza(c.id, "galaxy")) totalGalaxy++;
       });
 
       document.getElementById("contador-progreso").textContent = `${totalDesbloqueadas} / ${COLECCION_CARTAS.length}`;
-      document.getElementById("contador-holos").textContent = totalHolos;
+      document.getElementById("contador-variantes").textContent = `${totalVariantes} / ${COLECCION_CARTAS.length * 6}`;
+      document.getElementById("contador-galaxy").textContent = totalGalaxy;
       document.getElementById("marcador-monedas").textContent = estadoJuego.monedas;
 
       const rep = contarRepetidasDetalle();
@@ -3716,8 +3969,8 @@
         if (!gruposEquipos[c.equipo]) gruposEquipos[c.equipo] = [];
         gruposEquipos[c.equipo].push(c.id);
 
-        if (!gruposSecciones[c.rareza]) gruposSecciones[c.rareza] = [];
-        gruposSecciones[c.rareza].push(c.id);
+        if (!gruposSecciones[c.seccion]) gruposSecciones[c.seccion] = [];
+        gruposSecciones[c.seccion].push(c.id);
 
         const pais = (c.nacionalidad || "").trim();
         if (pais) {
@@ -3745,13 +3998,13 @@
           hitosGanados.push(`Club completado (${equipo}): +${premio} monedas`);
         }
 
-        if (g.bonusHoloPorCartaEquipo > 0) {
-          const claveHolo = `equipo_holo:${equipo}`;
-          const premioHolo = ids.length * g.bonusHoloPorCartaEquipo;
-          if (!estadoJuego.hitosReclamados.includes(claveHolo) && ids.length > 0 && ids.every(id => cartaTieneHolo(id))) {
-            estadoJuego.hitosReclamados.push(claveHolo);
-            estadoJuego.monedas += premioHolo;
-            hitosGanados.push(`Maestría Holo (${equipo}): +${premioHolo} monedas`);
+        if (g.bonusGalaxyPorCartaEquipo > 0) {
+          const claveGalaxy = `equipo_galaxy:${equipo}`;
+          const premioGal = ids.length * g.bonusGalaxyPorCartaEquipo;
+          if (!estadoJuego.hitosReclamados.includes(claveGalaxy) && ids.length > 0 && ids.every(id => cartaTieneRareza(id, "galaxy"))) {
+            estadoJuego.hitosReclamados.push(claveGalaxy);
+            estadoJuego.monedas += premioGal;
+            hitosGanados.push(`Maestría Galaxy (${equipo}): +${premioGal} monedas`);
           }
         }
       });
@@ -3769,7 +4022,7 @@
       return hitosGanados;
     }
 
-    // ================= APERTURA DE SOBRES Y WALKOUT ESPECTACULAR =================
+    // ================= SORTEO DOBLE (1º SECCIÓN, 2º RAREZA) =================
     function limpiarTemporizadores() {
       temporizadoresActivos.forEach(t => clearTimeout(t));
       temporizadoresActivos = [];
@@ -3781,51 +4034,53 @@
       return id;
     }
 
-    function sortearCartaParaSobre(sobre, idsYaEnSobre) {
-      let candidatas = COLECCION_CARTAS.filter(c => !idsYaEnSobre.includes(c.id));
-      if (candidatas.length === 0) candidatas = [...COLECCION_CARTAS];
-
-      if (sobre.soloRareza) {
-        const filtradas = candidatas.filter(c => c.rareza.toLowerCase() === sobre.soloRareza.toLowerCase());
-        if (filtradas.length > 0) candidatas = filtradas;
-      }
-
-      const grupos = {};
-      candidatas.forEach(c => {
-        const clave = c.rareza || "Base";
-        if (!grupos[clave]) grupos[clave] = [];
-        grupos[clave].push(c);
-      });
-
-      const rarezasDisponibles = Object.keys(grupos);
-      let rarezaElegida = rarezasDisponibles[0];
-
-      const pesos = rarezasDisponibles.map(r => {
-        const entrada = Object.entries(sobre.probabilidades || {})
-          .find(([k]) => k.toLowerCase() === r.toLowerCase());
+    function elegirPorPesos(mapaPesos, clavesDisponibles) {
+      const pesos = clavesDisponibles.map(clave => {
+        const entrada = Object.entries(mapaPesos || {})
+          .find(([k]) => normalizarTexto(k) === normalizarTexto(clave));
         return entrada ? Math.max(0, Number(entrada[1])) : 0;
       });
 
       const sumaPesos = pesos.reduce((acc, p) => acc + p, 0);
-
-      if (sumaPesos > 0) {
-        let ruleta = Math.random() * sumaPesos;
-        for (let i = 0; i < rarezasDisponibles.length; i++) {
-          ruleta -= pesos[i];
-          if (ruleta <= 0) {
-            rarezaElegida = rarezasDisponibles[i];
-            break;
-          }
-        }
-      } else {
-        rarezaElegida = rarezasDisponibles[Math.floor(Math.random() * rarezasDisponibles.length)];
+      if (sumaPesos <= 0) {
+        return clavesDisponibles[Math.floor(Math.random() * clavesDisponibles.length)];
       }
 
-      const poolFinal = grupos[rarezaElegida];
-      const cartaElegida = poolFinal[Math.floor(Math.random() * poolFinal.length)];
-      const esHolo = Math.random() < (sobre.probHolo ?? 0.01);
+      let ruleta = Math.random() * sumaPesos;
+      for (let i = 0; i < clavesDisponibles.length; i++) {
+        ruleta -= pesos[i];
+        if (ruleta <= 0) return clavesDisponibles[i];
+      }
+      return clavesDisponibles[clavesDisponibles.length - 1];
+    }
 
-      return { carta: cartaElegida, esHolo };
+    function sortearCartaParaSobre(sobre, idsYaEnSobre) {
+      let candidatas = COLECCION_CARTAS.filter(c => !idsYaEnSobre.includes(c.id));
+      if (candidatas.length === 0) candidatas = [...COLECCION_CARTAS];
+
+      if (sobre.soloSeccion) {
+        const filtradas = candidatas.filter(c => normalizarTexto(c.seccion) === normalizarTexto(sobre.soloSeccion));
+        if (filtradas.length > 0) candidatas = filtradas;
+      }
+
+      // PASO 1: Sortear Sección (Base, Escudo, Leyendas...)
+      const gruposSeccion = {};
+      candidatas.forEach(c => {
+        const clave = c.seccion || "Base";
+        if (!gruposSeccion[clave]) gruposSeccion[clave] = [];
+        gruposSeccion[clave].push(c);
+      });
+
+      const seccionesDisponibles = Object.keys(gruposSeccion);
+      const seccionElegida = elegirPorPesos(sobre.probSecciones, seccionesDisponibles);
+      const poolSeccion = gruposSeccion[seccionElegida];
+      const cartaElegida = poolSeccion[Math.floor(Math.random() * poolSeccion.length)];
+
+      // PASO 2: Sortear Rareza (Común, Plata, Oro, Holográfico, Dark, Galaxy)
+      const clavesRarezas = RAREZAS_ORDEN.map(r => r.key);
+      const rarezaElegida = elegirPorPesos(sobre.probRarezas, clavesRarezas);
+
+      return { carta: cartaElegida, rarezaKey: rarezaElegida };
     }
 
     function iniciarCompraSobre(tipoId, gratuitoPorCanje = false) {
@@ -3843,7 +4098,7 @@
           estadoJuego.ultimoSobreGratis = Date.now();
         } else {
           if (estadoJuego.monedas < cfg.precio) {
-            alert(`Necesitas ${cfg.precio} monedas. Puedes conseguir más completando objetivos o vendiendo cromos repetidos.`);
+            alert(`Necesitas ${cfg.precio} monedas. Consigue más completando objetivos o vendiendo repetidas.`);
             return;
           }
           estadoJuego.monedas -= cfg.precio;
@@ -3858,20 +4113,12 @@
       resultadosSobreActual = [];
 
       for (let i = 0; i < cantidad; i++) {
-        const { carta: cartaElegida, esHolo } = sortearCartaParaSobre(cfg, idsYaEnSobre);
+        const { carta: cartaElegida, rarezaKey } = sortearCartaParaSobre(cfg, idsYaEnSobre);
         idsYaEnSobre.push(cartaElegida.id);
 
         const reg = obtenerRegistroCarta(cartaElegida.id);
-        let estadoResultado = "";
-
-        if (esHolo) {
-          estadoResultado = reg.holo === 0 ? "nueva-holo" : "repetida-holo";
-          reg.holo = (reg.holo || 0) + 1;
-        } else {
-          const yaTeniaAlguna = reg.normal > 0 || reg.holo > 0;
-          estadoResultado = !yaTeniaAlguna ? "nueva" : "repetida";
-          reg.normal = (reg.normal || 0) + 1;
-        }
+        const esNuevaEstaRareza = (reg[rarezaKey] || 0) === 0;
+        reg[rarezaKey] = (reg[rarezaKey] || 0) + 1;
 
         const preImg = new Image();
         preImg.src = cartaElegida.imagen;
@@ -3882,8 +4129,9 @@
 
         resultadosSobreActual.push({
           carta: cartaElegida,
-          esHolo,
-          estadoResultado
+          rarezaKey,
+          esNueva: esNuevaEstaRareza,
+          tieneWalkout: Boolean(RAREZA_MAPA[rarezaKey]?.walkout)
         });
       }
 
@@ -3897,8 +4145,9 @@
       const faseAbiertas = document.getElementById("fase-cartas-abiertas");
       const visualSobre = document.getElementById("sobre-cerrado-visual");
 
-      const claseSobre = obtenerClaseVisualSobre(cfg);
-      visualSobre.className = `sobre-cerrado-visual ${claseSobre}`;
+      visualSobre.className = "sobre-cerrado-visual";
+      visualSobre.style = obtenerEstiloInlineSobre(cfg.color);
+      document.getElementById("etiqueta-sobre-cerrado").textContent = cfg.etiquetaTop || "COLECCIÓN 26/27";
       document.getElementById("titulo-sobre-cerrado").textContent = cfg.nombre;
 
       faseCerrado.style.display = "block";
@@ -3917,15 +4166,43 @@
 
       programarTimer(() => {
         document.getElementById("fase-sobre-cerrado").style.display = "none";
-        const holosDelSobre = resultadosSobreActual.filter(r => r.esHolo);
+        const walkoutsDelSobre = resultadosSobreActual.filter(r => r.tieneWalkout);
 
-        if (holosDelSobre.length > 0) {
-          ejecutarSecuenciaWalkout(holosDelSobre, 0);
+        if (walkoutsDelSobre.length > 0) {
+          ejecutarSecuenciaWalkout(walkoutsDelSobre, 0);
         } else {
           mostrarFaseResumenSobre();
         }
       }, 520);
     });
+
+    // ================= WALKOUT ADAPTADO A HOLOGRÁFICO / DARK / GALAXY =================
+    function configurarTemaWalkout(rarezaKey) {
+      const escena = document.getElementById("fase-walkout");
+      if (!escena) return;
+      if (rarezaKey === "dark") {
+        escena.style.setProperty("--wk-glow", "rgba(212, 175, 55, 0.35)");
+        escena.style.setProperty("--wk-ray-1", "rgba(212, 175, 55, 0.22)");
+        escena.style.setProperty("--wk-ray-2", "rgba(255, 255, 255, 0.12)");
+        escena.style.setProperty("--wk-ray-3", "rgba(180, 83, 9, 0.24)");
+        escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #090a0f, #1e2028)");
+        escena.style.setProperty("--wk-tag-color", "#facc15");
+      } else if (rarezaKey === "galaxy") {
+        escena.style.setProperty("--wk-glow", "rgba(168, 85, 247, 0.45)");
+        escena.style.setProperty("--wk-ray-1", "rgba(168, 85, 247, 0.3)");
+        escena.style.setProperty("--wk-ray-2", "rgba(56, 189, 248, 0.3)");
+        escena.style.setProperty("--wk-ray-3", "rgba(236, 72, 153, 0.3)");
+        escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #4c1d95, #9333ea, #0284c7)");
+        escena.style.setProperty("--wk-tag-color", "#ffffff");
+      } else {
+        escena.style.setProperty("--wk-glow", "rgba(236, 72, 153, 0.32)");
+        escena.style.setProperty("--wk-ray-1", "rgba(56, 189, 248, 0.25)");
+        escena.style.setProperty("--wk-ray-2", "rgba(244, 114, 182, 0.28)");
+        escena.style.setProperty("--wk-ray-3", "rgba(250, 204, 21, 0.25)");
+        escena.style.setProperty("--wk-tag-bg", "linear-gradient(135deg, #0284c7, #db2777, #eab308)");
+        escena.style.setProperty("--wk-tag-color", "#ffffff");
+      }
+    }
 
     function dispararEfectosImpactoWalkout(conFlash = false, conConfeti = false) {
       const escena = document.getElementById("fase-walkout");
@@ -3987,83 +4264,80 @@
       }
     }
 
-    function ejecutarSecuenciaWalkout(listaHolos, indice) {
-      if (indice >= listaHolos.length) {
+    function ejecutarSecuenciaWalkout(listaWalkouts, indice) {
+      if (indice >= listaWalkouts.length) {
         mostrarFaseResumenSobre();
         return;
       }
 
-      const item = listaHolos[indice];
+      const item = listaWalkouts[indice];
       const c = item.carta;
+      const rInfo = RAREZA_MAPA[item.rarezaKey] || RAREZA_MAPA.holografico;
       const faseWalkout = document.getElementById("fase-walkout");
       const cont = document.getElementById("walkout-contenido-dinamico");
 
+      configurarTemaWalkout(item.rarezaKey);
       faseWalkout.style.display = "flex";
       poblarChispasAmbienteWalkout();
 
-      // ACTO 1: Alerta Holográfica
+      const tagTexto = `${c.seccion.toUpperCase()} · EDICIÓN ${rInfo.nombre.toUpperCase()}`;
+
       reproducirSonidoWalkout("impacto");
       dispararEfectosImpactoWalkout(false, false);
       cont.innerHTML = `
         <div class="walkout-paso-impacto">
-          <div class="walkout-tag-holo">${c.rareza.toUpperCase()} · EDICIÓN HOLOGRÁFICA</div>
+          <div class="walkout-tag-rareza">${tagTexto}</div>
         </div>
       `;
 
-      // ACTO 2: Demarcación
       programarTimer(() => {
         reproducirSonidoWalkout("impacto");
         dispararEfectosImpactoWalkout(false, false);
         cont.innerHTML = `
-          <div class="walkout-tag-holo">${c.rareza.toUpperCase()} · EDICIÓN HOLOGRÁFICA</div>
+          <div class="walkout-tag-rareza">${tagTexto}</div>
           <div class="walkout-paso-impacto" style="margin-top:8px;">
             <div class="walkout-sub-etiqueta">DEMARCACIÓN</div>
-            <div class="walkout-dato-grande">${c.posicion || "JUGADOR"}</div>
+            <div class="walkout-dato-grande">${c.posicion || c.seccion}</div>
           </div>
         `;
-      }, 950);
+      }, 900);
 
-      // ACTO 3: Escudo y Club
       programarTimer(() => {
         reproducirSonidoWalkout("impacto");
         dispararEfectosImpactoWalkout(false, false);
         cont.innerHTML = `
-          <div class="walkout-tag-holo">${c.rareza.toUpperCase()} · EDICIÓN HOLOGRÁFICA</div>
+          <div class="walkout-tag-rareza">${tagTexto}</div>
           <div class="walkout-paso-impacto" style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:6px;">
             ${c.escudo ? `<div class="walkout-escudo-halo"><img src="${c.escudo}" alt="${c.equipo}" onerror="this.parentElement.style.display='none'"></div>` : ""}
             <div class="walkout-sub-etiqueta">CLUB</div>
             <div class="walkout-dato-grande" style="font-size:clamp(2.4rem, 7vw, 3.6rem);">${c.equipo}</div>
           </div>
         `;
-      }, 1950);
+      }, 1850);
 
-      // ACTO 4: Explosión de luz, carta completa y confeti
       programarTimer(() => {
         reproducirSonidoWalkout("explosion");
         dispararEfectosImpactoWalkout(true, true);
         cont.innerHTML = `
-          <div class="walkout-tag-holo">${item.estadoResultado === "nueva-holo" ? "★ NUEVO HOLOGRÁFICO ★" : "HOLOGRÁFICO REPETIDO"}</div>
+          <div class="walkout-tag-rareza">${item.esNueva ? `★ NUEVO ${rInfo.nombre.toUpperCase()} ★` : `${rInfo.nombre.toUpperCase()} REPETIDO`}</div>
           <div class="walkout-carta-stage">
-            <div id="walkout-carta-box-activa" class="walkout-carta-box">
+            <div class="walkout-carta-box rareza-${item.rarezaKey}">
               <img src="${c.imagen}" alt="${c.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(c)}'">
               <span class="codigo-estampado">${c.codigo}</span>
-              ${!esSeccionBase(c.rareza) ? '<div class="seccion-foil"></div>' : ''}
-              <div class="holo-foil-grid"></div>
-              <div class="walkout-haz-carta"></div>
+              <div class="capa-rareza-fx"></div>
             </div>
           </div>
           <h2 class="walkout-nombre-jugador">${c.nombre}</h2>
-          <div class="walkout-subinfo-jugador">${c.codigo} · ${c.equipo} · ${c.posicion} · ${c.rareza}</div>
+          <div class="walkout-subinfo-jugador">${c.codigo} · ${c.equipo} · ${rInfo.nombre.toUpperCase()}</div>
           <button id="btn-siguiente-walkout" class="btn-gold" style="margin-top:6px; padding:11px 22px; font-size:0.86rem;">
-            ${indice + 1 < listaHolos.length ? "Siguiente presentación →" : "Ver todos los cromos"}
+            ${indice + 1 < listaWalkouts.length ? "Siguiente presentación →" : "Ver todos los cromos"}
           </button>
         `;
-        aplicarBrilloSeccion(document.getElementById("walkout-carta-box-activa"), c.rareza, !esSeccionBase(c.rareza));
         document.getElementById("btn-siguiente-walkout").addEventListener("click", () => {
           limpiarTemporizadores();
-          ejecutarSecuenciaWalkout(listaHolos, indice + 1);
+          ejecutarSecuenciaWalkout(listaWalkouts, indice + 1);
         });
-      }, 3050);
+      }, 2900);
     }
 
     document.getElementById("btn-saltar-walkout").addEventListener("click", () => {
@@ -4076,54 +4350,43 @@
       grid.innerHTML = "";
 
       let nuevasCount = 0;
-      let holosCount = 0;
       let repCount = 0;
 
       resultadosSobreActual.forEach((item, idx) => {
-        if (item.esHolo) holosCount++;
-        if (item.estadoResultado === "nueva" || item.estadoResultado === "nueva-holo") nuevasCount++;
+        if (item.esNueva) nuevasCount++;
         else repCount++;
 
         const c = item.carta;
-        const esEspecial = !esSeccionBase(c.rareza);
+        const rInfo = RAREZA_MAPA[item.rarezaKey] || RAREZA_MAPA.comun;
         const cardWrap = document.createElement("div");
         cardWrap.className = "carta-sobre-item";
 
         let textoBadge = "";
         let claseBadge = "";
-        if (item.estadoResultado === "nueva-holo") {
-          textoBadge = "NUEVO HOLO";
-          claseBadge = "estado-holo";
-        } else if (item.estadoResultado === "repetida-holo") {
-          textoBadge = "HOLO REP. (+1)";
-          claseBadge = "estado-holo";
-        } else if (item.estadoResultado === "nueva") {
-          textoBadge = `NUEVO · ${c.rareza.toUpperCase()}`;
-          claseBadge = "estado-nueva";
+        if (item.esNueva) {
+          textoBadge = `NUEVO · ${rInfo.nombre}`;
+          claseBadge = item.tieneWalkout ? "estado-especial" : "estado-nueva";
         } else {
-          textoBadge = "REPETIDO (+1)";
+          textoBadge = `REP. ${rInfo.nombre} (+1)`;
           claseBadge = "estado-repetida";
         }
 
-        const yaRevelada = item.esHolo;
+        const yaRevelada = item.tieneWalkout;
 
         cardWrap.innerHTML = `
           <div class="carta-sobre-flip ${yaRevelada ? "revelada" : ""}" id="flip-sobre-${idx}">
-            <div class="sobre-cara sobre-dorso ${item.esHolo ? "es-holo-dorso" : ""}">
+            <div class="sobre-cara sobre-dorso ${item.tieneWalkout ? "dorso-especial" : ""}">
               <span style="font-size:0.65rem; font-weight:800; letter-spacing:0.12em; color:#9ca3af;">COLECCIÓN 26/27</span>
               <span style="font-size:0.75rem; font-weight:700; color:#e5e7eb; margin-top:8px;">Pulsa para girar</span>
             </div>
-            <div class="sobre-cara sobre-frente ${item.esHolo ? "es-holo-frente" : ""}" id="frente-sobre-${idx}">
+            <div class="sobre-cara sobre-frente rareza-${item.rarezaKey}">
               <img src="${c.imagen}" alt="${c.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(c)}'">
               <span class="codigo-estampado">${c.codigo}</span>
-              ${esEspecial ? '<div class="seccion-foil"></div>' : ''}
-              ${item.esHolo ? '<div class="holo-foil-grid"></div>' : ''}
+              <div class="capa-rareza-fx"></div>
             </div>
           </div>
           <span class="estado-carta-sobre ${claseBadge} ${yaRevelada ? "visible" : ""}" id="badge-sobre-${idx}">${textoBadge}</span>
         `;
-
-        aplicarBrilloSeccion(cardWrap.querySelector(`#frente-sobre-${idx}`), c.rareza, esEspecial);
 
         cardWrap.querySelector(".carta-sobre-flip").addEventListener("click", () => {
           revelarCartaIndividualSobre(idx);
@@ -4133,7 +4396,7 @@
       });
 
       document.getElementById("resumen-sobre-monedas").textContent =
-        `Nuevos: ${nuevasCount} · Holográficos: ${holosCount} · A repetidas: ${repCount}`;
+        `Nuevas variantes: ${nuevasCount} · A repetidas: ${repCount}`;
 
       const bannerHitos = document.getElementById("banner-hitos-sobre");
       bannerHitos.innerHTML = hitosGanados.map(h => `<div class="hito-pill">${h}</div>`).join("");
@@ -4177,9 +4440,9 @@
 
       let retardo = 350;
       resultadosSobreActual.forEach((item, idx) => {
-        if (!item.esHolo) {
+        if (!item.tieneWalkout) {
           programarTimer(() => revelarCartaIndividualSobre(idx), retardo);
-          retardo += 400;
+          retardo += 380;
         }
       });
     }
@@ -4200,57 +4463,66 @@
       renderizarTodo();
     });
 
-    // ================= APARTADO 3: REPETIDAS E INTERCAMBIO DINÁMICO =================
-    function coincideFiltroRareza(rarezaCarta, filtro) {
+    // ================= APARTADO 3: REPETIDAS E INTERCAMBIO =================
+    function coincideFiltroSeccion(seccionCarta, filtro) {
       const f = (filtro || "CUALQUIERA").trim().toLowerCase();
-      const r = (rarezaCarta || "Base").trim().toLowerCase();
+      const s = (seccionCarta || "Base").trim().toLowerCase();
       if (f === "cualquiera") return true;
-      if (f === "no_base") return r !== "base";
-      return r === f;
+      if (f === "no_base") return s !== "base";
+      return s === f;
     }
 
-    function obtenerPoolRepetidasElegibles(filtroConsume) {
+    function coincideFiltroRarezaKey(rarezaKey, filtro) {
+      const f = (filtro || "CUALQUIERA").trim().toLowerCase();
+      if (f === "cualquiera") return true;
+      return rarezaKey === normalizarKeyRareza(f);
+    }
+
+    function obtenerPoolRepetidasElegibles(filtroSeccion, filtroRareza) {
       const mapaCartas = {};
       COLECCION_CARTAS.forEach(c => { mapaCartas[c.id] = c; });
       const unidades = [];
 
       Object.entries(estadoJuego.coleccion).forEach(([id, reg]) => {
         const c = mapaCartas[id];
-        if (!c || !coincideFiltroRareza(c.rareza, filtroConsume)) return;
+        if (!c || !coincideFiltroSeccion(c.seccion, filtroSeccion)) return;
 
-        const repN = Math.max(0, (reg.normal || 0) - 1);
-        for (let i = 0; i < repN; i++) {
-          unidades.push({ id, tipo: "normal", valor: obtenerPrecioVentaRepetida(c, false) });
-        }
-
-        const repH = Math.max(0, (reg.holo || 0) - 1);
-        for (let i = 0; i < repH; i++) {
-          unidades.push({ id, tipo: "holo", valor: obtenerPrecioVentaRepetida(c, true) });
-        }
+        RAREZAS_ORDEN.forEach(r => {
+          if (!coincideFiltroRarezaKey(r.key, filtroRareza)) return;
+          const rep = Math.max(0, (reg[r.key] || 0) - 1);
+          for (let i = 0; i < rep; i++) {
+            unidades.push({
+              id,
+              rarezaKey: r.key,
+              valor: obtenerPrecioVentaRepetida(c, r.key)
+            });
+          }
+        });
       });
 
       return unidades.sort((a, b) => a.valor - b.valor);
     }
 
-    function consumirRepetidasConFiltro(cantidadNecesaria, filtroConsume) {
-      const elegibles = obtenerPoolRepetidasElegibles(filtroConsume);
+    function consumirRepetidasConFiltro(cantidadNecesaria, filtroSeccion, filtroRareza) {
+      const elegibles = obtenerPoolRepetidasElegibles(filtroSeccion, filtroRareza);
       if (elegibles.length < cantidadNecesaria) return false;
 
       for (let i = 0; i < cantidadNecesaria; i++) {
         const item = elegibles[i];
         const reg = estadoJuego.coleccion[item.id];
-        if (item.tipo === "normal" && reg.normal > 1) reg.normal--;
-        else if (item.tipo === "holo" && reg.holo > 1) reg.holo--;
+        if (reg && reg[item.rarezaKey] > 1) {
+          reg[item.rarezaKey]--;
+        }
       }
       return true;
     }
 
     function ejecutarRecetaIntercambio(receta) {
-      const disponibles = obtenerPoolRepetidasElegibles(receta.consumeRareza).length;
+      const disponibles = obtenerPoolRepetidasElegibles(receta.consumeSeccion, receta.consumeRareza).length;
       if (disponibles < receta.coste) return;
 
       if (receta.premioTipo === "SOBRE") {
-        if (!consumirRepetidasConFiltro(receta.coste, receta.consumeRareza)) return;
+        if (!consumirRepetidasConFiltro(receta.coste, receta.consumeSeccion, receta.consumeRareza)) return;
         estadoJuego.stats.canjesRealizados = (estadoJuego.stats.canjesRealizados || 0) + 1;
         guardarEstado();
         iniciarCompraSobre(receta.detallePremio || "oro", true);
@@ -4258,102 +4530,73 @@
       }
 
       if (receta.premioTipo === "CARTA_NUEVA") {
-        const candidatas = COLECCION_CARTAS.filter(c =>
-          !cartaEstaDesbloqueada(c.id) && coincideFiltroRareza(c.rareza, receta.detallePremio)
-        );
+        const rarezaObjetivo = normalizarKeyRareza(receta.detallePremio || "comun");
+        const candidatas = COLECCION_CARTAS.filter(c => !cartaTieneRareza(c.id, rarezaObjetivo));
         if (candidatas.length === 0) return;
 
-        if (!consumirRepetidasConFiltro(receta.coste, receta.consumeRareza)) return;
+        if (!consumirRepetidasConFiltro(receta.coste, receta.consumeSeccion, receta.consumeRareza)) return;
         estadoJuego.stats.canjesRealizados = (estadoJuego.stats.canjesRealizados || 0) + 1;
 
         const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
         const reg = obtenerRegistroCarta(elegida.id);
-        reg.normal = 1;
+        reg[rarezaObjetivo] = 1;
         const hitos = comprobarHitosNuevos();
         guardarEstado();
 
-        resultadosSobreActual = [{ carta: elegida, esHolo: false, estadoResultado: "nueva" }];
+        const tieneWalkout = Boolean(RAREZA_MAPA[rarezaObjetivo]?.walkout);
+        resultadosSobreActual = [{ carta: elegida, rarezaKey: rarezaObjetivo, esNueva: true, tieneWalkout }];
         ultimoTipoSobreAbierto = "gratis";
         prepararFaseResumenSobre(hitos);
         document.getElementById("fase-sobre-cerrado").style.display = "none";
         document.getElementById("modal-apertura").classList.remove("oculto");
-        mostrarFaseResumenSobre();
-        return;
-      }
 
-      if (receta.premioTipo === "CARTA_NUEVA_HOLO") {
-        const candidatasHolo = COLECCION_CARTAS.filter(c =>
-          !cartaTieneHolo(c.id) && coincideFiltroRareza(c.rareza, receta.detallePremio)
-        );
-        if (candidatasHolo.length === 0) return;
-
-        if (!consumirRepetidasConFiltro(receta.coste, receta.consumeRareza)) return;
-        estadoJuego.stats.canjesRealizados = (estadoJuego.stats.canjesRealizados || 0) + 1;
-
-        const elegida = candidatasHolo[Math.floor(Math.random() * candidatasHolo.length)];
-        const reg = obtenerRegistroCarta(elegida.id);
-        reg.holo = 1;
-        const hitos = comprobarHitosNuevos();
-        guardarEstado();
-
-        resultadosSobreActual = [{ carta: elegida, esHolo: true, estadoResultado: "nueva-holo" }];
-        ultimoTipoSobreAbierto = "gratis";
-        prepararFaseResumenSobre(hitos);
-        document.getElementById("fase-sobre-cerrado").style.display = "none";
-        document.getElementById("modal-apertura").classList.remove("oculto");
-        asegurarAudioContext();
-        ejecutarSecuenciaWalkout(resultadosSobreActual, 0);
+        if (tieneWalkout) {
+          asegurarAudioContext();
+          ejecutarSecuenciaWalkout(resultadosSobreActual, 0);
+        } else {
+          mostrarFaseResumenSobre();
+        }
       }
     }
 
     function renderizarRepetidas() {
       const rep = contarRepetidasDetalle();
       document.getElementById("kpi-rep-totales").textContent = rep.total;
-      document.getElementById("kpi-rep-base").textContent = rep.base;
-      document.getElementById("kpi-rep-especiales").textContent = rep.especiales;
-      document.getElementById("kpi-rep-holo").textContent = rep.holo;
+      document.getElementById("kpi-rep-comun").textContent = rep.comun;
+      document.getElementById("kpi-rep-plata").textContent = rep.plata;
+      document.getElementById("kpi-rep-oro").textContent = rep.oro;
+      document.getElementById("kpi-rep-holo").textContent = rep.holografico;
+      document.getElementById("kpi-rep-dark").textContent = rep.dark;
+      document.getElementById("kpi-rep-galaxy").textContent = rep.galaxy;
 
       const canjesGrid = document.getElementById("canjes-grid");
       canjesGrid.innerHTML = "";
 
       CONFIG_JUEGO.intercambios.forEach(receta => {
-        const elegibles = obtenerPoolRepetidasElegibles(receta.consumeRareza).length;
+        const elegibles = obtenerPoolRepetidasElegibles(receta.consumeSeccion, receta.consumeRareza).length;
         let hayPremiosDisponibles = COLECCION_CARTAS.length > 0;
         let textoAgotado = "";
 
         if (receta.premioTipo === "CARTA_NUEVA") {
-          const faltan = COLECCION_CARTAS.filter(c =>
-            !cartaEstaDesbloqueada(c.id) && coincideFiltroRareza(c.rareza, receta.detallePremio)
-          );
+          const rObj = normalizarKeyRareza(receta.detallePremio || "comun");
+          const faltan = COLECCION_CARTAS.filter(c => !cartaTieneRareza(c.id, rObj));
           hayPremiosDisponibles = faltan.length > 0;
-          if (!hayPremiosDisponibles) textoAgotado = "Colección completada";
-        } else if (receta.premioTipo === "CARTA_NUEVA_HOLO") {
-          const faltanHolo = COLECCION_CARTAS.filter(c =>
-            !cartaTieneHolo(c.id) && coincideFiltroRareza(c.rareza, receta.detallePremio)
-          );
-          hayPremiosDisponibles = faltanHolo.length > 0;
-          if (!hayPremiosDisponibles) textoAgotado = "Holográficas completadas";
+          if (!hayPremiosDisponibles) textoAgotado = `Colección ${RAREZA_MAPA[rObj]?.nombre || ""} completa`;
         }
 
-        const esElite = receta.premioTipo === "CARTA_NUEVA_HOLO";
-        const esEspecial = receta.consumeRareza.toUpperCase() === "NO_BASE";
-        const btnClase = esElite ? "btn-red" : receta.premioTipo === "SOBRE" ? "btn-gold" : esEspecial ? "btn-indigo" : "btn-dark";
-        const tituloColor = esElite ? "color:#db2777;" : receta.premioTipo === "SOBRE" ? "color:#b45309;" : esEspecial ? "color:var(--accent-indigo);" : "";
-        const etiquetaConsume = receta.consumeRareza.toUpperCase() === "CUALQUIERA"
+        const etiquetaRareza = receta.consumeRareza.toUpperCase() === "CUALQUIERA"
           ? ""
-          : receta.consumeRareza.toUpperCase() === "NO_BASE"
-            ? " ESPECIALES"
-            : ` ${receta.consumeRareza.toUpperCase()}`;
+          : ` ${RAREZA_MAPA[normalizarKeyRareza(receta.consumeRareza)]?.nombre.toUpperCase() || receta.consumeRareza.toUpperCase()}`;
 
         const card = document.createElement("div");
-        card.className = `canje-card ${esElite ? "elite" : esEspecial ? "especial" : ""}`;
+        card.className = "canje-card";
         card.innerHTML = `
           <div>
-            <span class="canje-coste tabular">COSTE: ${receta.coste} REPETIDAS${etiquetaConsume} (${elegibles}/${receta.coste})</span>
-            <h3 style="font-size: 1.4rem; font-weight: 700; text-transform: uppercase; ${tituloColor}">${receta.titulo}</h3>
+            <span class="canje-coste tabular">COSTE: ${receta.coste} REP.${etiquetaRareza} (${elegibles}/${receta.coste})</span>
+            <h3 style="font-size: 1.38rem; font-weight: 700; text-transform: uppercase;">${receta.titulo}</h3>
             <p style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 6px; line-height: 1.45;">${receta.descripcion}</p>
           </div>
-          <button class="${btnClase}" ${elegibles < receta.coste || !hayPremiosDisponibles ? "disabled" : ""}>
+          <button class="btn-dark" ${elegibles < receta.coste || !hayPremiosDisponibles ? "disabled" : ""}>
             ${!hayPremiosDisponibles ? textoAgotado : `Canjear (${receta.coste} repetidas)`}
           </button>
         `;
@@ -4368,50 +4611,30 @@
 
       COLECCION_CARTAS.forEach(carta => {
         const reg = obtenerRegistroCarta(carta.id);
-        const repN = Math.max(0, reg.normal - 1);
-        const repH = Math.max(0, reg.holo - 1);
 
-        if (repN > 0) {
-          hayAlguna = true;
-          const precioN = obtenerPrecioVentaRepetida(carta, false);
-          const row = document.createElement("div");
-          row.className = "item-repetida";
-          row.innerHTML = `
-            <div>
-              <div style="font-weight:700;">${carta.nombre} <span style="color:var(--accent-red);">×${repN}</span></div>
-              <div style="font-size:0.74rem; color:var(--ink-muted);">${carta.codigo} · ${carta.equipo} · <strong>${carta.rareza}</strong></div>
-            </div>
-            <button class="btn-outline" style="padding:5px 10px; font-size:0.76rem;">Vender (+${precioN})</button>
-          `;
-          row.querySelector("button").addEventListener("click", () => {
-            reg.normal--;
-            estadoJuego.monedas += precioN;
-            guardarEstado();
-            renderizarRepetidas();
-          });
-          listaBox.appendChild(row);
-        }
-
-        if (repH > 0) {
-          hayAlguna = true;
-          const precioH = obtenerPrecioVentaRepetida(carta, true);
-          const row = document.createElement("div");
-          row.className = "item-repetida";
-          row.innerHTML = `
-            <div>
-              <div style="font-weight:700;">${carta.nombre} <span style="color:#db2777;">×${repH}</span></div>
-              <div style="font-size:0.74rem; color:#db2777; font-weight:700;">${carta.codigo} · ${carta.equipo} · ${carta.rareza} Holográfica</div>
-            </div>
-            <button class="btn-outline" style="padding:5px 10px; font-size:0.76rem;">Vender (+${precioH})</button>
-          `;
-          row.querySelector("button").addEventListener("click", () => {
-            reg.holo--;
-            estadoJuego.monedas += precioH;
-            guardarEstado();
-            renderizarRepetidas();
-          });
-          listaBox.appendChild(row);
-        }
+        RAREZAS_ORDEN.forEach(r => {
+          const repCount = Math.max(0, (reg[r.key] || 0) - 1);
+          if (repCount > 0) {
+            hayAlguna = true;
+            const precio = obtenerPrecioVentaRepetida(carta, r.key);
+            const row = document.createElement("div");
+            row.className = "item-repetida";
+            row.innerHTML = `
+              <div>
+                <div style="font-weight:700;">${carta.nombre} <span style="color:var(--accent-red);">×${repCount}</span></div>
+                <div style="font-size:0.74rem; color:var(--ink-muted);">${carta.codigo} · ${carta.seccion} · <strong>${r.nombre}</strong></div>
+              </div>
+              <button class="btn-outline" style="padding:5px 10px; font-size:0.76rem;">Vender (+${precio})</button>
+            `;
+            row.querySelector("button").addEventListener("click", () => {
+              reg[r.key]--;
+              estadoJuego.monedas += precio;
+              guardarEstado();
+              renderizarRepetidas();
+            });
+            listaBox.appendChild(row);
+          }
+        });
       });
 
       if (!hayAlguna) {
@@ -4441,13 +4664,13 @@
             <div class="pitch-slot-label">${def.pos}</div>
           `;
         } else {
-          const esHolo = cartaTieneHolo(carta.id);
+          const mejorRareza = obtenerMejorRarezaCarta(carta.id) || "comun";
           const posCorrecta = carta.posicion === def.pos;
 
           slotEl.innerHTML = `
-            <div class="pitch-card-frame ocupado ${esHolo ? "es-holo" : ""}">
+            <div class="pitch-card-frame ocupado rareza-${mejorRareza}">
               <img src="${carta.imagen}" alt="${carta.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(carta)}'">
-              ${esHolo ? '<div class="holo-foil-grid"></div>' : ''}
+              <div class="capa-rareza-fx"></div>
             </div>
             <div class="pitch-slot-label ${posCorrecta ? "" : "fuera-pos"}" title="${carta.nombre} (${carta.posicion})">
               ${carta.nombre.split(" ").pop()}
@@ -4456,12 +4679,12 @@
         }
       });
 
-      const { alineados, quimica, holosEnOnce, valoracion } = calcularMetricasOnce();
+      const { alineados, quimica, especialesEnOnce, valoracion } = calcularMetricasOnce();
 
       document.getElementById("once-count").textContent = `${alineados} / 11`;
       document.getElementById("once-quimica").textContent = `${quimica} / 100`;
       document.getElementById("once-quimica-bar").style.width = `${quimica}%`;
-      document.getElementById("once-holos").textContent = holosEnOnce;
+      document.getElementById("once-especiales").textContent = especialesEnOnce;
       document.getElementById("once-rating").textContent = valoracion;
     }
 
@@ -4493,14 +4716,17 @@
           .map(([, v]) => v)
       );
 
+      const ordenPesoRareza = { comun: 1, plata: 2, oro: 3, holografico: 4, dark: 5, galaxy: 6 };
+
       const candidatas = COLECCION_CARTAS.filter(c => {
         if (!cartaEstaDesbloqueada(c.id)) return false;
         if (idsYaUsados.has(c.id)) return false;
         if (!mostrarTodas && c.posicion !== slotPickerActivo.posRequerida) return false;
         return true;
       }).sort((a, b) => {
-        const holoDiff = (cartaTieneHolo(b.id) ? 1 : 0) - (cartaTieneHolo(a.id) ? 1 : 0);
-        if (holoDiff !== 0) return holoDiff;
+        const ra = ordenPesoRareza[obtenerMejorRarezaCarta(a.id)] || 1;
+        const rb = ordenPesoRareza[obtenerMejorRarezaCarta(b.id)] || 1;
+        if (rb !== ra) return rb - ra;
         return a.nombre.localeCompare(b.nombre, "es");
       });
 
@@ -4514,13 +4740,14 @@
       }
 
       candidatas.forEach(c => {
-        const esHolo = cartaTieneHolo(c.id);
+        const mejor = obtenerMejorRarezaCarta(c.id) || "comun";
+        const rInfo = RAREZA_MAPA[mejor];
         const item = document.createElement("div");
         item.className = "picker-card";
         item.innerHTML = `
           <img src="${c.imagen}" alt="${c.nombre}" onerror="this.onerror=null; this.src='${obtenerPlaceholderUrl(c)}'">
           <div style="font-size:0.75rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.nombre}</div>
-          <div style="font-size:0.66rem; color:${esHolo ? "#db2777" : "var(--ink-muted)"}; font-weight:700;">${c.posicion} · ${esHolo ? "HOLO" : c.equipo}</div>
+          <div style="font-size:0.66rem; color:var(--ink-muted); font-weight:700;">${c.posicion} · ${rInfo.nombre}</div>
         `;
         item.addEventListener("click", () => {
           estadoJuego.miOnce[slotPickerActivo.slotId] = c.id;
@@ -4547,8 +4774,9 @@
     document.getElementById("cerrar-picker-fondo").addEventListener("click", () => document.getElementById("modal-picker-once").classList.add("oculto"));
 
     document.getElementById("btn-autocompletar-once").addEventListener("click", () => {
+      const ordenPesoRareza = { comun: 1, plata: 2, oro: 3, holografico: 4, dark: 5, galaxy: 6 };
       const disponibles = COLECCION_CARTAS.filter(c => cartaEstaDesbloqueada(c.id))
-        .sort((a, b) => (cartaTieneHolo(b.id) ? 1 : 0) - (cartaTieneHolo(a.id) ? 1 : 0));
+        .sort((a, b) => (ordenPesoRareza[obtenerMejorRarezaCarta(b.id)] || 1) - (ordenPesoRareza[obtenerMejorRarezaCarta(a.id)] || 1));
 
       const nuevoOnce = crearOnceVacio();
       const usados = new Set();
@@ -4583,7 +4811,7 @@
       renderizarMiOnce();
     });
 
-    // ================= APARTADO 5: OBJETIVOS Y PROGRESO DINÁMICO =================
+    // ================= APARTADO 5: OBJETIVOS Y PROGRESO =================
     function renderizarObjetivos() {
       const gridMisiones = document.getElementById("grid-misiones");
       gridMisiones.innerHTML = "";
@@ -4638,34 +4866,61 @@
       const contClubes = document.getElementById("contenedor-progreso-clubes");
       const g = CONFIG_JUEGO.generales;
       const monedasPais = g.monedasPorCartaPais || 20;
+      const porRareza = {};
       const porSeccion = {};
       const porEquipo = {};
       const porPais = {};
 
+      RAREZAS_ORDEN.forEach(r => {
+        porRareza[r.key] = { nombre: r.nombre, total: COLECCION_CARTAS.length, desb: 0 };
+      });
+
       COLECCION_CARTAS.forEach(c => {
         const desb = cartaEstaDesbloqueada(c.id);
-        const holo = cartaTieneHolo(c.id);
+        const galaxy = cartaTieneRareza(c.id, "galaxy");
 
-        if (!porSeccion[c.rareza]) porSeccion[c.rareza] = { total: 0, desb: 0, holos: 0 };
-        porSeccion[c.rareza].total++;
-        if (desb) porSeccion[c.rareza].desb++;
-        if (holo) porSeccion[c.rareza].holos++;
+        RAREZAS_ORDEN.forEach(r => {
+          if (cartaTieneRareza(c.id, r.key)) porRareza[r.key].desb++;
+        });
 
-        if (!porEquipo[c.equipo]) porEquipo[c.equipo] = { total: 0, desb: 0, holos: 0, escudo: c.escudo };
+        if (!porSeccion[c.seccion]) porSeccion[c.seccion] = { total: 0, desb: 0, galaxy: 0 };
+        porSeccion[c.seccion].total++;
+        if (desb) porSeccion[c.seccion].desb++;
+        if (galaxy) porSeccion[c.seccion].galaxy++;
+
+        if (!porEquipo[c.equipo]) porEquipo[c.equipo] = { total: 0, desb: 0, galaxy: 0, escudo: c.escudo };
         porEquipo[c.equipo].total++;
         if (desb) porEquipo[c.equipo].desb++;
-        if (holo) porEquipo[c.equipo].holos++;
+        if (galaxy) porEquipo[c.equipo].galaxy++;
 
         const pais = (c.nacionalidad || "").trim();
         if (pais) {
-          if (!porPais[pais]) porPais[pais] = { total: 0, desb: 0, holos: 0, bandera: c.bandera };
+          if (!porPais[pais]) porPais[pais] = { total: 0, desb: 0, bandera: c.bandera };
           porPais[pais].total++;
           if (desb) porPais[pais].desb++;
-          if (holo) porPais[pais].holos++;
         }
       });
 
-      let html = `<h3 class="subtitulo-seccion">Progreso por Sección (${g.monedasPorCartaSeccion} monedas / cromo al completar)</h3><div class="progreso-grid tabular">`;
+      let html = `<h3 class="subtitulo-seccion">Colecciones por Rareza</h3><div class="progreso-grid tabular">`;
+      RAREZAS_ORDEN.forEach(r => {
+        const datos = porRareza[r.key];
+        const pct = datos.total ? Math.round((datos.desb / datos.total) * 100) : 0;
+        const completo = datos.desb === datos.total && datos.total > 0;
+        html += `
+          <div class="progreso-card ${completo ? "completado" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.05rem;">Colección ${r.nombre}</strong>
+              <span style="font-size:0.8rem; color:${completo ? "var(--accent-green)" : "var(--ink-dark)"}; font-weight:800;">${datos.desb}/${datos.total} (${pct}%)</span>
+            </div>
+            <div class="barra-progreso-bg"><div class="barra-progreso-fill" style="width:${pct}%"></div></div>
+            <div style="text-align:right;">
+              <button class="btn-outline" style="padding:4px 10px; font-size:0.74rem;" onclick="filtrarDesdeObjetivos('rarezaVista', '${r.key}')">Ver colección ${r.nombre}</button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div><h3 class="subtitulo-seccion">Progreso por Sección (${g.monedasPorCartaSeccion} monedas / cromo al completar)</h3><div class="progreso-grid tabular">`;
       Object.entries(porSeccion).forEach(([sec, datos]) => {
         const pct = datos.total ? Math.round((datos.desb / datos.total) * 100) : 0;
         const completo = datos.desb === datos.total && datos.total > 0;
@@ -4678,7 +4933,7 @@
             </div>
             <div class="barra-progreso-bg"><div class="barra-progreso-fill" style="width:${pct}%"></div></div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-muted);">
-              <span>Bonus: <strong style="color:#b45309;">+${premioSec} 💰</strong> · Holos: ${datos.holos}/${datos.total}</span>
+              <span>Bonus: <strong style="color:#b45309;">+${premioSec} 💰</strong> · Galaxy: ${datos.galaxy}/${datos.total}</span>
               <button class="btn-outline" style="padding:4px 10px; font-size:0.74rem;" onclick="filtrarDesdeObjetivos('seccion', '${sec.replace(/'/g, "\\'")}')">Ver en álbum</button>
             </div>
           </div>
@@ -4700,7 +4955,7 @@
                   <span style="font-size:0.8rem; color:${completo ? "var(--accent-green)" : "var(--ink-dark)"}; font-weight:800;">${datos.desb}/${datos.total} (${pct}%)</span>
                 </div>
                 <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:2px;">
-                  Bonus país: <strong style="color:#b45309;">+${premioPais} 💰</strong> · Holos: ${datos.holos}/${datos.total}
+                  Bonus país: <strong style="color:#b45309;">+${premioPais} 💰</strong>
                 </div>
               </div>
             </div>
@@ -4717,7 +4972,7 @@
         const pct = datos.total ? Math.round((datos.desb / datos.total) * 100) : 0;
         const completo = datos.desb === datos.total && datos.total > 0;
         const premioEq = datos.total * g.monedasPorCartaEquipo;
-        const premioHoloEq = datos.total * g.bonusHoloPorCartaEquipo;
+        const premioGalEq = datos.total * (g.bonusGalaxyPorCartaEquipo || 0);
         html += `
           <div class="progreso-card ${completo ? "completado" : ""}">
             <div class="progreso-card-header">
@@ -4728,7 +4983,7 @@
                   <span style="font-size:0.8rem; color:${completo ? "var(--accent-green)" : "var(--ink-dark)"}; font-weight:800;">${datos.desb}/${datos.total}</span>
                 </div>
                 <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:2px;">
-                  Bonus club: <strong style="color:#b45309;">+${premioEq} 💰</strong> · Holos: ${datos.holos}/${datos.total}${g.bonusHoloPorCartaEquipo > 0 ? ` (+${premioHoloEq} 💰)` : ""}
+                  Bonus club: <strong style="color:#b45309;">+${premioEq} 💰</strong> · Galaxy: ${datos.galaxy}/${datos.total}${premioGalEq > 0 ? ` (+${premioGalEq} 💰)` : ""}
                 </div>
               </div>
             </div>
@@ -4745,15 +5000,19 @@
     }
 
     window.filtrarDesdeObjetivos = function(tipo, valor) {
-      filtros = { busqueda: "", estado: "todas", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
+      filtros = { busqueda: "", estado: "todas", rarezaVista: "mejor", seccion: "todas", equipo: "todos", pais: "todos", posicion: "todas" };
       document.getElementById("buscador-album").value = "";
+      document.getElementById("filtro-rareza-vista").value = "mejor";
       document.getElementById("filtro-coleccion").value = "todas";
       document.getElementById("filtro-equipo").value = "todos";
       document.getElementById("filtro-pais").value = "todos";
       document.getElementById("filtro-posicion").value = "todas";
       document.querySelectorAll(".pill-estado").forEach(b => b.classList.toggle("activa", b.dataset.estado === "todas"));
 
-      if (tipo === "seccion") {
+      if (tipo === "rarezaVista") {
+        filtros.rarezaVista = valor;
+        document.getElementById("filtro-rareza-vista").value = valor;
+      } else if (tipo === "seccion") {
         filtros.seccion = valor;
         document.getElementById("filtro-coleccion").value = valor;
       } else if (tipo === "equipo") {
@@ -4766,10 +5025,10 @@
       cambiarVista("album");
     };
 
-    // ================= VISOR 3D INTERACTIVO =================
+    // ================= VISOR 3D CON SELECTOR DE VERSIONES (6 RAREZAS) =================
     const visorModal = document.getElementById("visor-modal");
     const carta3D = document.getElementById("carta-3d");
-    const capaHoloVisor = document.getElementById("capa-holo-visor");
+    const capaRarezaVisor = document.getElementById("capa-rareza-visor");
     const visorBrillo = document.getElementById("visor-brillo");
 
     function aplicarTransformacion3D(rotarX = 0, rotarY = 0) {
@@ -4777,44 +5036,41 @@
       carta3D.style.transform = `rotateX(${rotarX}deg) rotateY(${baseGiroY + rotarY}deg)`;
     }
 
-    function actualizarAparienciaVersionVisor(carta, reg) {
-      const btnVersion = document.getElementById("btn-alternar-version-visor");
-      const badgeRareza = document.getElementById("reverso-rareza");
-      const nombreRareza = (carta.rareza || "Base").toUpperCase();
+    function actualizarVistaRarezaEnVisor(carta, reg, rarezaKey) {
+      rarezaVisorActiva = rarezaKey;
+      const rInfo = RAREZA_MAPA[rarezaKey] || RAREZA_MAPA.comun;
+      const copiasEstaRareza = reg[rarezaKey] || 0;
+      const tieneEstaVersion = copiasEstaRareza > 0;
 
-      if (visorMostrandoHolo) {
-        carta3D.classList.add("es-holo-visor");
-        badgeRareza.textContent = `${nombreRareza} · HOLO`;
-        badgeRareza.classList.add("holo-tag");
-        btnVersion.textContent = `Ver ${carta.rareza}`;
-      } else {
-        carta3D.classList.remove("es-holo-visor");
-        badgeRareza.textContent = nombreRareza;
-        badgeRareza.classList.remove("holo-tag");
-        btnVersion.textContent = "Ver Holográfica";
+      // Actualizar botones del selector de 6 rarezas
+      const selectorCont = document.getElementById("visor-selector-rarezas");
+      selectorCont.innerHTML = "";
+      RAREZAS_ORDEN.forEach(r => {
+        const cant = reg[r.key] || 0;
+        const btn = document.createElement("button");
+        btn.className = `btn-rareza-visor ${cant > 0 ? "poseida" : "faltante"} ${r.key === rarezaKey ? "activa" : ""}`;
+        btn.dataset.rareza = r.key;
+        btn.innerHTML = `${cant > 0 ? "✓" : "🔒"} ${r.nombre}${cant > 1 ? ` ×${cant}` : ""}`;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          actualizarVistaRarezaEnVisor(carta, reg, r.key);
+        });
+        selectorCont.appendChild(btn);
+      });
+
+      // Limpiar clases de rareza previas y aplicar la activa
+      RAREZAS_ORDEN.forEach(r => carta3D.classList.remove(`rareza-${r.key}`));
+      if (tieneEstaVersion) {
+        carta3D.classList.add(`rareza-${rarezaKey}`);
       }
-
-      btnVersion.style.display = (reg.normal > 0 && reg.holo > 0) ? "inline-flex" : "none";
-    }
-
-    function abrirVisor3D(indice) {
-      if (cartasFiltradasActuales.length === 0) return;
-      indiceVisorActual = (indice + cartasFiltradasActuales.length) % cartasFiltradasActuales.length;
-      const carta = cartasFiltradasActuales[indiceVisorActual];
-      const reg = obtenerRegistroCarta(carta.id);
-      const desbloqueada = reg.normal > 0 || reg.holo > 0;
-
-      cartaGirada = false;
-      visorMostrandoHolo = reg.holo > 0;
 
       const img = document.getElementById("visor-img");
       const codigoFrente = document.getElementById("visor-codigo-frente");
       const vistaBloqueada = document.getElementById("visor-frente-bloqueada");
-      const frenteCara = document.querySelector("#carta-3d .carta-frente");
 
       codigoFrente.textContent = carta.codigo;
 
-      if (desbloqueada) {
+      if (tieneEstaVersion) {
         img.style.display = "block";
         codigoFrente.style.display = "block";
         vistaBloqueada.style.display = "none";
@@ -4823,15 +5079,31 @@
           img.onerror = null;
           img.src = obtenerPlaceholderUrl(carta);
         };
-        aplicarBrilloSeccion(frenteCara, carta.rareza, !esSeccionBase(carta.rareza));
       } else {
         img.style.display = "none";
         codigoFrente.style.display = "none";
         vistaBloqueada.style.display = "flex";
+        document.getElementById("bloqueada-visor-tag").textContent = `FALTA VERSIÓN ${rInfo.nombre.toUpperCase()}`;
         document.getElementById("bloqueada-visor-codigo").textContent = carta.codigo;
         document.getElementById("bloqueada-visor-nombre").textContent = carta.nombre;
-        aplicarBrilloSeccion(frenteCara, carta.rareza, false);
       }
+
+      const variantesPoseidas = contarRarezasDesbloqueadasCarta(carta.id);
+      document.getElementById("visor-estado-version").textContent = `${variantesPoseidas}/6 VERSIONES`;
+      document.getElementById("reverso-rareza").textContent = `${carta.seccion.toUpperCase()} · ${rInfo.nombre.toUpperCase()}`;
+      document.getElementById("reverso-copias-pie").textContent =
+        tieneEstaVersion ? `COPIAS ${rInfo.nombre.toUpperCase()}: ${copiasEstaRareza}` : `FALTA ${rInfo.nombre.toUpperCase()}`;
+    }
+
+    function abrirVisor3D(indice, rarezaInicialForzada = null) {
+      if (cartasFiltradasActuales.length === 0) return;
+      indiceVisorActual = (indice + cartasFiltradasActuales.length) % cartasFiltradasActuales.length;
+      const carta = cartasFiltradasActuales[indiceVisorActual];
+      const reg = obtenerRegistroCarta(carta.id);
+
+      cartaGirada = false;
+      const mejor = obtenerMejorRarezaCarta(carta.id) || "comun";
+      const rarezaInicial = rarezaInicialForzada || mejor;
 
       document.getElementById("reverso-codigo").textContent = carta.codigo;
       document.getElementById("reverso-nombre").textContent = carta.nombre;
@@ -4858,10 +5130,6 @@
         paisBox.style.display = "none";
       }
 
-      const totalCopias = reg.normal + reg.holo;
-      document.getElementById("reverso-copias-pie").textContent =
-        desbloqueada ? `EN ÁLBUM: ${totalCopias}` : "NO CONSEGUIDO";
-
       const escudoBox = document.getElementById("reverso-escudo-box");
       const escudoImg = document.getElementById("reverso-escudo");
       if (carta.escudo) {
@@ -4872,18 +5140,10 @@
         escudoBox.style.display = "none";
       }
 
-      actualizarAparienciaVersionVisor(carta, reg);
+      actualizarVistaRarezaEnVisor(carta, reg, rarezaInicial);
       aplicarTransformacion3D(0, 0);
       visorModal.classList.remove("oculto");
     }
-
-    document.getElementById("btn-alternar-version-visor").addEventListener("click", (e) => {
-      e.stopPropagation();
-      const carta = cartasFiltradasActuales[indiceVisorActual];
-      const reg = obtenerRegistroCarta(carta.id);
-      visorMostrandoHolo = !visorMostrandoHolo;
-      actualizarAparienciaVersionVisor(carta, reg);
-    });
 
     function cerrarVisor() {
       visorModal.classList.add("oculto");
@@ -4915,7 +5175,9 @@
       const porcX = (x / rect.width) * 100;
       const porcY = (y / rect.height) * 100;
       visorBrillo.style.background = `radial-gradient(circle at ${porcX}% ${porcY}%, rgba(255,255,255,0.38) 0%, transparent 65%)`;
-      capaHoloVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
+      if (capaRarezaVisor) {
+        capaRarezaVisor.style.backgroundPosition = `${porcX}% ${porcY}%`;
+      }
     }
 
     carta3D.addEventListener("mousemove", (e) => manejarMovimiento3D(e.clientX, e.clientY));
@@ -4953,7 +5215,7 @@
     });
 
     document.getElementById("btn-demo-reiniciar").addEventListener("click", () => {
-      if (confirm("¿Seguro que quieres reiniciar todo tu álbum, alineación, monedas y objetivos a cero?")) {
+      if (confirm("¿Seguro que quieres reiniciar todo tu álbum, colecciones por rareza, alineación y monedas a cero?")) {
         estadoJuego = {
           monedas: CONFIG_JUEGO.generales.monedasIniciales,
           coleccion: {},
